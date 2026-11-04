@@ -1,0 +1,46 @@
+\section{阅读目标、模型边界与共同记号}\label{sec:scope}
+
+\subsection{需要接起来的三个问题}
+本项目包含三个不同层次的问题。第一层是场论：给定样品和外加磁场，什么样的超导序参量与磁场使 GL 能量最小？第二层是点配置：在涡旋已经出现、局部密度已经确定后，涡旋中心如何排列使有效能量最小？第三层是稳定性：若能量只比最小值高一点，局部几何与衍射还允许偏离多少？第一层提供物理对象，第二层与普适最优性连接，第三层是拟继续研究的方向。
+
+8、24 维的 $E_8$ 与 Leech 格子为第三层提供 Fourier 线性规划与稳定性的方法范例。它们不改变超导涡旋横截面的二维空间。二维对象始终是三角格子 $\Lambda_\triangle$。堆积最优性是带最小距离约束的密度问题；普适最优性是固定密度下的一大类相互作用能最小问题。后者才直接适合接入涡旋模型。
+
+\subsection{怎样使用本文的证明状态}
+文中的\emph{直接推导}是从给出的模型与假设出发，在正文逐步计算的结论。\emph{文献输入}是需要从所列原论文调用的深层定理，例如全部 Gaussian 辅助函数的存在、屏蔽构造和 GL 次阶极限；本文给出准确用途，不能把一个摘要性说明替代该定理的完整证明。\emph{项目推导／待审查}表示现有项目笔记已经写出论证，但本文没有把它们自动提升成完成独立审查的发表级定理。\emph{研究目标}则是还需要证明的新估计。
+
+本文展开有限窗 Fourier 恒等式、正性推论、混合势传递和重整化的主要计算。它不会重新复制数十页的模形式插值构造、全部区间算术数据或 GL 紧性和屏蔽的完整技术证明；这些不可替代的输入均在调用处保留出处与前提。这里的“自包含”指读者可以理解并核对每个关键接口，而不是把所有被引用论文压缩成无条件成立的黑箱结论。
+
+\subsection{几何与物理范围}
+默认讨论体超导中沿一个方向平行、近似直的涡旋，能量按单位涡旋线长度计算，点配置位于垂直横截面。宏观样品边界、钉扎、热涨落、弯曲涡旋、各向异性及薄膜 Pearl 核需要额外模型。London 点模型适合核外区域与分离的涡旋；它的核截断不能直接代替完整 GL 核心结构。本文的数学极限与零温能量最小问题也不自动给出有限温度平衡态的结论。
+
+\subsection{符号表与坐标变换}\label{sec:notation}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.70\textwidth}@{}}
+\toprule
+记号 & 含义与约定\\\midrule
+\endhead
+$\psi,\psi_0$ & 物理超导序参量及均匀零场平衡模长；$u=\psi/\psi_0$ 为无量纲序参量。\\
+$\mathbf A_{\rm em},\mathbf B$ & SI 磁矢势与磁感应强度，$\mathbf B=\nabla\times\mathbf A_{\rm em}$。\\
+$H_{\rm ext},B_{\rm ext}$ & 外加磁场强度及真空外场磁感应强度，$B_{\rm ext}=\mu_0 H_{\rm ext}$；正文区分 $H$ 与 $B$。\\
+$q_*,m_*,\Phi_0$ & 有效电荷的正模、有效质量及通量量子，$\Phi_0=2\pi\hbar/q_*$；选取与正磁通一致的绕数约定。\\
+$\alpha_{\rm GL},\beta_{\rm GL}$ & GL 势能系数；避免与 Gaussian 参数 $\alpha$ 混用。\\
+$\xi_{\rm coh},\lambda_{\rm L},\kappa_{\rm GL}$ & 相干长度、London 穿透深度、$\kappa_{\rm GL}=\lambda_{\rm L}/\xi_{\rm coh}$。\\
+$\mathbf r,\mathbf x,\mathbf y$ & 物理长度坐标；$\mathbf x=\mathbf r/\lambda_{\rm L}$ 为数学 GL 坐标；$\mathbf y=\sqrt{\rho_{\rm phys}}\mathbf r$ 为密度一坐标。\\
+$\rho_{\rm phys},\rho_x,L$ & SI 面密度；$\rho_x=\lambda_{\rm L}^2\rho_{\rm phys}$；$L=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}=\sqrt{\rho_x}$，故 $\mathbf y=L\mathbf x$。\\
+$\rho$ & 在某一明确指定坐标下的点密度。重整化章可取任意 $\rho$；Fourier 章默认密度一。\\
+$\mathbf a,h,h_{\rm ex},\varepsilon$ & 数学 GL 矢势、$h=\curl\mathbf a$、外场参数及 $\varepsilon=\kappa_{\rm GL}^{-1}$；$\mathbf a=q_*\lambda_{\rm L}\mathbf A_{\rm em}/\hbar$。\\
+$U,W_\rho$ & 有效 Coulomb 势和重整化单位面积能量；$-\Delta U=2\pi(\sum_p\delta_p-\rho)$。\\
+$\Lambda_\triangle,b,\ell_\triangle$ & 密度一三角格子；$b=\sqrt3/2$，$\ell_\triangle=b^{-1/2}$，最短距离为 $\ell_\triangle$。\\
+$\Lambda^*$ & 倒格子，定义为使 $x\cdot\xi\in\Z$ 对所有 $x\in\Lambda$ 成立的频率集合。\\
+$\boldsymbol\xi,\mathbf k$ & 数学频率与 SI 物理波矢；在密度一坐标下 $\mathbf k=2\pi\sqrt{\rho_{\rm phys}}\,\boldsymbol\xi$。\\
+$k_\alpha,f_\alpha$ & Gaussian 核 $k_\alpha(x)=\exp(-\pi\alpha|x|^2)$ 及其 Fourier 线性规划辅助函数。\\
+$\mathcal N,\mathcal L$ & 插值节点集合与三角格子真实平方半径壳层集合；二者不同。\\
+$\nu_R,\sigma_R$ & 每点归一化的有序配对测度与有限窗衍射测度；$\sigma_R$ 包含前向散射峰。\\
+$E_\alpha,\delta_\alpha$ & 有序配对的每点下能量及相对三角格子的亏损；物理无序对能量需要乘 $1/2$ 与实际势的系数。\\
+\bottomrule
+\end{longtable}
+
+\subsection{归一化检查清单}
+从一个章节向另一个章节传递公式时，应同时写明坐标尺度、点密度、能量是总量／单位面积／每点，以及配对是有序还是无序。在均匀背景且密度为 $\rho$ 的极限中，单位面积能量等于每点能量乘 $\rho$；这一转换不允许在有限样品或非均匀密度情况下未经说明地使用。Fourier 核固定为 $\exp(-2\pi\ii x\cdot\xi)$，因此周期 Laplacian 的本征值是 $4\pi^2|\xi|^2$。这些因子与 $\Phi_0=2\pi\hbar/q_*$ 的 $2\pi$ 来源不同，后续计算分别保留。
+
+\paragraph{建议阅读路径。}
+第一次阅读按正文顺序，先理解从场到点的物理过程，再核对重整化与 Fourier 推导。继续研究的 agent 应先读本节的约定和末章的证明依赖表，然后定位所需公式。修改一种能量归一化时，应同时更新符号表、相互作用系数、亏损参数和相关定理。

@@ -1,0 +1,534 @@
+\section{From sphere packing to energy minimization: the common Fourier structure}
+\label{f:chapter}
+
+This chapter connects the physical point-vortex energies introduced above to mathematical comparison principles that can be used directly. Three questions must be distinguished: the maximum density under a minimum-distance constraint, the minimum interaction energy at fixed density, and the amount by which a configuration can deviate from crystalline structure when its energy is nearly minimal. All three use Fourier positivity, but their assumptions and conclusions differ. We derive the comparison principles and energy-excess estimates in full. The modular forms, infinite-dimensional interpolation, and interval arithmetic needed to construct the special auxiliary functions are identified explicitly as external theorem inputs.
+
+\subsection{Fourier convention, reciprocal lattices, and Poisson summation}
+\label{f:poisson}
+
+For a Schwartz function on $\R^d$, meaning that the function and all its derivatives decay faster than every inverse power, we fix the convention
+\begin{equation}
+ \widehat f(\boldsymbol\xi)
+ =\int_{\R^d}f(x)e^{-2\pi\ii x\cdot\boldsymbol\xi}\,\dd x,
+ \qquad
+ f(x)=\int_{\R^d}\widehat f(\boldsymbol\xi)
+ e^{2\pi\ii x\cdot\boldsymbol\xi}\,\dd\boldsymbol\xi.
+ \label{f:fourier}
+\end{equation}
+Here $\boldsymbol\xi$ measures cycles per unit length. The physical wavevector, measured in radians per unit length, is $\mathbf k=2\pi\boldsymbol\xi$. If the coordinates have also undergone the density normalization $y=\sqrt\rho\,x$, the physical wavevector is $\mathbf k=2\pi\sqrt\rho\,\boldsymbol\xi$.
+
+Let $\Gamma=M\Z^d$ be a full-rank lattice with fundamental-cell volume $v=|\det M|$. Its reciprocal lattice is
+\begin{equation}
+ \Gamma^*=\{w:w\cdot z\in\Z\ (z\in\Gamma)\}=M^{-\mathsf T}\Z^d.
+\end{equation}
+Periodize $f$ by setting $F(x)=\sum_{z\in\Gamma}f(x+z)$. Schwartz decay ensures normal convergence of this series and of its differentiated series. For $w\in\Gamma^*$, the corresponding Fourier-series coefficient is
+\[
+ \frac1v\int_{\R^d/\Gamma}F(x)e^{-2\pi\ii w\cdot x}\,\dd x
+ =\frac1v\int_{\R^d}f(x)e^{-2\pi\ii w\cdot x}\,\dd x
+ =\frac{\widehat f(w)}v.
+\]
+Evaluating at $x=0$ gives the Poisson summation formula
+\begin{equation}
+ \sum_{z\in\Gamma}f(z)=\frac1v\sum_{w\in\Gamma^*}\widehat f(w).
+ \label{f:poisson-formula}
+\end{equation}
+A translated lattice has the same formula with an additional phase factor on the right. This identity is the basic source of Ewald summation and reciprocal-space calculations.
+
+The normalized Gaussian satisfies
+\begin{equation}
+ k_\alpha(x)=e^{-\pi\alpha|x|^2},\qquad
+ \widehat k_\alpha(\boldsymbol\xi)=\alpha^{-d/2}
+ e^{-\pi|\boldsymbol\xi|^2/\alpha}.
+ \label{f:gaussian-transform}
+\end{equation}
+The one-dimensional formula follows by completing the square or by solving a differential equation for the Fourier transform; the $d$-dimensional formula is the product over coordinates. Consequently, the theta sums satisfy
+\[
+ \sum_{z\in\Gamma}e^{-\pi\alpha|z|^2}
+ =\frac{\alpha^{-d/2}}v
+ \sum_{w\in\Gamma^*}e^{-\pi|w|^2/\alpha}.
+\]
+This relation connects short-range and long-range Gaussians, as well as direct and reciprocal space.
+
+\subsection{Normalization of the planar triangular lattice}
+
+Set
+\begin{equation}
+ b=\frac{\sqrt3}{2},\qquad
+ \ell_\triangle=b^{-1/2},\qquad
+ \Lambda_\triangle=b^{-1/2}
+ \{m(1,0)+n(1/2,b):m,n\in\Z\}.
+ \label{f:triangular}
+\end{equation}
+Its fundamental-cell area is one, its point density is one, and its nearest-neighbor distance is $\ell_\triangle$. Use the squared-radius coordinate
+\begin{equation}
+ s(v)=b|v|^2,
+ \qquad
+ \mathcal L=\{m^2+mn+n^2>0:m,n\in\Z\}
+ \label{f:shell-coordinate}
+\end{equation}
+to describe its nonzero shells. The first shell coordinates are $1,3,4,7,9,12,13,16,\ldots$.
+
+In two dimensions, if $\det M=1$, then
+\[
+ M^{-\mathsf T}=J M J^{-1},\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Since $J^{-1}\Z^2=\Z^2$, one has $\Gamma^*=J\Gamma$. In particular, $\Lambda_\triangle^*=J\Lambda_\triangle$, so the two lattices have exactly the same shell radii. This property is usually called isoduality: equality after a rotation. It does not say that each reciprocal-lattice point coincides with a direct-lattice point in the same coordinate frame.
+
+\subsection{The sphere-packing linear programming bound: proof in the periodic case}
+
+Let $\mathcal C=\Gamma+\{p_1,\ldots,p_n\}$, where the $p_i$ are inequivalent modulo the period lattice. The fundamental-cell volume is $v$, the center density is $n/v$, and the distance between any two distinct centers is at least $r_0$. Suppose a real, even Schwartz function $f$ satisfies
+\begin{equation}
+ \widehat f\ge0,\qquad \widehat f(0)>0,
+ \qquad f(x)\le0\quad (|x|\ge r_0),
+ \label{f:packing-input}
+\end{equation}
+The Cohn--Elkies bound then states that
+\begin{equation}
+ \frac nv\le\frac{f(0)}{\widehat f(0)},\qquad
+ \Delta_{\rm packing}\le |B_{r_0/2}|\frac{f(0)}{\widehat f(0)}.
+ \label{f:packing-bound}
+\end{equation}
+The proof bounds the same sum from above and below. In direct space, every term other than $i=j,z=0$ is nonpositive, and hence
+\[
+ \sum_{i,j=1}^n\sum_{z\in\Gamma}f(z+p_i-p_j)\le n f(0).
+\]
+Applying Poisson summation to each translate shows that the left-hand side equals
+\[
+ \frac1v\sum_{w\in\Gamma^*}\widehat f(w)
+ \left|\sum_{i=1}^n e^{2\pi\ii w\cdot p_i}\right|^2
+ \ge\frac{n^2}v\widehat f(0).
+\]
+Combining the two inequalities proves the result. The density bound extends to general nonperiodic packings by retaining the centers in a large container, inserting a boundary gap of fixed width, and then periodizing. The separation constraint ensures that the boundary loss is of surface order. A complete treatment of the density definitions and this extension is given in \cite{ce2003}.
+
+If a lattice attains equality, every nonzero direct-lattice vector must lie at a zero of $f$, and every nonzero reciprocal-lattice vector must lie at a zero of $\widehat f$. For radial functions, zeros of a nonpositive function and zeros of a nonnegative function in the interior of the allowed radius interval have at least even order. The minimum permitted distance $r_0$ is an endpoint of that interval, so the first direct-space zero may be simple. It would be incorrect to describe all packing zeros as double zeros.
+
+\subsection{What the eight- and twenty-four-dimensional results provide}
+
+Viazovska's eight-dimensional packing proof and the subsequent twenty-four-dimensional proof construct special functions for which the preceding bound is attained by the $E_8$ and Leech lattices. CKMRV later proved the stronger property of universal optimality: at fixed density, these two lattices minimize the average pair interaction energy for every nonnegative, completely monotone function of squared distance \cite{via2016,ckmrv2019}. When a long-range potential makes the ordinary lattice energy diverge, the ordinary-energy theorem is understood as a comparison in the extended nonnegative reals. By itself, it has not yet defined a neutralized Coulomb energy.
+
+An important analytic input is a radial interpolation formula that reconstructs $f$ and $\widehat f$ simultaneously. In the appropriate radial Schwartz space, its structure is
+\begin{align}
+ f(x)=\sum_{n\ge n_0}\bigl[
+ &f(r_n)a_n(x)+f'(r_n)b_n(x)\notag\\
+ &+\widehat f(r_n)\widetilde a_n(x)
+ +\widehat f'(r_n)\widetilde b_n(x)\bigr],
+ \quad r_n=\sqrt{2n},
+ \label{f:interpolation-shape}
+\end{align}
+where $n_0=1$ in dimension eight and $n_0=2$ in dimension twenty-four; the derivatives are radial derivatives. Existence of the basis functions, convergence, and sign control are deep theorems and do not follow directly from Poisson summation. The purpose of the formula is nevertheless concrete: it permits the values and slopes of the target potential at lattice radii, together with zero values and zero slopes on the Fourier side, to be encoded in one auxiliary function. The difficult part is to maintain the required global signs between every pair of interpolation nodes, rather than merely checking signs at finitely many sample points.
+
+The planar triangular shell coordinates $m^2+mn+n^2$ have a different distribution, so one cannot simply change the dimension in the eight-dimensional interpolation formula. The planar manuscript supplies a new certificate construction. What this project reuses is the comparison principle and the slack mechanism; the superconducting system is not being interpreted as an eight- or twenty-four-dimensional system.
+
+\section{Gaussian certificates and the derivation of planar universal optimality}
+\label{f:energy}
+
+\subsection{Configurations, energy, and the precise certificate input}
+
+Let $\mathcal C\subset\R^2$ be locally finite and have centered-disk density one:
+\[
+ \mathcal C_R=\mathcal C\cap B_R(0),\qquad
+ N_R=\#\mathcal C_R,\qquad \frac{N_R}{\pi R^2}\longrightarrow1.
+\]
+Neither periodicity, a minimum separation, nor a uniform counting bound in arbitrary translated small disks is assumed. Define the ordered-pair energy by
+\begin{equation}
+ e_{\alpha,R}=\frac1{N_R}
+ \sum_{\substack{x,y\in\mathcal C_R\\x\ne y}}k_\alpha(x-y),
+ \qquad E_\alpha(\mathcal C)=\liminf_{R\to\infty}e_{\alpha,R}.
+ \label{f:energy-definition}
+\end{equation}
+Each pair of particles is counted twice. Under the usual physical unordered-pair convention, both the energy and its excess are divided by two.
+
+\begin{theorem}[Gaussian certificates from the planar manuscript; external input]
+ For every $\alpha>0$, there exists a real radial Schwartz function $f_\alpha$ such that
+ \begin{align}
+ &f_\alpha\le k_\alpha,\qquad \widehat f_\alpha\ge0,\notag\\
+ &f_\alpha(z)=k_\alpha(z)\quad
+ (z\in\Lambda_\triangle\setminus\{0\}),\notag\\
+ &\widehat f_\alpha(w)=0\quad
+ (w\in\Lambda_\triangle^*\setminus\{0\}).
+ \label{f:sharp-certificate}
+ \end{align}
+ This is the input form of \cite[Theorem 1.2]{atomic2026}.
+\end{theorem}
+
+Poisson summation and the contact conditions immediately give
+\begin{equation}
+ E_\alpha(\Lambda_\triangle)
+ =\sum_{z\in\Lambda_\triangle\setminus\{0\}}k_\alpha(z)
+ =\widehat f_\alpha(0)-f_\alpha(0).
+ \label{f:lattice-baseline}
+\end{equation}
+The first equality uses absolute summability. For each fixed lattice vector, the fraction of corresponding pairs retained in a large disk tends to one; Gaussian summability then controls the tail.
+
+\subsection{The finite-window Fourier identity}
+
+Define the finite-window amplitude, pair measure, and diffraction measure by
+\begin{align}
+ M_R(\boldsymbol\xi)&=\sum_{x\in\mathcal C_R}
+ e^{2\pi\ii x\cdot\boldsymbol\xi},\notag\\
+ \nu_R&=\frac1{N_R}\sum_{\substack{x,y\in\mathcal C_R\\x\ne y}}
+ \delta_{x-y},\qquad
+ \sigma_R(\dd\boldsymbol\xi)
+ =\frac{|M_R(\boldsymbol\xi)|^2}{N_R}\,\dd\boldsymbol\xi.
+ \label{f:measures}
+\end{align}
+Neither measure is a probability measure. The total mass of $\nu_R$ is $N_R-1$, while the mass of $\sigma_R$ over the entire frequency plane is usually infinite. Integrals below are therefore taken either over fixed bounded regions or against sufficiently decaying test functions.
+
+Applying Fourier inversion term by term to the finite sum yields
+\begin{align}
+ \int\widehat f_\alpha\,\dd\sigma_R
+ &=\frac1{N_R}\sum_{x,y\in\mathcal C_R}f_\alpha(x-y)\notag\\
+ &=f_\alpha(0)+\int f_\alpha\,\dd\nu_R.
+\end{align}
+Thus, writing
+\[
+ P_\alpha=k_\alpha-f_\alpha\ge0,\qquad
+ H_\alpha=\widehat f_\alpha\ge0,
+\]
+one has the exact identity
+\begin{equation}
+ e_{\alpha,R}=\int P_\alpha\,\dd\nu_R
+ +\int H_\alpha\,\dd\sigma_R-f_\alpha(0).
+ \label{f:finite-identity}
+\end{equation}
+After subtracting the lattice energy, the right-hand side still contains $-H_\alpha(0)$. A finite window does not have a zero-frequency atom of mass exactly one. Simply deleting the zero-frequency point cannot remove this baseline term, because a singleton has zero $\sigma_R$ mass. One must first control the forward scattering peak near the origin, whose width shrinks with the observation window.
+
+\subsection{A forward-peak lemma using centered density alone}
+
+\begin{lemma}
+ For every fixed $\eta>0$,
+ \begin{equation}
+ \liminf_{R\to\infty}\sigma_R(B_\eta)\ge1.
+ \label{f:forward-peak}
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ Fix $u>0$ and choose a smooth radial function $0\le\phi\le1$ that equals one on $B_1$ and is supported in $B_{1+u}$. Set $q_R(\boldsymbol\xi)=R^2\widehat\phi(R\boldsymbol\xi)$. Fourier inversion gives
+ \[
+ \int_{\R^2}M_R(\boldsymbol\xi)q_R(\boldsymbol\xi)
+ \,\dd\boldsymbol\xi
+ =\sum_{x\in\mathcal C_R}\phi(-x/R)=N_R.
+ \]
+ Since $|M_R|\le N_R$, the discarded region satisfies
+ \[
+ \left|\int_{|\boldsymbol\xi|>\eta}M_Rq_R\right|
+ \le N_R\int_{|v|>\eta R}|\widehat\phi(v)|\,\dd v=o(N_R).
+ \]
+ Cauchy--Schwarz and Plancherel consequently imply
+ \begin{align*}
+ N_R^2(1-o(1))^2
+ &\le\left(\int_{B_\eta}|M_R|^2\right)
+ \left(\int_{B_\eta}|q_R|^2\right)\\
+ &\le N_R\sigma_R(B_\eta)\,R^2\|\phi\|_2^2.
+ \end{align*}
+ Dividing by $N_RR^2\|\phi\|_2^2$ and using
+ $\|\phi\|_2^2\le\pi(1+u)^2$ gives
+ $\liminf_R\sigma_R(B_\eta)\ge(1+u)^{-2}$.
+ Finally, let $u\downarrow0$. No density bound for translated disks was used anywhere in the proof.
+\end{proof}
+
+By \eqref{f:finite-identity}, nonnegativity, and the lemma,
+\[
+ \liminf_R e_{\alpha,R}
+ \ge\min_{B_\eta}H_\alpha-f_\alpha(0).
+\]
+First taking $R\to\infty$ and then letting $\eta\downarrow0$ gives
+\begin{equation}
+ E_\alpha(\mathcal C)\ge H_\alpha(0)-f_\alpha(0)
+ =E_\alpha(\Lambda_\triangle).
+ \label{f:gaussian-minimum}
+\end{equation}
+This completes the explanation of how a Gaussian certificate becomes an energy lower bound for general configurations.
+
+\subsection{Why positive Gaussian mixtures cover physical potentials}
+
+The Bernstein--Widder representation theorem states that a smooth nonnegative function $g:(0,\infty)\to[0,\infty)$ is completely monotone, meaning
+\[
+ (-1)^jg^{(j)}(t)\ge0\quad(j=0,1,\ldots),
+\]
+if and only if it is the Laplace transform of a positive measure. After rescaling the parameter, we write the representation as
+\begin{equation}
+ g(t)=\int_{[0,\infty)}e^{-\pi\alpha t}\,\mu(\dd\alpha).
+ \label{f:bernstein}
+\end{equation}
+The measure need not have finite total mass, so $g$ may diverge at the origin. The representation theorem itself is a classical external result. Once the representation is given, however, the deduction of universal optimality from Gaussian comparisons can be proved completely here.
+
+Along any window sequence realizing $E_g(\mathcal C)$, Tonelli's theorem and Fatou's lemma give
+\begin{align}
+ E_g(\mathcal C)
+ &=\lim_j\int e_{\alpha,R_j}\,\mu(\dd\alpha)\notag\\
+ &\ge\int\liminf_j e_{\alpha,R_j}\,\mu(\dd\alpha)
+ \ge\int E_\alpha(\Lambda_\triangle)\,\mu(\dd\alpha)\notag\\
+ &=\sum_{z\in\Lambda_\triangle\setminus\{0\}}g(|z|^2).
+ \label{f:mixture-minimum}
+\end{align}
+All the original Gaussian energies are nonnegative, so Fatou's lemma applies directly. If $\mu$ has an atom at parameter zero, the energy per particle of the constant kernel diverges with $N_R$. The inequality then remains valid in the extended nonnegative reals.
+
+After density normalization, the London model has parameter $L=\lambda_{\rm L}\sqrt\rho$. The integral representation of the Bessel function \cite[10.32.10]{dlmf} gives
+\[
+ K_0(r/L)=\frac12\int_0^\infty
+ e^{-u-r^2/(4L^2u)}\frac{\dd u}{u}.
+\]
+Setting $\alpha=(4\pi L^2u)^{-1}$ and reversing the integration endpoints yields
+\begin{equation}
+ K_0(\sqrt t/L)=\int_0^\infty e^{-\pi\alpha t}
+ \frac{e^{-1/(4\pi L^2\alpha)}}{2\alpha}\,\dd\alpha.
+ \label{f:london-mixture}
+\end{equation}
+The weight is positive, so Gaussian optimality applies to the London pair energy. This potential decays exponentially at infinity and has a logarithmic singularity at the origin. Its lattice energy is finite; a competing configuration must additionally be assumed to have finite energy before a finite energy excess can be discussed.
+
+Similarly, for $\mu_Y>0$,
+\begin{equation}
+ \frac{e^{-\mu_Y\sqrt t}}{\sqrt t}
+ =\int_0^\infty e^{-\pi\alpha t}
+ \alpha^{-1/2}e^{-\mu_Y^2/(4\pi\alpha)}\,\dd\alpha.
+ \label{f:yukawa-mixture}
+\end{equation}
+This can be verified by evaluating $\int_0^\infty y^{-1/2}e^{-ty-\mu_Y^2/(4y)}\dd y
+=\sqrt{\pi/t}\,e^{-\mu_Y\sqrt t}$ and setting $y=\pi\alpha$. Equation \eqref{f:yukawa-mixture} is the three-dimensional screened $1/r$ potential restricted to planar sites, whereas the two-dimensional screened Green kernel is $K_0$. Both admit positive mixtures, but they describe different physical models.
+
+\section{From optimality to stability: the two destinations of the energy excess}
+\label{f:stability}
+
+\subsection{Two cutoff radii and the joint slack}
+
+Assume $E_\alpha(\mathcal C)<\infty$ and write
+\[
+ \delta_\alpha=E_\alpha(\mathcal C)-E_\alpha(\Lambda_\triangle)\ge0.
+\]
+Choose any sequence for which $e_{\alpha,R_j}\to E_\alpha(\mathcal C)$. For a fixed observation radius $r_0>0$ and a second radius $0<\eta<r_0$, equation \eqref{f:finite-identity} gives
+\begin{align*}
+ e_{\alpha,R_j}+f_\alpha(0)
+ \ge\int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}
+ +\min_{B_\eta}H_\alpha\,\sigma_{R_j}(B_\eta).
+\end{align*}
+The entire first integral is retained, the second integral retains the fixed observation band, and the final term pays for the baseline mass of the forward peak. The left-hand side converges to a finite value, so taking the upper limit of the first two terms gives
+\begin{align}
+ \limsup_j\left[
+ \int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}\right]
+ \le\delta_\alpha+H_\alpha(0)-\min_{B_\eta}H_\alpha.
+\end{align}
+The expression in brackets is independent of $\eta$. Letting $\eta\downarrow0$ therefore gives the exact budget
+\begin{equation}
+ \limsup_j\left[
+ \int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}\right]
+ \le\delta_\alpha.
+ \label{f:joint-slack}
+\end{equation}
+The order of limits is first $R_j\to\infty$ and then $\eta\downarrow0$, while the observation-band radius $r_0$ remains fixed throughout. This argument does not establish estimates for observed frequencies that tend to zero simultaneously with the window limit.
+
+\subsection{True lattice shells and additional nodes in the planar certificate}
+
+The planar atomic construction chooses the interpolation nodes
+\begin{align}
+ I&=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},\notag\\
+ \mathcal N&=\{n\in\Z_{>0}:n\bmod36\in I\}.
+ \label{f:interpolation-nodes}
+\end{align}
+One has $\mathcal L\subsetneq\mathcal N$. The interpolation prescribes the value and derivative of $f_\alpha$ to agree with those of the Gaussian, and prescribes the value and derivative of $\widehat f_\alpha$ to be zero. These conditions hold at every node in $\mathcal N$. Consequently, both nonnegative slacks also vanish at some nodes that are not true lattice distances.
+
+In particular, $40\in\mathcal N$ because $40\bmod36=4$, but $40\notin\mathcal L$. The latter assertion follows from reduction modulo two: if $m^2+mn+n^2$ is even, both variables $m,n$ must be even. A representation of $40$ would therefore, after division by four, give a representation of $10$ by the same quadratic form and again force both variables to be even, contradicting the fact that $10$ is not divisible by four. Thus certificate slack alone cannot penalize mass located exactly at node $40$.
+
+\begin{assumption}[Quantitative nondegeneracy on a fixed range]
+ For the specified $\alpha>0$ and $S>0$, there is a constant $c_\alpha(S)>0$ such that
+ \begin{equation}
+ P_\alpha(v),\ H_\alpha(v)
+ \ge c_\alpha(S)\operatorname{dist}(s(v),\mathcal N)^2
+ \quad(0\le s(v)\le S).
+ \label{f:nondegeneracy}
+ \end{equation}
+\end{assumption}
+Each function in this assumption uses the variable in its own space. The assumption is stronger than \eqref{f:sharp-certificate}: nonnegativity and prescribed zeros do not rule out additional zeros, fourth-order zeros, or very small curvature. A stability proof must check this input separately.
+
+The project notes extract the following proposed explicit lower bound from the sign margins in the original construction. For $h_{\rm d}=17/50$ and $a\ge1$, set
+\begin{align}
+ z_a&=[\pi(a/b-h_{\rm d})]^{-1},\notag\\
+ Q_1&=\left(\frac\pi{18}\right)^2
+ \prod_{i\in I\setminus\{1\}}
+ \left(2\sin\frac{\pi(1-i)}{36}\right)^2,
+ \qquad D_a=Q_1z_a e^{1/z_a}.
+\end{align}
+The extracted coefficient is
+\begin{equation}
+ c_\alpha(S)=\frac{0.00024\,e^{-\pi h_{\rm d}S}}
+ {D_{\max(\alpha,1/\alpha)}}
+ \begin{cases}1,&\alpha\ge1,\\\alpha^{-1},&0<\alpha<1.\end{cases}
+ \label{f:proposed-constant}
+\end{equation}
+The entry point for an independent check is the project's \texttt{certificate.md}: the interval-by-interval Bernstein margins, the denominator comparison on the first right half-cell, and the infinite-correction error must all be checked against the source. This formula is retained here as \emph{a project-extracted input awaiting independent review}; validity of the source's main theorem does not by itself certify this extraction. The stability statements below depend only on \eqref{f:nondegeneracy}, not on this particular conservative formula. To allow subsequent work to check the number without guessing its origin, we now give the algebraic steps that convert the source margins into the formula.
+
+First take $\alpha\ge1$ and abbreviate $z=z_\alpha$ and $D=D_\alpha$. The normalized profiles in the source satisfy
+\[
+ G(s)=Q_1z e^{(1-s)/z},\qquad
+ P_\alpha=\frac{e^{-\pi h_{\rm d}s}}D(G-J_1),\qquad
+ H_\alpha=\frac{e^{-\pi h_{\rm d}s}}D J_2.
+\]
+At a nearest positive node $m$, the constant and linear terms of both $G-J_1$ and $J_2$ vanish. Setting $v=s-m$, the quantities requiring lower bounds are the quotients after deletion of those two orders,
+$[G(s)-J_1(s)]/v^2$ and $J_2(s)/v^2$. The interval margins in the source's Proposition 6.4 can be organized as follows.
+\begin{center}
+\begin{tabular}{c|c|c}
+ Range of $s$ & Direct-space quotient bound & Fourier quotient bound\\\hline
+ $[0,1]$ & $0.032$ & $0.032$\\
+ $[1,2]$ & $0.0027$ & $0.007$\\
+ $[2,14.5]$ & $0.00024$ & $0.00024$\\
+ $[14.5,23]$ & $0.0039891$ & $0.0039891$\\
+ $(23,\infty)$ & $0.00024037$ & $0.00024037$
+\end{tabular}
+\end{center}
+The first row comes from $0.05-0.018$, and the third from $0.0004-0.00016$. Global control in the final two rows uses a lower bound for the sine-square product and a curvature-error estimate for the remaining column functions: the positive barriers are respectively $0.018$ and $0.000324$, while the curvature budgets are $0.0140109$ and $0.00008363$. Thus the infinite tail is covered as well; the table does not treat signs outside a finite grid as an empirical fact.
+
+The direct-space quotient bound $0.0027$ in the second row requires an additional ratio estimate. Take $m=1$, $0\le v\le1$, $Z=0.391$, and $t=z/Z\in(0,1]$. After the error allowance in the source has been subtracted, the lower bound can be written as a cubic polynomial $A(t)$ divided by the positive denominator
+\[
+ B(t)=v^2+4Zv t+6Z^2t^2
+\]
+The first coefficient of $A$ in the cubic Bernstein basis is at least $0.017v$, and its other three coefficients are at least $0.0095$. The quadratic Bernstein coefficients of $B$ are
+\[
+ B_0=v^2,\qquad B_1=v^2+2Zv,\qquad
+ B_2=v^2+4Zv+6Z^2<3.5.
+\]
+Elevating its degree to three gives the coefficients
+\[
+ B_0,\quad\frac{B_0+2B_1}{3},\quad
+ \frac{2B_1+B_2}{3},\quad B_2.
+\]
+The first is at most $v$, and the others are at most $3.5$. Since
+$0.017>0.0027$ and $0.0095>0.0027\times3.5$, every Bernstein coefficient of $A-0.0027B$ is nonnegative. The basis functions are nonnegative on $[0,1]$, so $A/B\ge0.0027$. At $v=0$, the actual $z>0$ still makes the denominator positive. This completes the half-cell that is most easily missed.
+
+The smallest lower bound in the table is $0.00024$. Multiplying back by the normalization factor and using
+$e^{-\pi h_{\rm d}s}\ge e^{-\pi h_{\rm d}S}$ proves the $\alpha\ge1$ part of \eqref{f:proposed-constant}. At a node, use twice differentiability and continuous extension. The factor for $\alpha<1$ follows from the Fourier-complement relation below. This derives the passage from finite sign margins to a stability constant. The exact arithmetic proofs of the source's finite margins and infinite-correction norm bounds remain part of the certificate input being invoked.
+
+The central tasks in the auxiliary-function construction can now be stated explicitly. The sine-square product
+\[
+ Q(s)=\prod_{i\in I}\left(2\sin\frac{\pi(s-i)}{36}\right)^2
+\]
+provides double zeros at the nodes; Gaussian-damped column functions prescribe values and first derivatives; two finite $20\times20$ blocks determine the finite interpolation coefficients; a summable infinite-tail correction repairs the data at subsequent nodes; and Bernstein inequalities between nodes establish the global signs. Neither invertibility of a finite matrix nor positivity on a numerical grid can replace the last two steps. For $0<\alpha<1$, the extension is obtained by
+\begin{equation}
+ f_\alpha=k_\alpha-\alpha^{-1}\widehat f_{1/\alpha},\qquad
+ P_\alpha=\alpha^{-1}H_{1/\alpha},\qquad
+ H_\alpha=\alpha^{-1}P_{1/\alpha}
+ \label{f:reciprocal-parameter}
+\end{equation}
+The two slacks are therefore exchanged. This uses the planar Gaussian Fourier normalization.
+
+\subsection{Second moments and off-shell intensity on fixed frequency bands}
+
+Let $d(s)=\operatorname{dist}(s,\mathcal N)$ and define
+\begin{align}
+ T_R(r_0,S)=
+ &\int_{s(x)\le S}d(s(x))^2\,\nu_R(\dd x)\notag\\
+ &+\int_{|\boldsymbol\xi|\ge r_0,\ s(\boldsymbol\xi)\le S}
+ d(s(\boldsymbol\xi))^2\,\sigma_R(\dd\boldsymbol\xi).
+ \label{f:shell-moment}
+\end{align}
+Equations \eqref{f:joint-slack} and \eqref{f:nondegeneracy} imply
+\begin{equation}
+ \limsup_j T_{R_j}(r_0,S)
+ \le\frac{\delta_\alpha}{c_\alpha(S)}.
+ \label{f:moment-bound}
+\end{equation}
+On a region where $d(s)\ge u>0$, the indicator inequality $1_{\{d\ge u\}}\le d^2/u^2$ bounds the sum of the corresponding direct-space and Fourier-space off-shell masses by
+\begin{equation}
+ \frac{\delta_\alpha}{c_\alpha(S)u^2}
+ \quad\text{in the upper limit}.
+ \label{f:tail-bound}
+\end{equation}
+This controls total intensity. A sufficiently weak satellite peak may remain at a location far from the shells as long as its intensity is small enough. The bound does not imply that every nonzero peak lies near a lattice shell.
+
+Take a fixed frequency band $B\subset\{|\boldsymbol\xi|\ge r_0,\ s(\boldsymbol\xi)\le S\}$ with $r_0>0$. Only if one additionally knows $\liminf_j\sigma_{R_j}(B)\ge m_B>0$ may the unnormalized second moment be divided by the mass to give the normalized RMS bound
+\begin{equation}
+ \limsup_j\left[
+ \frac{\int_Bd(s)^2\,\dd\sigma_{R_j}}
+ {\sigma_{R_j}(B)}\right]^{1/2}
+ \le\sqrt{\frac{\delta_\alpha}{c_\alpha(S)m_B}}.
+ \label{f:rms}
+\end{equation}
+To interpret this as a width about a specified true shell $s_*=br_*^2\in\mathcal L$, the band $B$ must also lie entirely within the nearest-node cell of $s_*$ in the interpolation-node set $\mathcal N$. Then $d(s)=|s-s_*|$, and $r_*>0$, so
+$|s-s_*|=b\bigl||\boldsymbol\xi|-r_*\bigr|
+(|\boldsymbol\xi|+r_*)$. Thus squared-radius RMS and radius RMS control one another on a fixed positive-radius band. This conclusion does not provide a full width at half maximum and does not prescribe a peak profile or an azimuthal intensity distribution.
+
+\subsection{Stability for a mixed potential must retain a common observation subsequence}
+
+Suppose $g(t)=\int_{(0,\infty)}e^{-\pi\alpha t}\mu(\dd\alpha)$, with both $E_g(\Lambda_\triangle)$ and $E_g(\mathcal C)$ finite. Choose a compact interval $I_0\subset(0,\infty)$ satisfying
+\[
+ 0<\mu(I_0)<\infty,\qquad
+ c_{g,I_0}(S):=\int_{I_0}c_\alpha(S)\mu(\dd\alpha)>0.
+\]
+Require $c_\alpha(S)$ to be measurable and the integral to be finite. For example, it suffices that this coefficient have a positive lower bound and a finite upper bound on $I_0$. Choose any window sequence realizing $E_g(\mathcal C)$ and then pass to a subsequence along which $T_{R_j}\to L_*:=\limsup_jT_{R_j}$, temporarily allowing $L_*=\infty$.
+
+For every fixed $\alpha\in I_0$ and $0<\eta<r_0$, the finite-window identity gives
+\[
+ e_{\alpha,R_j}\ge c_\alpha(S)T_{R_j}
+ +\min_{B_\eta}H_\alpha\,\sigma_{R_j}(B_\eta)-f_\alpha(0).
+\]
+Taking the lower limit first, and then letting $\eta\downarrow0$, yields
+\begin{equation}
+ \liminf_j e_{\alpha,R_j}
+ \ge E_\alpha(\Lambda_\triangle)+c_\alpha(S)L_*
+ \quad(\alpha\in I_0).
+\end{equation}
+For $\alpha$ outside this interval, the same argument at least retains the lattice baseline. Apply Fatou's lemma to the nonnegative original finite-window energies, rather than to the possibly signed finite-window excesses, to obtain
+\begin{align}
+ E_g(\mathcal C)
+ &\ge\int\liminf_j e_{\alpha,R_j}\,\mu(\dd\alpha)\notag\\
+ &\ge E_g(\Lambda_\triangle)+c_{g,I_0}(S)L_*.
+\end{align}
+Finiteness of the energy excludes $L_*=\infty$. Therefore
+\begin{equation}
+ \limsup_jT_{R_j}(r_0,S)
+ \le\frac{E_g(\mathcal C)-E_g(\Lambda_\triangle)}
+ {c_{g,I_0}(S)}.
+ \label{f:mixed-moment}
+\end{equation}
+This is the version required for the London potential. Choosing an energy-realizing sequence separately for each Gaussian and then integrating those conclusions would not prove that the estimate is observable in the same physical window.
+
+\subsection{An exact identity for periodic configurations and the normalization of the structure factor}
+
+Let $\mathcal C=\Gamma+\{p_1,\ldots,p_n\}$ have density one, so that $v=n$. Its ordered-pair energy per particle is
+\[
+ E_k(\mathcal C)=\frac1n\sum_{i,j=1}^n\sum_{z\in\Gamma}'
+ k(z+p_i-p_j),
+\]
+where the prime deletes only $i=j,z=0$. For Schwartz kernels and exponentially decaying screened potentials with finite energy, this is the limit in the large-disk definition. Define
+\[
+ a_w=\frac1{n^2}\left|\sum_{i=1}^n e^{2\pi\ii w\cdot p_i}\right|^2,
+ \quad w\in\Gamma^*,\qquad a_0=1.
+\]
+The normalized infinite-volume diffraction atoms have weights $a_w$, rather than an amplitude square missing one factor of $n$. Poisson summation gives
+\begin{align}
+ E_k(\mathcal C)=\widehat f(0)-f(0)
+ &+\frac1n\sum_{i,j,z}'(k-f)(z+p_i-p_j)\notag\\
+ &+\sum_{w\in\Gamma^*\setminus\{0\}}a_w\widehat f(w).
+ \label{f:periodic-slack}
+\end{align}
+When $f$ is a sharp certificate for the triangular lattice, the first term is the minimum energy. The remaining two terms are nonnegative and are respectively the direct-space and Fourier-space slacks. There is no finite-window forward-peak error in the periodic model.
+
+Any nonsharp minorant still gives \eqref{f:periodic-slack}, but the first term no longer equals the triangular-lattice energy. A numerical verification using such a function must subtract the two residual slacks of the triangular lattice itself; they cannot be mistakenly treated as zero.
+
+\subsection{From shell control to local crystalline order: what is proved and what still needs review}
+
+Equation \eqref{f:moment-bound} is a conditional consequence derived rigorously from the finite-window identity and the quantitative certificate input. Upgrading it to local triangular-lattice structure requires geometric steps. One short-range step can be proved directly: for $0<u<1$, connect every unordered pair satisfying $s(x-y)<1-u$ by an edge. Each edge contributes twice to the ordered-pair measure, and $d(s)>u$, so the edge count $D_j$ satisfies
+\[
+ \limsup_j\frac{2D_j}{N_{R_j}}
+ \le\frac{\delta_\alpha}{c_\alpha(1)u^2}.
+\]
+Delete one endpoint from each edge. This removes at most $D_j$ points and leaves a set with minimum separation at least $\ell_\triangle\sqrt{1-u}$. Placing a disk of radius half this separation at every retained point gives a disk packing with density near the optimum. For sufficiently small $q=\delta_\alpha/c_\alpha(1)>0$, balance $u$ against $q/u^2$ by choosing $u=q^{1/3}$. The deleted fraction and the relative packing-density loss are then both $O(q^{1/3})$.
+
+The subsequent geometry must show that most points actually have six near neighbors, propagate orientation along shared neighbor bonds, and finally control the two-way matching of actual points and ideal lattice sites as well as the window boundary. The current project draft proposes a window radius $R_{\rm win}\asymp\ell_\triangle q^{-1/24}$, an exceptional-root fraction $O(q^{1/12})$, and a Hausdorff error $O(\ell_\triangle q^{1/12})$. These are further derivations internal to the project. The entry points for independent review are \texttt{local-order.md}, \texttt{windows.md}, and \texttt{true-shells.md}. This chapter does not replace those proofs with a short verbal rigidity argument, nor does it present these exponents as direct consequences of the Gaussian optimality theorem.
+
+If the local-window conclusion and the pair-count estimates for exceptional points both hold, one can further compare diffraction against fixed radial Schwartz tests with the shell multiplicities of the triangular reciprocal lattice. This supplies a lower mass bound on true shells and hence the denominator condition in \eqref{f:rms}. Nonradial tests instead permit a common distribution of local orientations. The additional interpolation-node problem is handled by this geometric information, not merely by changing the Gaussian parameter.
+
+\subsection{The BRR stability results and the position of this project}
+
+BRR \cite{brr2023} use the sharp packing functions in dimensions eight and twenty-four to prove stability. The basic mechanism is that a small density loss forces the total magnitude of the negative direct-space terms to be small; quantitative lower bounds near zeros place most relevant distances near lattice shells; and lattice geometry converts these approximate distance constraints into local lattice structure.
+
+Three levels of the source results must be distinguished accurately. For \emph{lattices} with the minimum vector length fixed and covolume at most $1+\varepsilon$, Theorems 1.3--1.4 control basis vectors by $O(\varepsilon)$ after an orthogonal transformation. The shorter proof of Proposition 3.1 gives only the weaker $O(\sqrt\varepsilon)$ bound. For general periodic packings, Theorems 1.5--1.6 give the typical local-window radius
+\[
+ R_\varepsilon=\frac{|\log\varepsilon|}{\log|\log\varepsilon|},
+\]
+and closeness to a lattice fragment in a sense that allows a small fraction of missing points. The local Hausdorff error is of order $\varepsilon^{1/4-o(1)}$. Later parts of the source extend the results to packings in containers, so general nonperiodicity by itself is not a novelty claim for the present project.
+
+The polycrystalline example also shows that near-optimal energy or density may coexist with large grains of different orientations. Appropriate targets for this project are therefore fixed-band intensity estimates, local windows, and orientation mixtures, rather than forcing the entire infinite sample to approach one single crystal with a fixed orientation. The specific additional questions are quantitative margins for a planar \emph{energy} certificate and the diffraction information that can be extracted from the Fourier side. The full GL model also requires the renormalized stability and quantitative error transfer discussed in the preceding chapter. The London point-model estimates in this chapter have not automatically completed that step.

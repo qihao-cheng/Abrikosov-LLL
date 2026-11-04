@@ -1,0 +1,18 @@
+{
+  "title": "Lectures on Coulomb and Riesz gases",
+  "authors": [
+    "Sylvia Serfaty"
+  ],
+  "year": "2024",
+  "journal": "Colloquium Publications",
+  "publisher_url": "https://doi.org/10.1090/coll/070",
+  "source": "arxiv",
+  "arxiv": "2407.21194",
+  "arxiv_url": "https://arxiv.org/abs/2407.21194",
+  "doi": "10.1090/coll/070",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "filename": "1_atomic_certificate.pdf",
+    "pages": 31,
+    "bytes": 481427,
+    "sha256": "83E0D874119ABAE56DB94FB1ECD6EBB794753D4982464B4F9788E5158708BE93",
+    "title_checked": true,
+    "source_url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf"
+  },
+  {
+    "filename": "2_universal_optimality.pdf",
+    "pages": 70,
+    "bytes": 792444,
+    "sha256": "50DAA477C52B1F3E179764794506F0037D26C2EC130D1D6E817626F4E0B689F3",
+    "title_checked": true,
+    "source_url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Universal-optimality-of-the-triangular-lattice-September-23-2026/paper.pdf"
+  },
+  {
+    "filename": "3_circle_packing_certificate.pdf",
+    "pages": 49,
+    "bytes": 540259,
+    "sha256": "3A532659C4AA989D4D9CCA9D33810940B61C835597BB0B1B50C16D3487001329",
+    "title_checked": true,
+    "source_url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf"
+  },
+  {
+    "filename": "4_coulomb_renormalized_energy.pdf",
+    "pages": 49,
+    "bytes": 608497,
+    "sha256": "6F640E977AED5D3B876E6A275A85C8549575051FB21181FB3159FBA8596FCC4A",
+    "title_checked": true,
+    "source_url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026/paper.pdf"
+  },
+  {
+    "filename": "sandier_serfaty_2012_GL_to_vortex_lattice.pdf",
+    "pages": 109,
+    "bytes": 1104246,
+    "sha256": "3FB62486229302377286D3709C1D3BF1135D4A07259AE2BDCD6BF7EEA5040181",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1011.4617"
+  },
+  {
+    "filename": "serfaty_coulomb_gases_GL_lectures.pdf",
+    "pages": 155,
+    "bytes": 1697234,
+    "sha256": "8F432212CCB9CA9B0EA1962688DD20131873A5CCB2E17BC8A33A65427F8C5552",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1403.6860"
+  },
+  {
+    "filename": "FHSS_2012_microscopic_derivation_GL.pdf",
+    "pages": 44,
+    "bytes": 518861,
+    "sha256": "70C67F79C37A2755FB5CD32CF307DC8A2C65B00C077144DA237F8119AA6733F5",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1102.4001"
+  },
+  {
+    "filename": "aftalion_blanc_LLL_vortex_distribution.pdf",
+    "pages": 5,
+    "bytes": 267669,
+    "sha256": "6B88075CBB41F06305D228AFB8E5A769BD539681CDCAF58BDE9A7831FDA7A133",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/cond-mat/0508521"
+  },
+  {
+    "filename": "aftalion_serfaty_LLL_abrikosov.pdf",
+    "pages": 20,
+    "bytes": 231879,
+    "sha256": "6EA68D12A3456851379A4C8C1DB93D6E699055C81AFF9106186DD4C9B4D05604",
+    "title_checked": true,
+    "source_url": "https://math.nyu.edu/~serfaty/glas9.pdf"
+  },
+  {
+    "filename": "petrache_serfaty_2019_crystallization_from_cohn_kumar.pdf",
+    "pages": 10,
+    "bytes": 209152,
+    "sha256": "25E9C655D0FEE80708E7BB982982EDB8D755DBA2C222D4E7DC9CA835340FB363",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1908.09714"
+  },
+  {
+    "filename": "betermin_sandier_renormalized_energy_sphere.pdf",
+    "pages": 29,
+    "bytes": 339421,
+    "sha256": "124F677A4D6CB5098B127877008FD7E05E651CCCD12EEA2F3623639208339110",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1404.4485"
+  },
+  {
+    "filename": "BHS_next_order_term_sphere.pdf",
+    "pages": 31,
+    "bytes": 983916,
+    "sha256": "1A1F545E0634693D82D5EBE4A5564CA640E35F1A47D436695C65DA1C764FAD5B",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1202.4037"
+  },
+  {
+    "filename": "cohn_elkies_2003_sphere_packing_bounds.pdf",
+    "pages": 26,
+    "bytes": 227454,
+    "sha256": "BB0C97F2DE33B0DD50A29FA379001D358E59C6EF303FF28AAD3C2C5C703B79CE",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/math/0110009"
+  },
+  {
+    "filename": "cohn_kumar_2007_universally_optimal.pdf",
+    "pages": 50,
+    "bytes": 518221,
+    "sha256": "B0D9EDD5FE997FAECEE9D6624ED278E01EFAAFA51314F2D20419CA03BC27F289",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/math/0607446"
+  },
+  {
+    "filename": "viazovska_2016_E8.pdf",
+    "pages": 24,
+    "bytes": 835011,
+    "sha256": "F9F3A16DA44702BB812D8DB28EF5CB53BD4904FC6815A9BE9EA80B653E341AC7",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1603.04246"
+  },
+  {
+    "filename": "CKMRV_2019_universal_optimality_E8_Leech.pdf",
+    "pages": 100,
+    "bytes": 1075050,
+    "sha256": "398E7E0884C6CF2121C964D12940D7F01E9A9DC7122D18810CCDFF2CBFC3676D",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1902.05438"
+  },
+  {
+    "filename": "radchenko_viazovska_fourier_interpolation.pdf",
+    "pages": 24,
+    "bytes": 317584,
+    "sha256": "1AED85A4CCE49BAE3DAE033C4F3DBC9CA11781131DDCC9D564541475583E8AD6",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1701.00265"
+  },
+  {
+    "filename": "cohn_deCourcyIreland_gaussian_core.pdf",
+    "pages": 30,
+    "bytes": 575790,
+    "sha256": "E090DC332932459BDBE39D662744A36C7E2FA90FB607BC5B946953BF1C833656",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1603.09684"
+  },
+  {
+    "filename": "cohn_conceptual_breakthrough.pdf",
+    "pages": 24,
+    "bytes": 1985513,
+    "sha256": "2F57451337413495D00CF0E4A21300926E0BEA551B5BEFCDE2A93DA74A226C15",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/1611.01685"
+  },
+  {
+    "filename": "faulhuber_shafkulovska_zlotnikov_energy_dimension_2.pdf",
+    "pages": 13,
+    "bytes": 283939,
+    "sha256": "3843691D7B846A99D1F4BDC71F8C1E51CEF6E8F375B5F25FA2C1C3E7544133F6",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/2306.16266"
+  },
+  {
+    "filename": "betermin_lennard_jones_computer_assisted.pdf",
+    "pages": 17,
+    "bytes": 532473,
+    "sha256": "B15A7FC477C11D0FC5EB8DE038158D5854936038073B99255ABB55FCF5D158C4",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/2104.09795"
+  },
+  {
+    "filename": "leble_hexagonal_lattice_locally_optimal.pdf",
+    "pages": 39,
+    "bytes": 808266,
+    "sha256": "5493FF0B7861B254B5B5C5F549ADC0427DF2935DBF83C19F0B8D4D9764D7678D",
+    "title_checked": true,
+    "source_url": "https://arxiv.org/pdf/2511.03353"
+  }
+]

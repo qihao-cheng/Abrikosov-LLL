@@ -1,0 +1,26 @@
+[Th] F. Theil, A proof of crystallization in two dimensions. Comm. Math. Phys. 262 (2006),
+    No. 1, 209–236.
+
+[Ti] M. Tinkham, Introduction to superconductivity. Second edition. McGraw-Hill, New York,
+     1996.
+
+Etienne Sandier
+Université Paris-Est,
+LAMA – CNRS UMR 8050,
+61, Avenue du Général de Gaulle, 94010 Créteil. France
+& Institut Universitaire de France
+sandier@u-pec.fr
+
+Sylvia Serfaty
+UPMC Univ Paris 06, UMR 7598 Laboratoire Jacques-Louis Lions,
+Paris, F-75005 France ;
+CNRS, UMR 7598 LJLL, Paris, F-75005 France
+& Courant Institute, New York University
+251 Mercer st, NY NY 10012, USA
+serfaty@ann.jussieu.fr
+
+
+
+
+                                             109
+

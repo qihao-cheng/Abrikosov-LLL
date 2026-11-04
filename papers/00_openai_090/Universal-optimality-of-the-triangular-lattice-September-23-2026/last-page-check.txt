@@ -1,0 +1,27 @@
+[25] OpenAI. Triangular minimality for planar Coulomb renormalized energy. OpenAI Math Release
+     preprint OAI:Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-
+     2026, 2026.
+[26] Mircea Petrache and Sylvia Serfaty. Next order asymptotics and renormalized energy for
+     Riesz interactions. Journal of the Institute of Mathematics of Jussieu, 16(3):501–569, 2017.
+     Numbered references use arXiv:1409.7534v1 (26 September 2014).
+[27] Mircea Petrache and Sylvia Serfaty. Crystallization for Coulomb and Riesz interactions as a
+     consequence of the Cohn–Kumar conjecture. Proceedings of the American Mathematical Society,
+     148:3047–3057, 2020. Numbered references in this paper use arXiv:1908.09714v3.
+[28] Danylo Radchenko and Maryna Viazovska. Fourier interpolation on the real line. Publications
+     Mathématiques de l’IHÉS, 129:51–81, 2019.
+[29] R. A. Rankin. A minimum problem for the Epstein zeta-function. Proceedings of the Glasgow
+     Mathematical Association, 1(4):149–158, 1953.
+[30] Naser Talebizadeh Sardari. Higher Fourier interpolation on the plane, 2021. Version 2, May 4,
+     2021.
+[31] Jihad Titi and Jürgen Garloff. Matrix methods for the tensorial Bernstein form. Applied
+     Mathematics and Computation, 346:254–271, 2019.
+[32] Jörg Waldvogel. Fast Construction of the Fejér and Clenshaw–Curtis Quadrature Rules. BIT
+     Numerical Mathematics, 46(1):195–202, 2006.
+[33] D. V. Widder. Necessary and sufficient conditions for the representation of a function as a
+     Laplace integral. Transactions of the American Mathematical Society, 33(4):851–892, 1931.
+
+
+
+
+                                               70
+

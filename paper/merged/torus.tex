@@ -1,0 +1,271 @@
+\section{Magnetic tori, pure-state duality, and the sharp bound}
+\label{sec:torus}
+
+We work at magnetic field $2\pi$. The LLL equation and its local
+solutions are
+\begin{equation}\label{eq:torus-LLL}
+ \DD u=0,\qquad \DD=\partial_{\bar z}+\pi z/2,
+ \qquad u(z)=e^{-\pi|z|^2/2}F(z),
+\end{equation}
+with $F$ entire when the state is defined on the plane. A magnetic-periodic
+state need not belong to plane $L^2$; its norms below are cell norms.
+The overlap expansion has a predecessor in
+\cite[Proposition 5.5]{nier}. We give the arbitrary-cell derivation,
+including all holonomies and even or composite flux, and combine it
+with pure-state Fourier duality~\cite{ov2005,ov2018}.
+
+\subsection{Holonomy, dimension, and zero count}
+
+For $a,b\in\mathbb R^2$ put $a\wedge b=a_1b_2-a_2b_1$ and
+$J(a_1,a_2)=(-a_2,a_1)$. Magnetic translations satisfy
+\begin{align}
+ (T_hu)(z)&=e^{i\pi\operatorname{Im}(z\bar h)}u(z-h),
+ \label{eq:magnetic-translation}\\
+ T_aT_b&=e^{i\pi(a\wedge b)}T_{a+b},\qquad
+ T_aT_b=e^{2\pi i(a\wedge b)}T_bT_a,
+ \qquad T_h^{-1}=T_{-h}.
+ \label{eq:torus-weyl-law}
+\end{align}
+They commute with $\DD$; in entire factors,
+\begin{equation}\label{eq:translated-entire}
+ T_hu(z)=e^{-\pi|z|^2/2}
+ e^{\pi z\bar h-\pi|h|^2/2}F(z-h).
+\end{equation}
+
+Fix $\Lambda=D\mathbb Z^2$, $\det D=N\in\mathbb N$, and unit scalars
+\begin{equation}\label{eq:torus-cocycle}
+ \tau_{\lambda+\eta}=e^{-i\pi(\lambda\wedge\eta)}
+ \tau_\lambda\tau_\eta\qquad(\lambda,\eta\in\Lambda).
+\end{equation}
+Specifying the eigenvalues for a basis of the commuting period
+translations determines this cocycle. Let $\LLL_{\Lambda,\tau}$
+be the entire LLL states with $T_\lambda u=\tau_\lambda u$, or equivalently
+\begin{equation}\label{eq:boundary}
+ u(z+\lambda)=s_\lambda(z)u(z),\qquad
+ s_\lambda(z)=\tau_\lambda^{-1}
+ e^{i\pi\operatorname{Im}(z\bar\lambda)}.
+\end{equation}
+Thus $|u|$ is periodic. On a cell $Q$ we use
+$\langle u,v\rangle_Q=\int_Q\bar u v$, conjugate-linear in the first
+entry. A magnetic translation preserving the holonomy is unitary for
+this inner product.
+
+\begin{proposition}[Dimension]\label{prop:dimension}
+For every $\Lambda$ and cocycle above,
+$\dim_{\mathbb C}\LLL_{\Lambda,\tau}=N$.
+\end{proposition}
+\begin{proof}
+After a rotation write a basis as $L,L\omega$, where $L>0$,
+$\operatorname{Im}\omega>0$ and $L^2\operatorname{Im}\omega=N$.
+Let $e^{i\theta_1},e^{i\theta_2}$ be the corresponding boundary
+phases, the inverses of the two $\tau$'s. For the entire factor set
+$H(\zeta)=e^{-i\theta_1\zeta-\pi L^2\zeta^2/2}F(L\zeta)$.
+Then
+\[
+ H(\zeta+1)=H(\zeta),\qquad
+ H(\zeta+\omega)=e^{i\theta_2-i\theta_1\omega}
+ e^{-2\pi iN\zeta-\pi iN\omega}H(\zeta).
+\]
+The Laurent expansion on $\mathbb C^*$ gives a locally normally
+convergent series $H(\zeta)=\sum_{n\in\mathbb Z}c_ne^{2\pi in\zeta}$.
+The second identity is equivalent to
+\[
+ c_{r+kN}=c_r\exp\!
+ \bigl[-ik\theta_2+ik\theta_1\omega
+       +\pi i\omega(2rk+Nk^2)\bigr],
+ \qquad 0\le r<N,\quad k\in\mathbb Z.
+\]
+Each arbitrary choice of $c_0,\ldots,c_{N-1}$ therefore gives a
+solution: the coefficients decay as
+$e^{-\pi N\operatorname{Im}\omega\,k^2+O(|k|)}$, ensuring normal
+convergence on every compact set. Conversely these coefficients
+determine every solution.
+\end{proof}
+
+\begin{proposition}[Zero count]\label{prop:zero-count}
+A nonzero state in $\LLL_{\Lambda,\tau}$ has exactly $N$ zeros
+on $\mathbb C/\Lambda$, counted with multiplicity. In particular a
+one-flux state has a simple zero and its full zero set is a translate
+of its period lattice.
+\end{proposition}
+\begin{proof}
+The local factorization of a holomorphic function gives, distributionally,
+\[
+ \Delta\log|u|=2\pi\sum_p m_p\delta_p-2\pi.
+\]
+The locally integrable function $\log|u|$ is periodic. Its Laplacian
+pairs to zero with the constant function on the torus, so
+$\sum m_p=|Q|=N$, counting identified edge zeros only once.
+\end{proof}
+
+\input{merged/projector}
+
+\subsection{The form factor and the fourth norm}
+
+For $k\in\Lambda^*=D^{-T}\mathbb Z^2$,
+$\lambda\wedge Jk=\lambda\cdot k\in\mathbb Z$, so $T_{Jk}$ preserves
+$\LLL_{\Lambda,\tau}$. Write $\Pi_Q$ for the folded orthogonal
+LLL projection of Proposition~\ref{prop:projector}.
+
+\begin{proposition}[Gaussian form factor]\label{prop:form-factor}
+For $u\in\LLL_{\Lambda,\tau}$ and $k\in\Lambda^*$,
+\begin{equation}\label{eq:form-factor}
+ \Pi_Q(e^{-2\pi i k\cdot z}u)
+ =e^{-\pi|k|^2/2}T_{Jk}u.
+\end{equation}
+For $v=u/\|u\|_{L^2(Q)}$ set
+\begin{equation}\label{eq:measure}
+ k_j=D^{-T}j,\qquad U_j=T_{Jk_j},\qquad
+ q_j=|\langle v,U_jv\rangle_Q|^2,\qquad
+ \mu_v=\sum_{j\in\mathbb Z^2}q_j\delta_{k_j}.
+\end{equation}
+Then
+\begin{equation}\label{eq:beta-overlap}
+ \beta_Q(u)=\frac{N\int_Q|u|^4}{(\int_Q|u|^2)^2}
+ =\sum_{j\in\mathbb Z^2}e^{-\pi|k_j|^2}q_j
+ =\int g_1\,d\mu_v.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Regard $k$ as a complex number. Apply plane reproduction to
+$H(w)=e^{-\pi i\bar k w}F(w)$ at $z-ik$. Its growth is permitted
+because $|u|$ is bounded. The result is
+\[
+ \Pi_Q(e^{-2\pi i k\cdot z}u)(z)
+ =e^{-\pi|z|^2/2}e^{-\pi i\bar k(z-ik)}F(z-ik),
+\]
+which is \eqref{eq:form-factor} by the entire-factor formula for
+$T_{ik}$. The multiplier is $\Lambda$-periodic, so folding has the
+same holonomy as $u$.
+For $\rho=|u|^2$ let
+$\rho_k=N^{-1}\int_Q\rho(z)e^{-2\pi i k\cdot z}\,d^2z$.
+Self-adjointness of $\Pi_Q$, with $\Pi_Qv=v$, gives
+\[
+ \rho_k/\rho_0
+ =e^{-\pi|k|^2/2}\langle v,T_{Jk}v\rangle_Q.
+\]
+Finally, the cell-average Parseval identity
+$N^{-1}\int_Q\rho^2=\sum_{k\in\Lambda^*}|\rho_k|^2$
+proves \eqref{eq:beta-overlap}.
+\end{proof}
+
+\subsection{Finite Weyl duality and two unit atoms}
+
+The identity $NJD^{-T}=DJ$ shows that replacing $j$ by $j+Nn$
+changes $U_j$ only by a unit scalar: the additional translation is
+the period $DJn$. Thus $q$ is a function on
+$G=(\mathbb Z/N\mathbb Z)^2$. It satisfies
+$q_0=1$, $q_{-j}=q_j$ and $0\le q_j\le1$.
+
+\begin{proposition}[Pure-state self-duality]\label{prop:selfdual}
+The finite Weyl operators and their squared overlaps satisfy
+\begin{align}
+ U_jU_\ell&=e^{2\pi i(j\wedge\ell)/N}U_\ell U_j,
+ &\operatorname{tr}(U_j^*U_\ell)&=N\mathbf1_{j=\ell},
+ \label{eq:weyl}\\
+ \frac1N\sum_{j\in G}q_je^{-2\pi i j\cdot h/N}&=q_{Jh}\ge0,
+ &\sum_{j\in G}q_j&=N.
+ \label{eq:qconstraints}
+\end{align}
+In particular, as tempered measures,
+\begin{equation}\label{eq:measure-self-duality}
+ \widehat\mu_v=J_*\mu_v,\qquad
+ \mu_v\ge0,\quad\widehat\mu_v\ge0,\qquad
+ \mu_v(\{0\})=\widehat\mu_v(\{0\})=1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The commutator follows from \eqref{eq:torus-weyl-law} and
+$\det(JD^{-T})=1/N$. For $j\ne0$ in $G$, some $\ell$ has nontrivial
+commutator with $U_j$, forcing $\operatorname{tr}U_j=0$ by conjugation.
+Consequently \eqref{eq:weyl} holds, and Proposition~\ref{prop:dimension}
+makes $U_\ell/\sqrt N$ an orthonormal basis of
+$\operatorname{End}(\LLL_{\Lambda,\tau})$.
+
+Put $P=|v\rangle\langle v|$ and $R_jX=U_jXU_j^*$. Scalar Weyl phases
+cancel in $R$, giving an ordinary unitary representation of $G$ on
+Hilbert--Schmidt space. Purity gives
+$q_j=\langle P,R_jP\rangle_{\rm HS}$, while
+\[
+ R_jU_\ell=e^{-2\pi i j\cdot J\ell/N}U_\ell.
+\]
+The projection onto character $e^{2\pi i j\cdot h/N}$ therefore has
+one-dimensional range spanned by $U_{Jh}$. Applying this projection
+to $P$ yields
+\[
+ \frac1{N^2}\sum_{j\in G}q_je^{-2\pi i j\cdot h/N}
+ =\frac1N|\operatorname{tr}(U_{Jh}^*P)|^2=\frac1Nq_{Jh}.
+\]
+This proves \eqref{eq:qconstraints}, including its $h=0$ case,
+without a half-phase convention or a restriction on $N$.
+
+The weight period lattice is $L=ND^{-T}\mathbb Z^2$, of covolume
+$N$, and $L^*=D\mathbb Z^2/N$. Poisson summation on each residue
+class gives
+\begin{equation}\label{eq:overlap-Poisson}
+ \widehat\mu_v=
+ \sum_{h\in\mathbb Z^2}
+ \left(\frac1N\sum_{j\in G}q_je^{-2\pi i j\cdot h/N}\right)
+ \delta_{Dh/N}
+ =\sum_{h\in\mathbb Z^2}q_{Jh}\delta_{Dh/N}.
+\end{equation}
+The prefactor is the reciprocal covolume $1/N$, not $1/N^2$.
+Using $JD^{-T}=DJ/N$ and $q_{-j}=q_j$ identifies the last measure
+with $J_*\mu_v$. Both origin weights are $q_0=1$.
+\end{proof}
+
+The overlap comb is neither a probability measure nor a pair correlation
+of the zeros. Its atom weights are bounded by one, so both measures
+pair absolutely with Schwartz functions on each fixed lattice. For a
+real even Schwartz function $f$, Fourier inversion gives
+\begin{equation}\label{eq:overlap-pairing}
+ \int f\,d\mu_v=\int\widehat f\,d\widehat\mu_v.
+\end{equation}
+Purity is essential: for a trace-one density matrix $P$, the weights
+$|\operatorname{tr}(PU_j)|^2$ have sum $N\operatorname{tr}(P^2)$,
+and need not equal $\operatorname{tr}(PU_jPU_j^*)$. Thus neither
+the second unit atom nor this self-duality is a general mixed-state
+normalization.
+
+\subsection{The sharp bound and one-flux attainment}
+
+\begin{theorem}[Sharp torus bound]\label{thm:torus-bound}
+Assume Hypothesis~\ref{hyp:H}. On every integer-flux magnetic torus,
+with arbitrary compatible holonomy, every nonzero LLL state satisfies
+\begin{equation}\label{eq:torus-bound}
+ \beta_Q(u)\ge\ThetaTri.
+\end{equation}
+For the function $f$ in (H), the deficit has the exact decomposition
+\begin{equation}\label{eq:two-slacks}
+ \delta:=\beta_Q(u)-\ThetaTri
+ =\int_{x\ne0}(g_1-f)(x)\,d\mu_v(x)
+  +\int_{\xi\ne0}\widehat f(\xi)\,d\widehat\mu_v(\xi).
+\end{equation}
+If $\Lambda$ is a finite-index sublattice of a rotated copy of $A$,
+equality is attained for every compatible holonomy.
+\end{theorem}
+\begin{proof}
+Poisson summation on the unit-area triangular lattice and the contacts
+in (H) give $\ThetaTri=1-f(0)+\widehat f(0)$. Subtract $f$ from
+$g_1$ in \eqref{eq:beta-overlap}, use \eqref{eq:overlap-pairing}, and
+remove the two unit origin atoms. The result is \eqref{eq:two-slacks};
+each remaining integral is nonnegative by (H).
+
+For flux one, $G$ is trivial, so $q_j=1$ for all $j$ and
+\begin{equation}\label{eq:one-flux-theta}
+ \beta_Q(u)=\sum_{k\in\Lambda^*}e^{-\pi|k|^2}.
+\end{equation}
+On $A$ this is $\ThetaTri$. Its one-dimensional space has a state
+whose zero set is a translate of $A$, all zeros simple, by
+Proposition~\ref{prop:zero-count}. Rotate and restrict this state
+to any finite-index sublattice $\Lambda$ of its lattice; the cell
+ratio remains unchanged. Under $T_h$ the period eigenvalues become
+$\tau'_\lambda=e^{2\pi i(\lambda\wedge h)}\tau_\lambda$.
+For any basis $a,b$ of $\Lambda$, the map
+$h\mapsto(a\wedge h,b\wedge h)$ is invertible. Modulo integers it
+therefore realizes every pair of prescribed holonomies.
+\end{proof}
+
+The value of the bound uses only (H). Classification of all equality
+states requires the additional support information used below; it does
+not follow merely from contact at the triangular lattice.

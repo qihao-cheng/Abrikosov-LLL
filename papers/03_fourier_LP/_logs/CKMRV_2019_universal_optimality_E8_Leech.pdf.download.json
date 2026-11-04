@@ -1,0 +1,25 @@
+{
+  "title": "Universal optimality of the $E_8$ and Leech lattices and interpolation formulas",
+  "authors": [
+    "Henry Cohn",
+    "Abhinav Kumar",
+    "Stephen D. Miller",
+    "Danylo Radchenko",
+    "Maryna Viazovska"
+  ],
+  "year": "2019",
+  "journal": "Annals of Mathematics",
+  "publisher_url": "https://doi.org/10.4007/annals.2022.196.3.3",
+  "source": "arxiv",
+  "arxiv": "1902.05438",
+  "arxiv_url": "https://arxiv.org/abs/1902.05438",
+  "doi": "10.4007/annals.2022.196.3.3",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\03_fourier_LP\\[2019cohn] Universal-optimality-of-the-E_8-and-Leech-lattices-and-interpolation-formulas",
+  "ok": true,
+  "status": "downloaded"
+}

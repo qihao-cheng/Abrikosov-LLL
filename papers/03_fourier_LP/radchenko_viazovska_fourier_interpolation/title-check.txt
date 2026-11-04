@@ -1,0 +1,58 @@
+                                                        FOURIER INTERPOLATION ON THE REAL LINE
+
+                                                                DANYLO RADCHENKO AND MARYNA VIAZOVSKA
+
+                                                  Abstract. In this paper we construct an explicit interpolation formula for Schwartz
+                                                  functions on the real line. The formula expresses the value of a function at any
+                                                           √ in √terms√of the values of the function and its Fourier transform on the
+                                                  given point
+                                                  set {0, ± 1, ± 2, ± 3, . . . }. The functions in the interpolating basis are constructed
+                                                  in a closed form as an integral transform of weakly holomorphic modular forms for the
+                                                  theta subgroup of the modular group.
+arXiv:1701.00265v2 [math.NT] 14 Feb 2020
+
+
+
+
+                                                                             1. Introduction
+                                             Let f : R → R be an integrable function and let fb be the Fourier transform of f :
+                                                                                 Z ∞
+                                                                        b
+                                                                        f (ξ) =       f (x)e−2πiξx dx.
+                                                                                           −∞
+
+                                           The classical Whittaker-Shannon interpolation formula (see [19], [15]) states that if the
+                                           Fourier transform fb is supported in [−w/2, w/2], then
+                                                                                X
+                                           (1)                         f (x) =     f (n/w) sinc(wx − n),
+                                                                                     n∈Z
+
+                                           where sinc(x) = sin(πx)/(πx) is the cardinal sine function. In other words, the func-
+                                           tions sn (x) = sinc(wx − n) form an interpolation basis on the set w1 Z for the space
+                                           of functions whose Fourier transform is supported in [−w/2, w/2] (the so-called Paley-
+                                           Wiener space P Ww ). For a nice overview of history of the Whittaker-Shannon formula,
+                                           its generalizations and other related results, see [7].
+                                              Note that it is not possible to apply the Whittaker-Shannon formula directly to func-
+                                           tions whose Fourier transform fb has unbounded support, say, to f (x) = exp(−πx2 ).
+                                           The main goal of this paper is to prove an interpolation formula that can be applied to
+                                           arbitrary Schwartz functions on the real line.
+                                           Theorem 1. There exists a collection of even Schwartz functions an : R → R with the
+                                           property that for any even Schwartz function f : R → R and any x ∈ R we have
+                                                                              ∞
+                                                                              X                      ∞
+                                                                                                     X
+                                                                                            √                       √
+                                           (2)                      f (x) =         an (x)f ( n) +         an (x)fb( n),
+                                                                                                           b
+                                                                              n=0                    n=0
+
+                                           where the right-hand side converges absolutely.
+                                             As immediate corollary of Theorem 1, we get the following.
+                                           Corollary 1. Let f : R → R be an even Schwartz function that satisfies
+                                                                      √         √
+                                                                   f ( n) = fb( n) = 0, n ∈ Z≥0 .
+                                           Then f vanishes identically.
+                                             Denote by s the vector space of all rapidly decaying sequences of real numbers, i.e.,
+                                           sequences (xn )n≥0 such that for all k > 0 we have nk xn → 0, n → ∞. If we denote
+                                                                                                1
+

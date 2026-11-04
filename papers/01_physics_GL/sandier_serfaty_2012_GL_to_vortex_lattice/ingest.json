@@ -1,0 +1,19 @@
+{
+  "title": "From the Ginzburg-Landau model to vortex lattice problems",
+  "authors": [
+    "Etienne Sandier",
+    "Sylvia Serfaty"
+  ],
+  "year": "2010",
+  "journal": "Communications in Mathematical Physics",
+  "publisher_url": "https://doi.org/10.1007/s00220-012-1508-x",
+  "source": "arxiv",
+  "arxiv": "1011.4617",
+  "arxiv_url": "https://arxiv.org/abs/1011.4617",
+  "doi": "10.1007/s00220-012-1508-x",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

@@ -1,0 +1,53 @@
+              A sharp Fourier certificate for planar circle packing
+                                                    OpenAI
+
+                                            September 23, 2026
+
+
+                                                   Abstract
+          We resolve the planar Cohn–Elkies sharpness
+                                              √         conjecture: the two-point Fourier bound attains
+      the optimal circle-packing density π/(2 3). We construct a radial Schwartz certificate and prove
+      its global sign conditions using rigorous interval arithmetic and analytic estimates. The same
+      certificate recovers the classical uniqueness of the triangular packing among periodic equality
+      cases.
+
+
+Contents
+1 Introduction                                                                                                  3
+  1.1 Fourier certificates and interpolation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    4
+  1.2 The construction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    4
+
+2 Gaussian cardinal functions                                                                                    5
+  2.1 The cardinal family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    6
+  2.2 Fourier transformation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     9
+  2.3 The coupled interpolation conditions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      10
+
+3 Solving the interpolation equations                                                                           11
+  3.1 Uniform envelopes for the Fourier terms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+  3.2 The finite certificates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+  3.3 Inversion on the whole coefficient space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+4 Global signs                                                                                              16
+  4.1 Taylor quotients on half-gaps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  4.2 Bounds for the two errors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+  4.3 The unbounded region . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+5 Poisson normalization                                                                                        22
+  5.1 The dilation identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+  5.2 The final dilation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  5.3 The packing consequence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  5.4 A second-derivative consistency identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+A Finite certificates                                                                                          26
+  A.1 Exact input lists and matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+  A.2 Moments and the integration rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+  A.3 Interval evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+  A.4 Matrix and residual certificates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+  A.5 Bernstein coefficient certificates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+  A.6 Scalar envelope and sign bounds . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+
+
+
+                                                        1
+

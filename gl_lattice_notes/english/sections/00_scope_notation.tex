@@ -1,0 +1,46 @@
+\section{Objectives, Model Scope, and Common Notation}\label{sec:scope}
+
+\subsection{Three questions to connect}
+This project has three levels. The first is a field-theoretic problem: for a given specimen and applied field, which superconducting order parameter and magnetic field minimize the GL energy? The second is a point-configuration problem: once vortices have formed and their local density has been determined, how should their centers be arranged to minimize the effective energy? The third is a stability problem: if the energy is only slightly above its minimum, how much freedom remains in the local geometry and diffraction? The first level supplies the physical system, the second connects to universal optimality, and the third is the proposed direction for further research.
+
+The $E_8$ and Leech lattices in dimensions 8 and 24 supply methodological examples of Fourier linear programming and stability. The vortex cross-section remains two-dimensional, with the triangular lattice $\Lambda_\triangle$ as its candidate optimum. Packing optimality concerns the maximum density subject to a minimum-distance constraint. Universal optimality concerns the minimum energy, at fixed density, for a broad class of interactions. This latter formulation is the direct connection to vortex models.
+
+\subsection{How to read the proof-status statements}
+A \emph{direct derivation} is a conclusion calculated step by step from the stated model and assumptions. An \emph{input from the literature} is a deep theorem that must be invoked from the cited sources, such as the existence of Gaussian auxiliary functions for every parameter, screening constructions, or the next-order GL limit. The notes identify its precise role; a summary of its mechanism does not replace its full proof. A \emph{project derivation awaiting review} is an argument already present in the project notes whose status has not been upgraded here to that of an independently reviewed theorem ready for publication. A \emph{research target} is an estimate that still has to be proved.
+
+The notes expand the finite-window Fourier identity, its positivity consequences, transfer to mixtures of potentials, and the main renormalization calculations. The full modular-form interpolation construction, interval-arithmetic data, GL compactness arguments, and screening proofs remain cited inputs with their hypotheses and provenance retained at the point of use. In this sense the exposition is self-contained at its essential interfaces: the reader can understand and check how the ingredients fit together, while the deep imported ingredients retain their actual proof requirements.
+
+\subsection{Geometric and physical scope}
+The default setting is a bulk superconductor with approximately straight, parallel vortices. Energy is measured per unit length of a vortex line, and the point configuration lies in a transverse cross-section. Macroscopic sample boundaries, pinning, thermal fluctuations, curved vortices, anisotropy, and the thin-film Pearl kernel require additional modeling. The London point model describes separated vortices outside their cores. Its core cutoff is an approximation to the resolved GL core structure. The mathematical limits and zero-temperature minimization problems considered here also require additional arguments before they can describe finite-temperature equilibrium states.
+
+\subsection{Notation and coordinate changes}\label{sec:notation}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.70\textwidth}@{}}
+\toprule
+Symbol & Meaning and convention\\\midrule
+\endhead
+$\psi,\psi_0$ & Physical superconducting order parameter and its homogeneous zero-field equilibrium magnitude; $u=\psi/\psi_0$ is dimensionless.\\
+$\mathbf A_{\rm em},\mathbf B$ & SI vector potential and magnetic induction, with $\mathbf B=\nabla\times\mathbf A_{\rm em}$.\\
+$H_{\rm ext},B_{\rm ext}$ & Applied magnetic field strength and corresponding vacuum induction, $B_{\rm ext}=\mu_0 H_{\rm ext}$. The distinction between $H$ and $B$ is retained.\\
+$q_*,m_*,\Phi_0$ & Positive magnitude of the effective charge, effective mass, and flux quantum, $\Phi_0=2\pi\hbar/q_*$. The winding convention is chosen to agree with positive flux.\\
+$\alpha_{\rm GL},\beta_{\rm GL}$ & GL potential coefficients, distinguished from the Gaussian parameter $\alpha$.\\
+$\xi_{\rm coh},\lambda_{\rm L},\kappa_{\rm GL}$ & Coherence length, London penetration depth, and $\kappa_{\rm GL}=\lambda_{\rm L}/\xi_{\rm coh}$.\\
+$\mathbf r,\mathbf x,\mathbf y$ & Physical position; mathematical GL coordinate $\mathbf x=\mathbf r/\lambda_{\rm L}$; and density-one coordinate $\mathbf y=\sqrt{\rho_{\rm phys}}\mathbf r$.\\
+$\rho_{\rm phys},\rho_x,L$ & SI areal number density; $\rho_x=\lambda_{\rm L}^2\rho_{\rm phys}$; and $L=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}=\sqrt{\rho_x}$. Thus $\mathbf y=L\mathbf x$.\\
+$\rho$ & Number density in an explicitly specified coordinate system. The renormalization chapter allows general $\rho$; the Fourier chapter uses density one by default.\\
+$\mathbf a,h,h_{\rm ex},\varepsilon$ & Mathematical GL vector potential, $h=\curl\mathbf a$, applied-field parameter, and $\varepsilon=\kappa_{\rm GL}^{-1}$, with $\mathbf a=q_*\lambda_{\rm L}\mathbf A_{\rm em}/\hbar$.\\
+$U,W_\rho$ & Effective Coulomb potential and renormalized energy per unit area, with $-\Delta U=2\pi(\sum_p\delta_p-\rho)$.\\
+$\Lambda_\triangle,b,\ell_\triangle$ & Density-one triangular lattice, $b=\sqrt3/2$, and $\ell_\triangle=b^{-1/2}$. The nearest-neighbor distance is $\ell_\triangle$.\\
+$\Lambda^*$ & Reciprocal lattice: the frequencies satisfying $x\cdot\xi\in\Z$ for every $x\in\Lambda$.\\
+$\boldsymbol\xi,\mathbf k$ & Mathematical frequency and physical SI wave vector. In density-one coordinates, $\mathbf k=2\pi\sqrt{\rho_{\rm phys}}\,\boldsymbol\xi$.\\
+$k_\alpha,f_\alpha$ & Gaussian kernel $k_\alpha(x)=\exp(-\pi\alpha|x|^2)$ and its Fourier linear programming auxiliary function.\\
+$\mathcal N,\mathcal L$ & Interpolation nodes and true squared-radius shells of the triangular lattice. These sets differ.\\
+$\nu_R,\sigma_R$ & Ordered-pair measure per point and finite-window diffraction measure per point. The latter includes the forward scattering peak.\\
+$E_\alpha,\delta_\alpha$ & Lower per-point ordered-pair energy and its excess above the triangular lattice. Physical unordered-pair energies require the factor $1/2$ and the physical interaction coefficient.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Normalization checklist}
+Whenever a formula passes from one chapter to another, specify the coordinate scale, point density, whether the energy is total, per unit area, or per point, and whether pairs are ordered or unordered. In a homogeneous thermodynamic limit with density $\rho$, the energy per area equals the energy per point multiplied by $\rho$. Applying this conversion to a finite sample or a nonuniform density requires a separate justification. The Fourier kernel is fixed as $\exp(-2\pi\ii x\cdot\xi)$, so the periodic Laplacian has eigenvalues $4\pi^2|\xi|^2$. These factors of $2\pi$ have a different origin from the one in $\Phi_0=2\pi\hbar/q_*$, and they are retained separately throughout the calculations.
+
+\paragraph{Suggested reading order.}
+On a first reading, follow the text in order: understand the physical reduction from fields to points, then check the renormalization and Fourier derivations. An agent continuing the research should first read these conventions and the proof-dependency table in the final chapter, then locate the needed formulas. A change to an energy normalization requires corresponding changes to the notation table, interaction coefficient, excess parameter, and dependent theorems.

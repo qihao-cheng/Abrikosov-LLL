@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-11-03T14:30:18.688227-05:00",
+  "task": {
+    "file": "README.md",
+    "sha256": "2f8936a3b9f14148d362d50c1aef440e57cc3b51d2ed6085d68984e495a8b80d",
+    "object": "Finite magnetic-torus Weyl density coefficients and Gaussian lower-bound relaxations",
+    "deliverables": [
+      "Reproducible LP comparison",
+      "Real-space quadrature of six pure states",
+      "Machine-readable values and residuals"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Density-one flux units",
+      "Pure LLL states in integer-flux periodic cells",
+      "Finite floating-point tests of a conditional analytical argument"
+    ],
+    "domain": "N in {1,2,3,4,5,8}, triangular stripe supercells and rectangular cells of aspect 1.3",
+    "precision": {
+      "target_tolerance": "3e-8 LP objective, 1e-10 quadrature, 1e-11 DFT",
+      "mode": "machine",
+      "working_digits": 15
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "local_availability": "unavailable",
+      "availability_evidence": "No advertised Wolfram MCP and no local Mathematica installation in Windows inventory",
+      "existence_evidence": "General finite linear programming",
+      "candidate_implementations": [
+        "LinearOptimization"
+      ]
+    },
+    "sagemath": {
+      "local_availability": "unavailable",
+      "availability_evidence": "Native Sage unavailable in backend inventory",
+      "existence_evidence": "General-purpose CAS optimization",
+      "candidate_implementations": [
+        "Finite LP and lattice sums"
+      ]
+    },
+    "python": {
+      "local_availability": "available",
+      "availability_evidence": "Anaconda CPython 3.12.7 with SciPy 1.13.1 and NumPy 1.26.4 executed both comparison paths",
+      "existence_evidence": "Successfully smoke-tested the HiGHS LP on a two-variable feasible problem",
+      "candidate_implementations": [
+        "scipy.optimize.linprog(method=highs)",
+        "NumPy dense quadrature"
+      ]
+    }
+  },
+  "decision": {
+    "fallback_reason": "Wolfram MCP and native Sage were unavailable and the default Python lacked SciPy. The Anaconda interpreter passed a live LP smoke test.",
+    "selection_reason": "Locally callable numerical LP solver and vectorized quadrature for a portable Python experiment",
+    "selected_backend": "python",
+    "backend_version": "CPython 3.12.7, SciPy 1.13.1, NumPy 1.26.4"
+  },
+  "execution": {
+    "status": "complete",
+    "command_or_input": "python lll_lp.py",
+    "code_artifact": "lll_lp.py",
+    "interface": "Local Windows Anaconda Python CLI"
+  },
+  "artifacts": [
+    {
+      "path": "lll_lp.py",
+      "sha256": "eabdd2b6e69fd21d7ef0a62627e10b89e433af7344bcee93517d58b7a93f8869",
+      "role": "code"
+    },
+    {
+      "path": "lll-results.json",
+      "sha256": "38b82c7b1900058fbd32a4db914537f1c9f7868ca12b74413ea0616e3acbde0b",
+      "role": "result"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "The Fourier-positive LP returns 1.15959526696 for all six triangular supercells. The weak N=4 relaxation returns 1.05326111474 with minimum Fourier mass -0.5.",
+    "result_artifact": "lll-results.json"
+  },
+  "verification": {
+    "residual_or_error": "Real-space versus Fourier error below 1e-14, maximum DFT residual below 1e-14, LP equality residual below 3e-15.",
+    "methods": [
+      "Direct Landau-gauge density quadrature on two meshes compared to an independently computed spectral sum",
+      "Check Weyl Fourier transform and total mass",
+      "Check LP feasibility and the triangular feasible witness"
+    ],
+    "limitations": [
+      "Six flux values and one random state per rectangle",
+      "No interval enclosure or replay of the upstream certificate"
+    ],
+    "evidence_level": "numerical-evidence"
+  }
+}

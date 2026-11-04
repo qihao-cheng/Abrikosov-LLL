@@ -1,0 +1,20 @@
+{
+  "title": "Lowest Landau level approach in superconductivity for the Abrikosov lattice close to $$H_{{c}_{2}}$$",
+  "authors": [
+    "Amandine Aftalion",
+    "Sylvia Serfaty"
+  ],
+  "year": "2007",
+  "journal": "Selecta Mathematica",
+  "publisher_url": "https://doi.org/10.1007/s00029-007-0043-7",
+  "source": "local",
+  "doi": "10.1007/s00029-007-0043-7",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\01_physics_GL\\aftalion_serfaty_LLL_abrikosov",
+  "ok": true,
+  "status": "converted"
+}

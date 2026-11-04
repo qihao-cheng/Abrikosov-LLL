@@ -1,0 +1,1826 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={From Ginzburg--Landau Vortices to Energy Stability of the Triangular Lattice},pdfauthor={Project working notes}}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.25em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\covol}{covol}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{From Ginzburg--Landau Vortices to\\Energy Stability of the Triangular Lattice\\[0.5em]\large Models, Renormalization, Fourier Bounds, and Research Tasks}
+\author{Project working notes}
+\date{November 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+These notes are intended for readers familiar with Maxwell's equations and basic quantum field theory who have not studied the Ginzburg--Landau theory of superconductivity. They develop a common notation for the superconducting field theory, effective interactions between vortex centers, the two-dimensional Coulomb renormalized energy, Gaussian universal optimality of the triangular lattice, and quantitative stability. The derivations include the GL variational equations, the London screening kernel and its energy coefficients, point-source self-energy subtraction, background neutralization, periodic Green functions, and heat-kernel representations. Fourier linear programming bounds and estimates for the excess above the minimum energy are then proved. Deep results taken from the literature are stated with their required inputs and scope. Geometric and diffraction arguments from the project draft retain their status as results awaiting independent review. The final section gives proof dependencies, research tasks, and concrete completion criteria for subsequent work.
+\end{abstract}
+\tableofcontents
+\newpage
+% BEGIN included source: sections/00_scope_notation
+\section{Objectives, Model Scope, and Common Notation}\label{sec:scope}
+
+\subsection{Three questions to connect}
+This project has three levels. The first is a field-theoretic problem: for a given specimen and applied field, which superconducting order parameter and magnetic field minimize the GL energy? The second is a point-configuration problem: once vortices have formed and their local density has been determined, how should their centers be arranged to minimize the effective energy? The third is a stability problem: if the energy is only slightly above its minimum, how much freedom remains in the local geometry and diffraction? The first level supplies the physical system, the second connects to universal optimality, and the third is the proposed direction for further research.
+
+The $E_8$ and Leech lattices in dimensions 8 and 24 supply methodological examples of Fourier linear programming and stability. The vortex cross-section remains two-dimensional, with the triangular lattice $\Lambda_\triangle$ as its candidate optimum. Packing optimality concerns the maximum density subject to a minimum-distance constraint. Universal optimality concerns the minimum energy, at fixed density, for a broad class of interactions. This latter formulation is the direct connection to vortex models.
+
+\subsection{How to read the proof-status statements}
+A \emph{direct derivation} is a conclusion calculated step by step from the stated model and assumptions. An \emph{input from the literature} is a deep theorem that must be invoked from the cited sources, such as the existence of Gaussian auxiliary functions for every parameter, screening constructions, or the next-order GL limit. The notes identify its precise role; a summary of its mechanism does not replace its full proof. A \emph{project derivation awaiting review} is an argument already present in the project notes whose status has not been upgraded here to that of an independently reviewed theorem ready for publication. A \emph{research target} is an estimate that still has to be proved.
+
+The notes expand the finite-window Fourier identity, its positivity consequences, transfer to mixtures of potentials, and the main renormalization calculations. The full modular-form interpolation construction, interval-arithmetic data, GL compactness arguments, and screening proofs remain cited inputs with their hypotheses and provenance retained at the point of use. In this sense the exposition is self-contained at its essential interfaces: the reader can understand and check how the ingredients fit together, while the deep imported ingredients retain their actual proof requirements.
+
+\subsection{Geometric and physical scope}
+The default setting is a bulk superconductor with approximately straight, parallel vortices. Energy is measured per unit length of a vortex line, and the point configuration lies in a transverse cross-section. Macroscopic sample boundaries, pinning, thermal fluctuations, curved vortices, anisotropy, and the thin-film Pearl kernel require additional modeling. The London point model describes separated vortices outside their cores. Its core cutoff is an approximation to the resolved GL core structure. The mathematical limits and zero-temperature minimization problems considered here also require additional arguments before they can describe finite-temperature equilibrium states.
+
+\subsection{Notation and coordinate changes}\label{sec:notation}
+\begin{longtable}{@{}p{0.23\textwidth}p{0.70\textwidth}@{}}
+\toprule
+Symbol & Meaning and convention\\\midrule
+\endhead
+$\psi,\psi_0$ & Physical superconducting order parameter and its homogeneous zero-field equilibrium magnitude; $u=\psi/\psi_0$ is dimensionless.\\
+$\mathbf A_{\rm em},\mathbf B$ & SI vector potential and magnetic induction, with $\mathbf B=\nabla\times\mathbf A_{\rm em}$.\\
+$H_{\rm ext},B_{\rm ext}$ & Applied magnetic field strength and corresponding vacuum induction, $B_{\rm ext}=\mu_0 H_{\rm ext}$. The distinction between $H$ and $B$ is retained.\\
+$q_*,m_*,\Phi_0$ & Positive magnitude of the effective charge, effective mass, and flux quantum, $\Phi_0=2\pi\hbar/q_*$. The winding convention is chosen to agree with positive flux.\\
+$\alpha_{\rm GL},\beta_{\rm GL}$ & GL potential coefficients, distinguished from the Gaussian parameter $\alpha$.\\
+$\xi_{\rm coh},\lambda_{\rm L},\kappa_{\rm GL}$ & Coherence length, London penetration depth, and $\kappa_{\rm GL}=\lambda_{\rm L}/\xi_{\rm coh}$.\\
+$\mathbf r,\mathbf x,\mathbf y$ & Physical position; mathematical GL coordinate $\mathbf x=\mathbf r/\lambda_{\rm L}$; and density-one coordinate $\mathbf y=\sqrt{\rho_{\rm phys}}\mathbf r$.\\
+$\rho_{\rm phys},\rho_x,L$ & SI areal number density; $\rho_x=\lambda_{\rm L}^2\rho_{\rm phys}$; and $L=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}=\sqrt{\rho_x}$. Thus $\mathbf y=L\mathbf x$.\\
+$\rho$ & Number density in an explicitly specified coordinate system. The renormalization chapter allows general $\rho$; the Fourier chapter uses density one by default.\\
+$\mathbf a,h,h_{\rm ex},\varepsilon$ & Mathematical GL vector potential, $h=\curl\mathbf a$, applied-field parameter, and $\varepsilon=\kappa_{\rm GL}^{-1}$, with $\mathbf a=q_*\lambda_{\rm L}\mathbf A_{\rm em}/\hbar$.\\
+$U,W_\rho$ & Effective Coulomb potential and renormalized energy per unit area, with $-\Delta U=2\pi(\sum_p\delta_p-\rho)$.\\
+$\Lambda_\triangle,b,\ell_\triangle$ & Density-one triangular lattice, $b=\sqrt3/2$, and $\ell_\triangle=b^{-1/2}$. The nearest-neighbor distance is $\ell_\triangle$.\\
+$\Lambda^*$ & Reciprocal lattice: the frequencies satisfying $x\cdot\xi\in\Z$ for every $x\in\Lambda$.\\
+$\boldsymbol\xi,\mathbf k$ & Mathematical frequency and physical SI wave vector. In density-one coordinates, $\mathbf k=2\pi\sqrt{\rho_{\rm phys}}\,\boldsymbol\xi$.\\
+$k_\alpha,f_\alpha$ & Gaussian kernel $k_\alpha(x)=\exp(-\pi\alpha|x|^2)$ and its Fourier linear programming auxiliary function.\\
+$\mathcal N,\mathcal L$ & Interpolation nodes and true squared-radius shells of the triangular lattice. These sets differ.\\
+$\nu_R,\sigma_R$ & Ordered-pair measure per point and finite-window diffraction measure per point. The latter includes the forward scattering peak.\\
+$E_\alpha,\delta_\alpha$ & Lower per-point ordered-pair energy and its excess above the triangular lattice. Physical unordered-pair energies require the factor $1/2$ and the physical interaction coefficient.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Normalization checklist}
+Whenever a formula passes from one chapter to another, specify the coordinate scale, point density, whether the energy is total, per unit area, or per point, and whether pairs are ordered or unordered. In a homogeneous thermodynamic limit with density $\rho$, the energy per area equals the energy per point multiplied by $\rho$. Applying this conversion to a finite sample or a nonuniform density requires a separate justification. The Fourier kernel is fixed as $\exp(-2\pi\ii x\cdot\xi)$, so the periodic Laplacian has eigenvalues $4\pi^2|\xi|^2$. These factors of $2\pi$ have a different origin from the one in $\Phi_0=2\pi\hbar/q_*$, and they are retained separately throughout the calculations.
+
+\paragraph{Suggested reading order.}
+On a first reading, follow the text in order: understand the physical reduction from fields to points, then check the renormalization and Fourier derivations. An agent continuing the research should first read these conventions and the proof-dependency table in the final chapter, then locate the needed formulas. A change to an energy normalization requires corresponding changes to the notation table, interaction coefficient, excess parameter, and dependent theorems.
+
+% END included source
+
+% BEGIN included source: sections/01_gl_london
+\section{From Maxwell Fields to the GL Functional}
+\label{gl:effective}
+
+This chapter considers a local, isotropic bulk superconductor. We will eventually take straight vortices parallel to the $z$ axis, assume that all fields are independent of $z$, and study the energy per unit vortex length on a transverse cross-section. This reduction to two dimensions follows from translation invariance along the straight vortex lines; it is different from confining a three-dimensional electromagnetic field to an atomically thin film. The latter geometry changes the interaction kernel between vortices.
+
+\subsection{The static effective energy and its variables}
+
+GL (Ginzburg--Landau) theory introduces a complex field $\psi:\R^3\to\mathbb C$ to describe the local amplitude and phase of the superconducting condensate. With an effective particle-number-density normalization, $|\psi|^2$ has dimensions $\mathrm m^{-3}$. This is a normalization convention in the effective theory; it does not require all normal-state electrons to be counted in $|\psi|^2$. Let $m_*>0$ be the effective mass, and let $q_*>0$ denote the magnitude of the coupling charge. The sign of the charge can be absorbed into the choice of complex-conjugate field and phase-winding orientation. Below, positive winding is defined to produce positive magnetic flux along $+z$.
+
+Let $\mathbf A_{\rm em}$ be the magnetic vector potential in SI units, with $\mathbf B=\nabla\times\mathbf A_{\rm em}$. The local gauge symmetry is
+\begin{equation}
+ \psi\longmapsto e^{\mathrm i q_*\chi/\hbar}\psi,
+ \qquad \mathbf A_{\rm em}\longmapsto\mathbf A_{\rm em}+\nabla\chi.
+ \label{gl:gauge}
+\end{equation}
+The lowest-order spatial derivative compatible with this symmetry is
+\begin{equation}
+ \mathbf D\psi:=(-\mathrm i\hbar\nabla-q_*\mathbf A_{\rm em})\psi.
+\end{equation}
+For a homogeneous system with no imposed current, and neglecting higher-order gradients, the static Helmholtz free energy is
+\begin{equation}
+ F[\psi,\mathbf A_{\rm em}]
+ =\int\left\{\frac{|\mathbf D\psi|^2}{2m_*}
+       +\alpha_{\rm GL}|\psi|^2
+       +\frac{\beta_{\rm GL}}2|\psi|^4
+       +\frac{|\mathbf B|^2}{2\mu_0}\right\}\dd^3x,
+ \qquad\beta_{\rm GL}>0.
+ \label{gl:si-free}
+\end{equation}
+Gauge invariance requires the potential to depend only on $|\psi|^2$. Keeping the quartic term gives the lowest stable truncation of the Landau expansion near a continuous phase transition. This is a static effective free energy, not a microscopic quantum action determined exactly by gauge symmetry alone. Temperature dependence, material properties, and the electronic degrees of freedom that have been integrated out enter its coefficients. In the superconducting phase considered here, $\alpha_{\rm GL}<0$.
+
+Experiments commonly control the applied magnetic field $\mathbf H_{\rm ext}$ rather than the total flux inside the specimen. When the applied field is idealized as uniform and demagnetization effects are temporarily neglected, the corresponding Gibbs functional includes the magnetic-work term
+\begin{equation}
+ \mathcal G_{\mathbf H_{\rm ext}}=F-
+ \int\mathbf H_{\rm ext}\cdot\mathbf B\,\dd^3x.
+ \label{gl:gibbs}
+\end{equation}
+The magnetic part can therefore be written as
+\begin{equation}
+ \frac{|\mathbf B|^2}{2\mu_0}-\mathbf H_{\rm ext}\cdot\mathbf B
+ =\frac{|\mathbf B-\mu_0\mathbf H_{\rm ext}|^2}{2\mu_0}
+  -\frac{\mu_0|\mathbf H_{\rm ext}|^2}{2}.
+ \label{gl:complete-square}
+\end{equation}
+The last term is independent of the fields being optimized. The SI unit of $\mathbf B$ is the tesla, whereas that of $\mathbf H$ is $\mathrm A/\mathrm m$. Writing the applied magnetic induction as $\mathbf B_{\rm ext}=\mu_0\mathbf H_{\rm ext}$ requires the corresponding vacuum applied-field convention. For a real finite specimen, the exterior Maxwell field and its sources must be included in the boundary-value problem. The approximation that neglects demagnetization cannot be applied directly to an arbitrary specimen shape.
+
+\subsection{Variational equations and the supercurrent}
+
+Treating $\psi$ and $\bar\psi$ as independent variables, variation with respect to $\bar\psi$ and integration by parts give
+\begin{equation}
+ \frac1{2m_*}\mathbf D^2\psi+
+ \alpha_{\rm GL}\psi+\beta_{\rm GL}|\psi|^2\psi=0.
+ \label{gl:first}
+\end{equation}
+At an insulating boundary, the absence of condensate current across the boundary corresponds to the natural condition
+\begin{equation}
+ \mathbf n\cdot\mathbf D\psi=0.
+\end{equation}
+Variation with respect to $\mathbf A_{\rm em}$ gives
+\begin{align}
+ \delta_{\mathbf A}\frac{|\mathbf D\psi|^2}{2m_*}
+ &=-\mathbf j_s\cdot\delta\mathbf A_{\rm em},\\
+ \mathbf j_s
+ &=\frac{q_*}{m_*}\operatorname{Re}(\bar\psi\mathbf D\psi)
+ =\frac{q_*\hbar}{m_*}\operatorname{Im}(\bar\psi\nabla\psi)
+   -\frac{q_*^2}{m_*}|\psi|^2\mathbf A_{\rm em}.
+ \label{gl:current}
+\end{align}
+The bulk variation of the magnetic-field energy is
+$\mu_0^{-1}\nabla\times\mathbf B\cdot\delta\mathbf A_{\rm em}$.
+In a region where the applied field is locally curl-free, the Euler--Lagrange equation is precisely the static Amp\`ere law,
+\begin{equation}
+ \nabla\times\mathbf B=\mu_0\mathbf j_s.
+ \label{gl:ampere}
+\end{equation}
+Thus GL theory retains Maxwell's equations. It supplies the condensate degrees of freedom that generate the current, together with the constitutive relation between current, phase, and vector potential.
+
+Where $\psi\ne0$, write $\psi=f e^{\mathrm i\varphi}$. Then
+\begin{align}
+ |\mathbf D\psi|^2
+ &=\hbar^2|\nabla f|^2+
+    f^2|\hbar\nabla\varphi-q_*\mathbf A_{\rm em}|^2,\\
+ \mathbf j_s&=\frac{q_*}{m_*}f^2
+   (\hbar\nabla\varphi-q_*\mathbf A_{\rm em}).
+ \label{gl:phase-current}
+\end{align}
+The phase itself depends on the gauge, but the combination in parentheses and the current $\mathbf j_s$ are gauge-invariant. This matters when converting field energy to point-configuration energy: setting the phase to zero everywhere cannot remove a vortex's winding number.
+
+\subsection{Coherence length, penetration depth, and the GL parameter}
+
+In the absence of fields and spatial variation, the potential has its minimum at the amplitude
+\begin{equation}
+ \psi_0^2=\frac{|\alpha_{\rm GL}|}{\beta_{\rm GL}},
+ \qquad
+ \alpha_{\rm GL}|\psi|^2+\frac{\beta_{\rm GL}}2|\psi|^4
+ =\frac{\beta_{\rm GL}}2(|\psi|^2-\psi_0^2)^2
+   -\frac{\alpha_{\rm GL}^2}{2\beta_{\rm GL}}.
+ \label{gl:potential-square}
+\end{equation}
+Comparing gradient and condensation energies leads to the definitions
+\begin{equation}
+ \xi_{\rm coh}^2=\frac{\hbar^2}{2m_*|\alpha_{\rm GL}|},
+ \qquad
+ \lambda_{\rm L}^2=\frac{m_*}{\mu_0q_*^2\psi_0^2},
+ \qquad
+ \kappa_{\rm GL}=\frac{\lambda_{\rm L}}{\xi_{\rm coh}}.
+ \label{gl:lengths}
+\end{equation}
+The coherence length $\xi_{\rm coh}$ sets the characteristic scale on which a suppressed amplitude recovers. With this standard definition, a small amplitude perturbation about $f=\psi_0$ has exponential decay length $\xi_{\rm coh}/\sqrt2$. The penetration depth $\lambda_{\rm L}$ will determine the magnetic screening length below. Both quantities have dimensions of length, whereas $\kappa_{\rm GL}$ is dimensionless. For simple Cooper pairs one may take $q_*=2e$; the effective normalizations of $m_*$ and $\psi_0$ must be used consistently.
+
+In the local, isotropic, single-component GL model, $\kappa_{\rm GL}=1/\sqrt2$ separates type-I and type-II behavior. We need the extreme type-II regime $\kappa_{\rm GL}\gg1$, in which the core scale is much smaller than the magnetic screening scale. This condition on the material parameter alone does not guarantee well-separated cores at every applied field; core overlap must also be assessed against the intervortex spacing.
+
+\section{Vortices, the Flux Quantum, and the London Point-Source Equation}
+\label{gl:london}
+
+\subsection{Why vortex centers become points in two dimensions}
+
+Consider straight vortices along the $z$ direction. If a closed curve $\gamma$ in the cross-section encloses an isolated zero and $\psi\ne0$ on the curve, single-valuedness requires
+\begin{equation}
+ \frac1{2\pi}\oint_\gamma\nabla\varphi\cdot\dd\boldsymbol\ell
+ =n\in\Z.
+ \label{gl:winding}
+\end{equation}
+This integer is the winding number of the vortex. Near the origin, use the axisymmetric form
+$\psi=\psi_0 f(r)e^{\mathrm i n\theta}$. Finite energy requires $f(0)=0$; provided the vector potential has no stronger local singularity, the leading terms of the amplitude equation give $f(r)\sim c r^{|n|}$. Far from the core, $f$ returns close to $1$. A vortex in the cross-section is consequently labeled by a core center $a_i\in\R^2$ and an integer $n_i$.
+
+Taking the full amplitude to be $f\simeq\psi_0$ outside the cores, equation~\eqref{gl:phase-current} becomes
+\begin{equation}
+ \mathbf j_s=\frac1{\mu_0\lambda_{\rm L}^2}
+       \left(\frac{\hbar}{q_*}\nabla\varphi-\mathbf A_{\rm em}\right).
+ \label{gl:london-current}
+\end{equation}
+Integration around a closed curve gives the fluxoid relation
+\begin{equation}
+ \Phi_\gamma+\mu_0\lambda_{\rm L}^2
+      \oint_\gamma\mathbf j_s\cdot\dd\boldsymbol\ell
+ =n\Phi_0,
+ \qquad \Phi_0:=\frac{2\pi\hbar}{q_*}.
+ \label{gl:fluxoid}
+\end{equation}
+If the supercurrent on the curve is sufficiently small, the second term vanishes and the enclosed magnetic flux is $n\Phi_0$. The unit of $\Phi_0$ is the weber. At a finite radius, the exactly quantized quantity is the fluxoid in equation~\eqref{gl:fluxoid}; retaining only the magnetic flux requires an additional far-field condition.
+
+In distributional language, the winding condition is equivalent to
+\begin{equation}
+ \nabla\times\nabla\varphi
+ =2\pi\sum_i n_i\delta_{a_i}\,\mathbf e_z.
+ \label{gl:phase-vorticity}
+\end{equation}
+This does not assert that mixed derivatives of an ordinary smooth function fail to commute. Rather, $\varphi$ has local branches only on the punctured plane. When the phase gradients of these branches are viewed as a distributional field on the full plane, their curl records the topological winding around the punctures.
+
+\subsection{Deriving the screening equation from Amp\`ere's law}
+
+Let $\mathbf B=B(x_1,x_2)\mathbf e_z$. Then
+$\mathbf j_s=\mu_0^{-1}(\partial_2B,-\partial_1B,0)$.
+Taking the curl of equation~\eqref{gl:london-current} and using equation~\eqref{gl:phase-vorticity} gives
+\begin{equation}
+ \nabla\times\mathbf j_s
+ =\frac1{\mu_0\lambda_{\rm L}^2}
+     \left(\Phi_0\sum_i n_i\delta_{a_i}-B\right)\mathbf e_z.
+\end{equation}
+On the other hand, $\nabla\cdot\mathbf B=0$ and Amp\`ere's law imply
+$\mu_0\nabla\times\mathbf j_s=-\Delta\mathbf B$. Combining them yields
+\begin{equation}
+ (1-\lambda_{\rm L}^2\Delta)B
+ =\Phi_0\sum_i n_i\delta_{a_i}.
+ \label{gl:london-pde}
+\end{equation}
+In a half-space without point sources, this equation gives $B\propto e^{-x/\lambda_{\rm L}}$, which identifies the penetration depth of Meissner screening.
+
+Impose a decaying boundary condition on the full cross-section $\R^2$. The Green kernel of the two-dimensional screened operator satisfies
+\begin{equation}
+ (-\Delta+\lambda_{\rm L}^{-2})K_0(|x|/\lambda_{\rm L})
+ =2\pi\delta_0.
+ \label{gl:k0-green}
+\end{equation}
+For $x\ne0$, this follows from the radial equation
+$K_0''(s)+s^{-1}K_0'(s)-K_0(s)=0$. The coefficient $2\pi$ at the origin follows from
+$K_0(s)\sim-\log s$ and the normal flux through a small circle. Hence
+\begin{equation}
+ B(x)=\sum_i n_i B_i(x),\qquad
+ B_i(x):=\frac{\Phi_0}{2\pi\lambda_{\rm L}^2}
+          K_0(|x-a_i|/\lambda_{\rm L}).
+ \label{gl:single-field}
+\end{equation}
+The small- and large-distance asymptotics are, respectively,
+\begin{align}
+ K_0(s)&=-\log(s/2)-\gamma_{\rm E}
+                 +O(s^2|\log s|),\qquad s\downarrow0,\\
+ K_0(s)&=\sqrt{\frac\pi{2s}}e^{-s}(1+O(s^{-1})),
+                 \qquad s\to\infty.
+ \label{gl:k0-asymptotic}
+\end{align}
+The first expression exhibits the two-dimensional logarithmic interaction at short distances; the second shows that magnetic screening cuts off the long-distance field. Integrating equation~\eqref{gl:london-pde} also verifies directly that a single positive vortex has total magnetic flux $\int_{\R^2}B_i\,\dd^2x=\Phi_0$. The Bessel-function conventions and integral representations used here are given in \cite{dlmf}.
+
+\section{Deriving the London Pair Energy and Self-Energy from Field Energy}
+\label{gl:pair-energy}
+
+This section keeps every coefficient in the self-energy subtraction. It shows how a quadratic field energy becomes a Green interaction between point sources. Defining the unscreened renormalized energy $W$ later will also require a uniform neutralizing background and a thermodynamic limit.
+
+\subsection{The quadratic form of the field energy}
+
+In the London approximation, the kinetic-energy density outside the cores is
+\begin{equation}
+ \frac{\psi_0^2}{2m_*}|\hbar\nabla\varphi-q_*\mathbf A_{\rm em}|^2
+ =\frac{m_*}{2q_*^2\psi_0^2}|\mathbf j_s|^2
+ =\frac{\mu_0\lambda_{\rm L}^2}{2}|\mathbf j_s|^2.
+\end{equation}
+Substitution of Amp\`ere's law gives the energy outside the cores per unit length in the $z$ direction,
+\begin{equation}
+ F_{\rm L}[B]=\frac1{2\mu_0}\int_{\R^2}
+                 \left(B^2+\lambda_{\rm L}^2|\nabla B|^2\right)\dd^2x.
+ \label{gl:london-field-energy}
+\end{equation}
+The point sources make this integral divergent at the core centers. Equation~\eqref{gl:london-field-energy} is therefore an expression that still requires a cutoff. We first treat the cross terms between distinct sources and then the diagonal self-energy.
+
+\subsection{The exact coefficient of the off-diagonal cross terms}
+
+For $a_i\ne a_j$, use the single-vortex fields in equation~\eqref{gl:single-field} and define
+\begin{equation}
+ Q_{ij}:=\int_{\R^2}\left(B_iB_j+
+                     \lambda_{\rm L}^2\nabla B_i\cdot\nabla B_j\right)\dd^2x.
+\end{equation}
+This cross integral is locally integrable at both cores: the gradient of one field is at most of order $1/r$, while the other field is smooth near that core. The boundary contribution at infinity vanishes by exponential decay. Distributional integration by parts gives
+\begin{align}
+ Q_{ij}
+ &=\int_{\R^2}B_i(1-\lambda_{\rm L}^2\Delta)B_j\,\dd^2x\\
+ &=\Phi_0 B_i(a_j)
+ =\frac{\Phi_0^2}{2\pi\lambda_{\rm L}^2}
+          K_0(|a_i-a_j|/\lambda_{\rm L}).
+ \label{gl:qij}
+\end{align}
+Upon substituting $B=\sum_i n_iB_i$ into the quadratic form, each off-diagonal term occurs twice. The physical energy summed over unordered pairs is consequently
+\begin{equation}
+ F_{\rm pair}
+ =C_{\rm L}\sum_{i<j}n_i n_j K_0(|a_i-a_j|/\lambda_{\rm L}),
+ \qquad C_{\rm L}:=\frac{\Phi_0^2}{2\pi\mu_0\lambda_{\rm L}^2}.
+ \label{gl:london-pair-coefficient}
+\end{equation}
+The dimensions of $C_{\rm L}$ are energy per length. For vortices of the same sign, the cross energy is positive and decreases with distance, so the vortices repel; opposite-sign vortices attract. The triangular-lattice problem below fixes vortices of the same sign and unit winding, $n_i=1$. Allowing arbitrary positive and negative charges or arbitrary winding numbers changes the optimization problem.
+
+\subsection{Excising small disks: the origin of the self-energy divergence}
+
+First take one unit vortex and move its center to the origin. Let $\eta>0$ be a cutoff in physical length units and set $D_\eta=\R^2\setminus B_\eta(0)$. Since the point source has been excised, $B_1$ satisfies the homogeneous equation on $D_\eta$. Green's identity gives
+\begin{align}
+ 2\mu_0F_{\rm self}(\eta)
+ &=\int_{D_\eta}(B_1^2+\lambda_{\rm L}^2|\nabla B_1|^2)\dd^2x\\
+ &=\lambda_{\rm L}^2\int_{\partial D_\eta}
+                         B_1\partial_nB_1\,\dd s\\
+ &=2\pi\lambda_{\rm L}^2\eta B_1(\eta)(-B_1'(\eta)).
+ \label{gl:self-boundary}
+\end{align}
+The outward normal of the excised domain on its inner boundary is $-\mathbf e_r$. This minus sign makes the divergent self-energy positive.
+Using $K_0'=-K_1$ and setting $z=\eta/\lambda_{\rm L}$ gives the full expression for the energy outside the core,
+\begin{equation}
+ F_{\rm self}(\eta)
+ =\frac{\Phi_0^2}{4\pi\mu_0\lambda_{\rm L}^2}
+          zK_0(z)K_1(z).
+ \label{gl:self-exact}
+\end{equation}
+Using $zK_1(z)\to1$ together with equation~\eqref{gl:k0-asymptotic}, we obtain
+\begin{equation}
+ F_{\rm self}(\eta)
+ =\frac{C_{\rm L}}2
+       \left[\log\frac{\lambda_{\rm L}}{\eta}
+                   +\log2-\gamma_{\rm E}\right]+o(1).
+ \label{gl:self-divergence}
+\end{equation}
+The divergence comes from $|\nabla B_1|\sim\Phi_0/(2\pi\lambda_{\rm L}^2r)$: the two-dimensional area element $2\pi r\dd r$ converts the $r^{-2}$ behavior of the squared gradient into $\dd r/r$. The squared magnetic field itself behaves as $\log^2 r$ and remains integrable at the origin.
+
+For a fixed number $N$ of separated, same-sign cores with unit winding, excising a disk of radius $\eta$ around every core gives
+\begin{align}
+ F_{\rm L}^{(\eta)}
+ &=N\frac{C_{\rm L}}2\log\frac{\lambda_{\rm L}}\eta
+  +N\frac{C_{\rm L}}2(\log2-\gamma_{\rm E})\\
+ &\quad+C_{\rm L}\sum_{i<j}K_0(|a_i-a_j|/\lambda_{\rm L})+o(1).
+ \label{gl:screened-renormalized}
+\end{align}
+Here the limit $\eta\downarrow0$ precedes any limit $N\to\infty$, and control of the $o(1)$ term uses a positive minimum separation between cores. Thus a finite limit remains after subtracting the first divergent term in equation~\eqref{gl:screened-renormalized}. This is one self-energy subtraction convention for the screened London point-source model. Changing the reference length shifts the finite part by a constant per vortex, without changing energy differences between configurations of the same number of vortices.
+
+The actual GL model does not retain an infinite self-energy after sending $\eta$ to zero. At $r\sim\xi_{\rm coh}$, the amplitude $|\psi|$ decreases and the London approximation fails. Matching the GL solution inside the core to the outer solution gives the line-energy scaling of a unit-winding vortex,
+\begin{equation}
+ \epsilon_v=\frac{\Phi_0^2}{4\pi\mu_0\lambda_{\rm L}^2}
+           \left[\log\kappa_{\rm GL}+O(1)\right].
+ \label{gl:core-match}
+\end{equation}
+The $O(1)$ term contains the loss of condensation energy inside the core and the matching constant. It cannot be determined from the logarithmic singularity of $K_0$ alone. Replacing $\eta$ directly by $\xi_{\rm coh}$ gives the leading logarithm, but does not derive the complete core energy.
+
+The finite constant is itself specified by a definite calculation. For a unit vortex, introduce the radial variables
+\begin{equation}
+ \psi=\psi_0 f(s)e^{\mathrm i\theta},\qquad
+ (\mathbf A_{\rm em})_\theta=\frac{\hbar}{q_*r}a(s),
+ \qquad s=r/\xi_{\rm coh}.
+\end{equation}
+Here $a(s)$ is a scalar radial profile, distinct from the dimensionless vector potential $\mathbf a$ introduced below. Relative to the uniform superconducting state, the radial GL line energy is
+\begin{equation}
+ F_v=\frac{C_{\rm L}}2\int_0^\infty
+ \left\{s(f')^2+\frac{f^2(1-a)^2}s
+       +\frac s2(1-f^2)^2+\frac{\kappa_{\rm GL}^2(a')^2}s\right\}\dd s.
+ \label{gl:radial-gl-energy}
+\end{equation}
+The prefactor is $C_{\rm L}/2=\pi\hbar^2\psi_0^2/m_*$. The terms are, in order, the amplitude-gradient energy, phase-flow energy, condensation-energy loss, and magnetic energy. The boundary conditions are
+$f(0)=a(0)=0$ and $f(\infty)=a(\infty)=1$. Varying the two profiles gives
+\begin{align}
+ f''+\frac{f'}s-\frac{f(1-a)^2}{s^2}+f(1-f^2)&=0,\\
+ \kappa_{\rm GL}^2\left(a''-\frac{a'}s\right)+f^2(1-a)&=0.
+ \label{gl:radial-gl-ode}
+\end{align}
+These equations provide a direct numerical problem for computing the core energy in subsequent work. In the extreme type-II limit, on the core scale $s=O(1)$ one has $a\simeq0$, and the leading amplitude profile $f_0$ satisfies
+\begin{equation}
+ f_0''+\frac{f_0'}s-\frac{f_0}{s^2}+f_0(1-f_0^2)=0,
+ \qquad f_0(0)=0,\quad f_0(\infty)=1.
+ \label{gl:core-profile}
+\end{equation}
+Its large-$s$ expansion is $f_0(s)=1-1/(2s^2)+O(s^{-4})$. We may therefore define the convergent finite part
+\begin{equation}
+ c_{\rm core}:=\lim_{T\to\infty}
+ \left[\int_0^T\left\{s(f_0')^2+\frac{f_0^2}s
+             +\frac s2(1-f_0^2)^2\right\}\dd s-\log T\right].
+ \label{gl:core-constant}
+\end{equation}
+At the origin, $f_0=O(s)$ makes the integral finite. At infinity, the only leading $1/s$ contribution is removed by $\log T$, and the remaining terms are integrable.
+
+To see explicitly how the matching length disappears, choose $\xi_{\rm coh}\ll R\ll\lambda_{\rm L}$. The leading energy inside $r<R$ is
+\begin{equation}
+ F_{\rm in}(R)=\frac{C_{\rm L}}2
+             \left[\log\frac R{\xi_{\rm coh}}+c_{\rm core}+o(1)\right],
+\end{equation}
+whereas the outer London solution gives
+\begin{equation}
+ F_{\rm out}(R)=\frac{C_{\rm L}}2
+             \left[\log\frac{\lambda_{\rm L}}R
+                         +\log2-\gamma_{\rm E}+o(1)\right].
+\end{equation}
+In the matching regime $\kappa_{\rm GL}\to\infty$, $R/\xi_{\rm coh}\to\infty$, and $R/\lambda_{\rm L}\to0$, addition cancels the arbitrary intermediate length $R$. The resulting formal asymptotic expression is
+\begin{equation}
+ \epsilon_v=\frac{C_{\rm L}}2
+       \left[\log\kappa_{\rm GL}+c_{\rm core}
+                             +\log2-\gamma_{\rm E}+o(1)\right].
+ \label{gl:core-match-finite}
+\end{equation}
+This is a matched asymptotic expansion for an isolated radial vortex. To use the $o(1)$ term in a quantitative many-vortex stability result, one still needs uniform error estimates for the profile approximation and its dependence on intervortex separation. This chapter does not treat that step as a proved many-body estimate.
+
+\subsection{Fixed applied field, fixed vortex number, and boundary terms}
+
+For an isolated straight vortex, adding one quantum of magnetic flux contributes Gibbs magnetic work $-H_{\rm ext}\Phi_0$. In the bulk approximation without demagnetization, balancing this against equation~\eqref{gl:core-match} gives
+\begin{equation}
+ H_{c1}\simeq\frac{\Phi_0}{4\pi\mu_0\lambda_{\rm L}^2}
+                   [\log\kappa_{\rm GL}+O(1)].
+ \label{gl:hc1-physical}
+\end{equation}
+This is an energy estimate for the entry of the first vortex. Finite-specimen geometry and boundary barriers require separate analysis.
+
+The upper critical field can be understood from the opposite end. Linearize equation~\eqref{gl:first} about the normal state $\psi=0$ and take a uniform bulk magnetic field $B>0$. The lowest Landau energy of the transverse operator $\mathbf D^2/(2m_*)$ is $\hbar q_*B/(2m_*)$. The threshold for superconducting instability of the normal state satisfies
+\begin{equation}
+ \frac{\hbar q_*B_{c2}}{2m_*}=|\alpha_{\rm GL}|,
+ \qquad B_{c2}=\frac{\Phi_0}{2\pi\xi_{\rm coh}^2}.
+ \label{gl:bc2}
+\end{equation}
+In the bulk model used here, $\mu_0H_{c2}\simeq B_{c2}$. This derivation concerns the threshold at which bulk superconductivity disappears; surface superconductivity may have a different threshold. When $B\sim B_{c2}$, the relation $\rho_{\rm phys}\Phi_0\sim B$ makes the intervortex spacing comparable to $\xi_{\rm coh}$, precisely the regime in which the fixed-amplitude London approximation fails.
+
+When $N$ is fixed and the cores do not overlap, both $N\epsilon_v$ and the total magnetic work of the uniform applied field are independent of the point positions in the stated bulk model. Equation~\eqref{gl:london-pair-coefficient} then suffices for comparing arrangements. If $N$ is also to be optimized, these terms must be restored. A finite specimen additionally has a Meissner background and corrections from the boundary Green function; these generally cannot be replaced by a position-independent constant. In an infinite periodic system, the total energy cannot be treated as a finite number either; one must first pass to energy per point or per area.
+
+\section{Consistent SI, Mathematical GL, and Density-One Conventions}
+\label{gl:dictionary}
+
+\subsection{The exact dictionary from SI variables to the mathematical GL functional}
+
+To connect with the mathematical literature, temporarily denote the physical cross-sectional coordinate by $r$ and set
+\begin{equation}
+ x=\frac r{\lambda_{\rm L}},\quad
+ u(x)=\frac{\psi(r)}{\psi_0},\quad
+ \mathbf a(x)=\frac{q_*\lambda_{\rm L}}\hbar\mathbf A_{\rm em}(r),
+ \quad\varepsilon=\frac{\xi_{\rm coh}}{\lambda_{\rm L}}.
+ \label{gl:nondimensional-map}
+\end{equation}
+Then
+\begin{equation}
+ h=\operatorname{curl}_x\mathbf a
+     =\frac{q_*\lambda_{\rm L}^2}\hbar B,
+ \qquad
+ h_{\rm ex}=\frac{q_*\lambda_{\rm L}^2}\hbar\mu_0H_{\rm ext}.
+\end{equation}
+Subtracting the uniform-condensate and applied-field constants, and dividing by the energy-per-length scale
+$E_*:=\hbar^2\psi_0^2/m_*$, gives term by term
+\begin{equation}
+ \frac{\mathcal G}{E_*}
+ =G_\varepsilon(u,\mathbf a)
+ :=\frac12\int_{\Omega}
+  \left\{|(\nabla-\mathrm i\mathbf a)u|^2
+      +|h-h_{\rm ex}|^2
+      +\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd^2x.
+ \label{gl:math-functional}
+\end{equation}
+For example, the magnetic coefficient is
+$\hbar^2/(2\mu_0q_*^2\lambda_{\rm L}^2)=E_*/2$, while the potential coefficient is
+$|\alpha_{\rm GL}|\psi_0^2\lambda_{\rm L}^2/2=E_*/(4\varepsilon^2)$.
+Thus $\varepsilon=\kappa_{\rm GL}^{-1}$ indeed holds, provided the length and field conventions of this subsection are used. Equation~\eqref{gl:math-functional} is the mathematical GL normalization of \cite{ss2012,serfaty2015} adopted below. Its field $h$ is dimensionless and cannot be interpreted directly in tesla.
+By equation~\eqref{gl:bc2}, the upper-critical-field scale in the same convention is $h_{c2}=\varepsilon^{-2}$.
+
+\subsection{From physical density to unit density}
+
+Return to the physical cross-sectional coordinate $r$. Let $\rho_{\rm phys}$ denote the mean number density of same-sign unit vortices, with units $\mathrm m^{-2}$. The typical spacing is $\ell_\rho=\rho_{\rm phys}^{-1/2}$, and the mean magnetic induction satisfies $\bar B\simeq\rho_{\rm phys}\Phi_0$. Set
+\begin{equation}
+ y=\sqrt{\rho_{\rm phys}}\,r,\qquad
+ C=\{y_i=\sqrt{\rho_{\rm phys}}\,a_i\},\qquad
+ L:=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}.
+ \label{gl:unit-density}
+\end{equation}
+The new configuration $C$ has density $1$, with dimensionless London kernel
+\begin{equation}
+ V_L(|y_i-y_j|)=K_0(|y_i-y_j|/L).
+\end{equation}
+Under the nonoverlap condition $\xi_{\rm coh}\sqrt{\rho_{\rm phys}}\ll1$, the physical arrangement energy per vortex and the ordered-pair energy $E_{V_L}$ used in these notes satisfy
+\begin{equation}
+ \frac{F_{\rm pair}}N
+ =\frac{C_{\rm L}}2\,\frac1N
+       \sum_{i\ne j}V_L(|y_i-y_j|)
+ \longrightarrow\frac{C_{\rm L}}2 E_{V_L}(C),
+ \label{gl:ordered-energy-map}
+\end{equation}
+When the thermodynamic limit exists, this is an ordinary limit; when only a lower limit is available, the expression is read using the window convention defined later. The physical energy excess above the minimum is likewise $C_{\rm L}/2$ times the excess in mathematical ordered-pair energy.
+The coordinate $x=r/\lambda_{\rm L}$ in equation~\eqref{gl:math-functional} and the density-one coordinates in equation~\eqref{gl:unit-density} are two different rescalings, related by $y=Lx$. In a GL specimen with a slowly varying local density, an observation point and its local density must also be chosen before this unit-density dictionary can be used.
+
+\subsection{The interface between the structure factor and experimental intensity}
+
+For $N$ physical centers, use the Fourier convention $e^{-\mathrm i\mathbf k\cdot r}$. Then
+\begin{equation}
+ \widetilde B(\mathbf k)
+ =\frac{\Phi_0}{1+\lambda_{\rm L}^2|\mathbf k|^2}
+       \sum_{i=1}^N e^{-\mathrm i\mathbf k\cdot a_i}.
+ \label{gl:form-factor}
+\end{equation}
+Thus the coherent scattering intensity of the ideal London field contains the form factor
+$\Phi_0^2(1+\lambda_{\rm L}^2|\mathbf k|^2)^{-2}$ multiplied by the structure factor of the vortex centers. Core corrections, instrumental resolution, and specimen geometry can further modify the signal. If the mathematical Fourier transform uses $e^{-2\pi\mathrm i y\cdot\boldsymbol\xi}$, then
+\begin{equation}
+ \mathbf k=2\pi\sqrt{\rho_{\rm phys}}\,\boldsymbol\xi.
+ \label{gl:frequency-map}
+\end{equation}
+The mathematical radius of a reciprocal-lattice shell must therefore be multiplied by $2\pi\sqrt{\rho_{\rm phys}}$ before comparison with a scattering wavevector calibrated in inverse length. Grains with different local orientations contribute rotated Bragg points. Radial averaging provides shell information without automatically requiring uniform angular intensity on a two-dimensional detector.
+
+\subsection{Scope of the derivations in this chapter}
+
+The pair kernel in this chapter follows from a local bulk London model, parallel straight vortices, an approximation outside the cores, and fixed mean density. It permits the extreme type-II multiscale regime $\xi_{\rm coh}\ll\ell_\rho\ll\lambda_{\rm L}$, but does not cover the neighborhood of $H_{c2}$ where cores overlap substantially. When the film thickness is much smaller than $\lambda_{\rm L}$ and the electromagnetic field extends mainly into the exterior, the Pearl length and the nonlocal electromagnetic kernel must be derived afresh. Universal-optimality and stability consequences obtained from $K_0$ must likewise be rechecked when the model kernel changes.
+
+The unscreened two-dimensional $-\log r$ energy additionally requires a uniform neutralizing background. One cannot simply send $\lambda_{\rm L}\to\infty$ in equation~\eqref{gl:london-pair-coefficient} while ignoring constants that grow with the system size: self-energy, mean-field energy, and the thermodynamic limit all enter. The renormalization derivation that follows is designed to handle these issues term by term.
+
+% END included source
+
+% BEGIN included source: sections/02_renormalized_bridge
+\section{From vortices with finite cores to the Coulomb renormalized energy}
+\label{w:section}
+
+This section separates three operations that can easily be conflated. First, a physical GL vortex has a small but finite core, and its core energy must be matched to the field energy outside that core. Second, replacing vortices by point sources produces an ultraviolet logarithmic divergence, which requires a specified self-energy subtraction. Third, infinitely many points of the same sign also create an infrared problem: a uniform neutralizing background is needed before taking a thermodynamic limit per unit area. Renormalization here defines a classical field energy through explicit cutoffs and limits; familiarity with renormalization in quantum field theory is not required.
+
+\subsection{Dimensionless GL, the mean field, and the microscopic scale}
+\label{w:dimensionless}
+
+Retain the physical units of the preceding section. Write the physical position as $\mathbf r$, measure length in units of the magnetic penetration depth, and set
+\begin{equation}
+ x=\frac{\mathbf r}{\lambda_{\rm L}},\qquad
+ u=\frac{\psi}{\psi_0},\qquad
+ \mathbf a=\frac{q_*\lambda_{\rm L}}{\hbar}\mathbf A_{\rm em},\qquad
+ \varepsilon=\frac{\xi_{\rm coh}}{\lambda_{\rm L}}=\kappa_{\rm GL}^{-1}.
+ \label{w:units}
+\end{equation}
+For straight vortices, use $\hbar^2\psi_0^2/m_*$ as the unit of energy per unit vortex length. After adding or subtracting a constant independent of the configuration, the Gibbs energy at fixed applied field becomes
+\begin{equation}
+ \begin{gathered}
+ G_\varepsilon(u,\mathbf a)=\frac12\int_\Omega
+ \left\{|\nabla_{\mathbf a}u|^2+|h-h_{\rm ex}|^2
+ +\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd x,\\
+ h=\operatorname{curl}\mathbf a,
+ \qquad \nabla_{\mathbf a}=\nabla-\mathrm i\mathbf a.
+ \end{gathered}
+ \label{w:GL}
+\end{equation}
+Here $h=q_*\lambda_{\rm L}^2B/\hbar$ and $h_{\rm ex}=q_*\lambda_{\rm L}^2\mu_0H_{\rm ext}/\hbar$ are dimensionless. The mathematical literature often denotes the vector potential by $A$; these notes use $\mathbf a$ to keep it distinct from lattice notation. The limit $\varepsilon\to0$ is the extreme type-II limit. It does not mean that the physical penetration depth alone must tend to infinity.
+
+Define the dimensionless supercurrent and vorticity by
+\begin{equation}
+ j=\operatorname{Im}(\overline u\nabla_{\mathbf a}u),\qquad
+ \mu=\operatorname{curl}j+h.
+ \label{w:vorticity}
+\end{equation}
+If $u=|u|e^{\mathrm i\varphi}$, then $j=|u|^2(\nabla\varphi-\mathbf a)$. Outside the cores, $|u|\simeq1$, and a vortex of winding number $d_i$ contributes $2\pi d_i\delta_{a_i}$. Thus, in a suitable weak topology,
+\begin{equation}
+ \mu\simeq 2\pi\sum_i d_i\delta_{a_i}.
+ \label{w:point-vorticity}
+\end{equation}
+This approximation is not a pointwise identity. GL Jacobian estimates relate the point measure on the right to the vorticity with smooth cores on the left; their validity requires an energy bound. In the regimes relevant to minimizers, the vortices are predominantly positive and of degree $d_i=1$.
+
+The second GL equation is $j=-\nabla^\perp h$, with $\nabla^\perp=(-\partial_2,\partial_1)$. Taking its curl gives the exact relation
+\begin{equation}
+ -\Delta h+h=\mu.
+ \label{w:screened-vorticity}
+\end{equation}
+The point-source London equation results only after replacing the vorticity using~\eqref{w:point-vorticity}.
+
+In the regime $h_{\rm ex}=\ell|\log\varepsilon|$, the leading core energy of one degree-one vortex is $\pi|\log\varepsilon|$. Write $\bar h=h/h_{\rm ex}$ and $\bar\mu=\mu/h_{\rm ex}$. Then $N\simeq (h_{\rm ex}/2\pi)\int\bar\mu$, so the core contribution after division by $h_{\rm ex}^2$ is
+\begin{equation}
+ \frac{\pi N|\log\varepsilon|}{h_{\rm ex}^2}
+ \simeq\frac1{2\ell}\int_\Omega\bar\mu.
+ \label{w:core-meanfield}
+\end{equation}
+Outside the cores, $j\simeq-\nabla^\perp h$, and the remaining magnetic and kinetic energies yield $\frac12\int(|\nabla\bar h|^2+|\bar h-1|^2)$. This accounts for both coefficients in the Sandier--Serfaty mean-field problem:
+\begin{equation}
+ \min_{\bar h-1\in H_0^1(\Omega)}\left\{
+ \frac1{2\ell}\int_\Omega|{-\Delta\bar h+\bar h}|
+ +\frac12\int_\Omega\bigl(|\nabla\bar h|^2+|\bar h-1|^2\bigr)\right\}.
+ \label{w:meanfield}
+\end{equation}
+The first term is the total variation of a measure. The space $H_0^1$ consists of functions with square-integrable first weak derivatives and zero boundary trace. Rigorous mean-field convergence is a theorem from the literature; the preceding computation explains its structure without replacing the compactness and lower-bound arguments. Its minimizer $\bar h_\ell$ satisfies
+\begin{equation}
+ -\Delta\bar h_\ell+\bar h_\ell
+ =m_\ell\mathbf1_{\omega_\ell},\qquad
+ m_\ell=1-\frac1{2\ell},
+ \label{w:meanfield-density}
+\end{equation}
+where the vortex region $\omega_\ell$ is determined by an obstacle problem. The threshold has a directly computable definition. Let the vortex-free Meissner background $h_{\rm M}$ solve
+\[
+ (-\Delta+1)h_{\rm M}=0\quad\text{in }\Omega,\qquad
+ h_{\rm M}=1\quad\text{on }\partial\Omega.
+\]
+The mean-field obstacle has height $1-1/(2\ell)$. As long as this height does not exceed $\min_\Omega h_{\rm M}$, the background does not need to generate vorticity. The shape-dependent threshold is therefore
+\[
+ \ell_\Omega=\frac1{2(1-\min_\Omega h_{\rm M})}.
+\]
+For $\ell>\ell_\Omega$, the coincidence set $\omega_\ell$ is nonempty. The mean field records only the large-scale density. A triangular lattice, a square lattice, and many irregular configurations with the same mean density cannot be distinguished at this scale.
+
+\subsection{Where self-energy subtraction enters the GL energy splitting}
+\label{w:GL-splitting}
+
+To retain information about the arrangement below leading order, one must use the microscopic core radius
+\begin{equation}
+ \varepsilon'=\varepsilon\sqrt{h_{\rm ex}},
+ \qquad h_{\rm ex}\ll\varepsilon^{-2}\ \Longrightarrow\ \varepsilon'\to0.
+ \label{w:epsprime}
+\end{equation}
+We have $|\log\varepsilon'|=|\log\varepsilon|-\frac12\log h_{\rm ex}$. After multiplication by the number of vortices, the second term generally cannot be absorbed into $o(N)$; it must be retained when studying the next-order energy.
+
+We first derive an algebraic identity that can be checked by direct expansion. Let $h_0$ be a sufficiently regular real function with $h_0=h_{\rm ex}$ on $\partial\Omega$, and define
+\begin{equation}
+ \begin{gathered}
+ \mathbf a_1=\mathbf a-\nabla^\perp h_0,\qquad
+ h_1=\operatorname{curl}\mathbf a_1,\\
+ \mu_{\rm bg}=-\Delta h_0+h_0,\qquad
+ \mu_1=\operatorname{curl}j(u,\mathbf a_1)+h_1.
+ \end{gathered}
+ \label{w:split-defs}
+\end{equation}
+Then $h-h_{\rm ex}=(h_1-\mu_{\rm bg})+(h_0-h_{\rm ex})$, and
+\begin{align}
+ |\nabla_{\mathbf a}u|^2
+ &=|\nabla_{\mathbf a_1}u|^2+|u|^2|\nabla h_0|^2
+ -2\nabla^\perp h_0\cdot j(u,\mathbf a_1),\\
+ -\int_\Omega\nabla^\perp h_0\cdot j(u,\mathbf a_1)
+ &=\int_\Omega(h_0-h_{\rm ex})\operatorname{curl}j(u,\mathbf a_1).
+ \label{w:cross-term}
+\end{align}
+The second line uses $h_0-h_{\rm ex}=0$ on the boundary, so no boundary circulation term has been omitted. Expanding both squares gives
+\begin{align}
+ G_\varepsilon(u,\mathbf a)
+ ={}&\mathcal B[h_0]
+ +\frac12\int_\Omega\left\{|\nabla_{\mathbf a_1}u|^2
+ +|h_1-\mu_{\rm bg}|^2+\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd x\notag\\
+ &+\int_\Omega(h_0-h_{\rm ex})\mu_1
+ -\frac12\int_\Omega(1-|u|^2)|\nabla h_0|^2\dd x,
+ \label{w:exact-splitting}\\
+ \mathcal B[h_0]
+ :={}&\frac12\int_\Omega\bigl(|\nabla h_0|^2+|h_0-h_{\rm ex}|^2\bigr)\dd x
+ -\int_\Omega(h_0-h_{\rm ex})\mu_{\rm bg}.
+ \label{w:background-functional}
+\end{align}
+This is exact algebra, not an asymptotic equality. Integrals involving $\mu_{\rm bg}$ or $\mu_1$ may be understood as pairings between functions and measures.
+
+The essential Sandier--Serfaty choice is to take $h_0$ from a refined mean-field problem in which $|\log\varepsilon|$ is replaced by $|\log\varepsilon'|$. Set
+\begin{equation}
+ c_\varepsilon=\tfrac12|\log\varepsilon'|,\qquad
+ h_0\ge h_{\rm ex}-c_\varepsilon,
+ \qquad\zeta=h_{\rm ex}-h_0.
+ \label{w:obstacle-height}
+\end{equation}
+The obstacle problem makes $\mu_{\rm bg}$ supported on the coincidence set $\omega_0=\{h_0=h_{\rm ex}-c_\varepsilon\}$, where $\zeta=c_\varepsilon$. With $N_0=(2\pi)^{-1}\int\mu_{\rm bg}$, this gives
+\begin{equation}
+ \mathcal B[h_0]
+ =\frac12\|h_0-h_{\rm ex}\|_{H^1(\Omega)}^2
+ +\pi N_0|\log\varepsilon'|.
+ \label{w:leading-background}
+\end{equation}
+At the same time, if the vortices lie in the coincidence set, the linear term in~\eqref{w:exact-splitting} is approximately
+\begin{equation}
+ -\int_\Omega\zeta\mu_1\simeq
+ -2\pi c_\varepsilon N=-\pi N|\log\varepsilon'|.
+ \label{w:linear-self-subtraction}
+\end{equation}
+This is the origin of the subtraction of the leading self-energy per vortex from the remainder. The final term involves $1-|u|^2$ and is concentrated mainly near the small cores. Proving that it is negligible at the required precision requires energy estimates; the observation that the cores have small area does not suffice.
+
+In general, $N_0$ is not an integer. In the simplest regime away from the first critical field, the error from rounding it is negligible at the required next-order scale. Near the first critical field, when the number of vortices still diverges, the literature uses an obstacle function $h_{\varepsilon,N}$ with fixed total vorticity and compares $N=\lfloor N_0\rfloor$ with $N=\lceil N_0\rceil$. Identity~\eqref{w:exact-splitting} holds for an arbitrary background function, but the simplification in~\eqref{w:leading-background} uses the appropriate coincidence height. A noninteger $N_0$ cannot simply be identified with the actual vortex number.\cite[\S\,1.8, \S\,5]{ss2012}
+
+\subsection{Why the microscopic limit is an unscreened Coulomb problem}
+\label{w:blowup}
+
+Choose $x_0$ in the interior of the vortex region and magnify to the intervortex scale:
+\begin{equation}
+ \begin{gathered}
+ y=\sqrt{h_{\rm ex}}(x-x_0),\\
+ U_{\rm mic}(y)=h(x_0+y/\sqrt{h_{\rm ex}})
+ -h_{\rm bg}(x_0+y/\sqrt{h_{\rm ex}}).
+ \end{gathered}
+ \label{w:micro-coordinates}
+\end{equation}
+Here $h_{\rm bg}$ is a smooth background matched to the mean vorticity. Temporarily freeze the macroscopic density in the window at a constant $m$. Equation~\eqref{w:screened-vorticity} then gives the local model equation
+\begin{equation}
+ \left(-\Delta_y+h_{\rm ex}^{-1}\right)U_{\rm mic}
+ \simeq 2\pi\sum_i\delta_{y_i}-m.
+ \label{w:screened-to-coulomb}
+\end{equation}
+Indeed, $\Delta_x=h_{\rm ex}\Delta_y$, while a two-dimensional point source transforms as $\delta_{a_i}(x)=h_{\rm ex}\delta_{y_i}(y)$. Dividing by this common factor leaves point sources of unit strength. In contrast, the coefficient of the screening term becomes $h_{\rm ex}^{-1}$. As $h_{\rm ex}\to\infty$, this term disappears in a fixed microscopic window, leaving
+\begin{equation}
+ -\Delta U=2\pi\left(\sum_{p\in\mathcal C}\delta_p-\rho\right),
+ \qquad \rho=\frac{m}{2\pi}.
+ \label{w:poisson-rho}
+\end{equation}
+The density $\rho$ here is the point density in the current $y$ coordinates. The physical density satisfies $\rho_{\rm phys}\lambda_{\rm L}^2\simeq h_{\rm ex}m/(2\pi)$. The additional change of variables $z=\sqrt\rho\,y$ produces a configuration of density one.
+
+Equation~\eqref{w:screened-to-coulomb} explains the limiting equation, but a rigorous theorem must also control the varying background, the cores, the window boundary, and compactness of the fields. In particular, one cannot first send the screening length to infinity over the entire plane and then interchange thermodynamic limits without justification. We next give the complete renormalized-energy definition within the point-source model, before stating the rigorous transfer theorem from GL.
+
+\subsection{The ultraviolet divergence of one point source}
+\label{w:uv}
+
+The two-dimensional distributional identity is
+\begin{equation}
+ -\Delta(-\log|x|)=2\pi\delta_0.
+ \label{w:fundamental}
+\end{equation}
+Consequently, a solution of~\eqref{w:poisson-rho} near an isolated point $p$ has the form
+\begin{equation}
+ U(x)=-\log|x-p|+u_p(x),
+ \label{w:local-regular}
+\end{equation}
+where $u_p$ is smooth near $p$. The uniform background only imposes $\Delta u_p=2\pi\rho$; it does not change the singular coefficient of $-\log r$. For $0<\eta<r_0$, the singular-field energy in an annulus is
+\begin{align}
+ \frac12\int_{\eta<|x-p|<r_0}|\nabla(-\log|x-p|)|^2\dd x
+ &=\frac12\int_0^{2\pi}\int_\eta^{r_0}\frac1{r^2}r\dd r\dd\theta\notag\\
+ &=\pi\log\frac{r_0}{\eta}.
+ \label{w:single-log}
+\end{align}
+Cross terms with the smooth field are locally integrable. Each degree-one point source therefore contributes exactly $\pi\log(1/\eta)$ to the divergence. A degree-$d$ source has singular potential $-d\log r$ and coefficient $\pi d^2$. This also explains energetically why vortices of large winding number tend to split in this regime.
+
+\subsection{Integration by parts in a finite domain, including the background}
+\label{w:finite-domain}
+
+Let $D\subset\R^2$ be a smooth bounded domain, with distinct interior points $p_1,\ldots,p_N$ separated from the boundary. Suppose that
+\begin{equation}
+ \begin{gathered}
+ -\Delta U=2\pi\sum_{i=1}^N\delta_{p_i}-2\pi\rho
+ \quad\text{in }D,\\
+ D_\eta=D\setminus\bigcup_i\overline{B(p_i,\eta)}.
+ \end{gathered}
+ \label{w:finite-poisson}
+\end{equation}
+In $D_\eta$, we have $\Delta U=2\pi\rho$. On each small circle, the outward normal of $D_\eta$ points into the hole. Hence
+\begin{equation}
+ \begin{gathered}
+ \partial_nU=\frac1\eta+O(1),\\
+ \int_{\partial B(p_i,\eta)}U\partial_nU\,\dd s
+ =2\pi\bigl(-\log\eta+u_{p_i}(p_i)\bigr)+o(1).
+ \end{gathered}
+ \label{w:hole-boundary}
+\end{equation}
+Applying Green's identity to the field energy yields, term by term,
+\begin{align}
+ \frac12\int_{D_\eta}|\nabla U|^2\dd x
+ ={}&\frac12\int_{\partial D}U\partial_nU\,\dd s
+ +\pi N\log\frac1\eta\notag\\
+ &+\pi\sum_{i=1}^Nu_{p_i}(p_i)
+ -\pi\rho\int_DU\,\dd x+o(1).
+ \label{w:finite-green}
+\end{align}
+We can therefore define the finite part by
+\begin{align}
+ \mathcal F_D^{\rm ren}(U)
+ &:={\lim_{\eta\downarrow0}}\left\{
+ \frac12\int_{D_\eta}|\nabla U|^2\dd x+\pi N\log\eta\right\}\notag\\
+ &=\frac12\int_{\partial D}U\partial_nU
+ +\pi\sum_i u_{p_i}(p_i)-\pi\rho\int_DU.
+ \label{w:finite-renormalized}
+\end{align}
+The subtraction term is $+\pi N\log\eta$, since $\log\eta<0$; equivalently, it is $-\pi N\log(1/\eta)$. Both the boundary and background terms have explicit origins and cannot be discarded under arbitrary boundary conditions. Adding a constant to $U$ leaves the left-hand side unchanged, and the resulting changes in the terms on the right cancel exactly.
+
+To display the particle--particle, particle--background, and background--background interactions, impose zero Dirichlet boundary data and define
+\begin{equation}
+ \begin{gathered}
+ -\Delta_xG_D(x,y)=\delta_y,\qquad G_D(\cdot,y)|_{\partial D}=0,\\
+ R_D(x,y)=G_D(x,y)+\frac1{2\pi}\log|x-y|.
+ \end{gathered}
+ \label{w:dirichlet-green}
+\end{equation}
+Then
+\begin{equation}
+ U(x)=2\pi\sum_iG_D(x,p_i)-2\pi\rho\int_DG_D(x,y)\dd y.
+ \label{w:finite-potential}
+\end{equation}
+Substituting into~\eqref{w:finite-renormalized} and using symmetry of the Green kernel gives
+\begin{align}
+ \mathcal F_D^{\rm ren}
+ ={}&2\pi^2\sum_{i\ne j}G_D(p_i,p_j)
+ +2\pi^2\sum_iR_D(p_i,p_i)\notag\\
+ &-4\pi^2\rho\sum_i\int_DG_D(p_i,y)\dd y
+ +2\pi^2\rho^2\iint_{D\times D}G_D(x,y)\dd x\dd y.
+ \label{w:particle-background}
+\end{align}
+The first term sums over ordered pairs. With the free-space logarithmic-kernel convention, the corresponding unordered-pair interaction is
+\[
+ -2\pi\sum_{i<j}\log|p_i-p_j|.
+\]
+The second term is the regular self-energy induced by the boundary. The third and fourth terms describe the particles interacting with the background and the background interacting with itself. In a bounded sample, these terms affect the macroscopic particle locations. Only the local bulk limit organizes them into an approximately uniform background.
+
+\subsection{Matching to physical GL cores: cancellation of the auxiliary cutoff}
+\label{w:core-matching}
+
+The point-source cutoff $\eta$ is mathematical; it is not the physical core radius. A GL vortex avoids the singularity by lowering $|u|$ within radius $\varepsilon'$. Begin with the nonmagnetic, unit-scale, degree-one radial vortex
+\begin{equation}
+ \begin{gathered}
+ u_0(r,\theta)=f(r)e^{\mathrm i\theta},\\
+ f''+\frac{f'}r-\frac f{r^2}+f(1-f^2)=0,
+ \qquad f(0)=0,\quad f(\infty)=1.
+ \end{gathered}
+ \label{w:radial-vortex}
+\end{equation}
+Its energy inside radius $R$ is
+\begin{equation}
+ E_0(R)=\pi\int_0^R\left\{(f')^2+\frac{f^2}{r^2}
+ +\frac{(1-f^2)^2}{2}\right\}r\dd r.
+ \label{w:radial-energy}
+\end{equation}
+Since $f\to1$, the only nonintegrable tail is $\pi\int\dd r/r$. Define the core constant
+\begin{equation}
+ \gamma_{\rm core}=\lim_{R\to\infty}\bigl(E_0(R)-\pi\log R\bigr).
+ \label{w:core-constant}
+\end{equation}
+It is related to the constant in the physical derivation, equation~\eqref{gl:core-constant}, by $\gamma_{\rm core}=\pi c_{\rm core}$. The two names retain the distinction between the original energy units; these constants cannot be interchanged without the factor $\pi$.
+
+In microscopic coordinates, choose a matching scale $\varepsilon'\ll\eta\ll1$. Rescaling the radial core to $u_0((y-p)/\varepsilon')$ gives
+\begin{equation}
+ E_{\rm core}(\varepsilon',\eta)
+ =\pi\log\frac\eta{\varepsilon'}+\gamma_{\rm core}+o(1).
+ \label{w:core-cutoff}
+\end{equation}
+For $N$ separated vortices, equation~\eqref{w:finite-green} gives the exterior field energy
+\begin{equation}
+ E_{\rm outer}(\eta)
+ =\pi N\log\frac1\eta+\mathcal F_D^{\rm ren}(U)+o(1).
+\end{equation}
+Adding the two contributions cancels $\eta$ exactly:
+\begin{equation}
+ E_{\rm core}+E_{\rm outer}
+ =\pi N\log\frac1{\varepsilon'}+N\gamma_{\rm core}
+ +\mathcal F_D^{\rm ren}(U)+o(1).
+ \label{w:matched-energy}
+\end{equation}
+Thus the renormalized finite part is precisely the part of the physical vortex energy that still depends on the arrangement after the universal core self-energy is subtracted. In the remainder where the linear term~\eqref{w:linear-self-subtraction} has already removed the leading self-energy, the terms left are $N\gamma_{\rm core}+\mathcal F_D^{\rm ren}$.
+
+The rigorous procedure first estimates the exterior region at fixed $\eta$ as $\varepsilon'\to0$, then sends $\eta\to0$, or chooses a diagonal sequence for which the errors are controlled. If cores become too close or the total degree in a local region changes, one cannot use the simple sum of independent-core energies. Ball constructions and Jacobian estimates handle these cases. The $\Gamma$-lower bound and recovery sequences in the literature extend this matching to many vortices, changing windows, and mean-field backgrounds.
+
+\subsection{The neutralizing background, the infrared problem, and infinite configurations}
+\label{w:infinite-definition}
+
+Ultraviolet subtraction removes divergences near individual points only. Without a background, positive point sources in a region of radius $R$ have total strength $\sim2\pi\rho R^2$. Gauss's law then forces the boundary flux to grow proportionally to the area. The typical field strength grows with $R$, and the energy per unit area cannot remain finite. The background $-2\pi\rho$ cancels the mean charge, making a finite-energy bulk state possible. This is distinct from introducing an exponentially screened interaction and must not be confused with the mass term in the London equation.
+
+On the whole plane, take a local potential $U$ satisfying~\eqref{w:poisson-rho}, or equivalently a current satisfying
+\begin{equation}
+ \begin{gathered}
+ j=-\nabla^\perp U,\\
+ \operatorname{curl}j=2\pi\sum_{p\in\mathcal C}\delta_p-2\pi\rho,
+ \qquad \operatorname{div}j=0.
+ \end{gathered}
+ \label{w:admissible-current}
+\end{equation}
+For a nonnegative, smooth, compactly supported function $\chi$, define
+\begin{equation}
+ W_\rho(j,\chi)=\lim_{\eta\downarrow0}\left\{
+ \frac12\int_{\R^2\setminus\cup_pB(p,\eta)}\chi|j|^2\dd x
+ +\pi\log\eta\sum_{p\in\mathcal C}\chi(p)\right\}.
+ \label{w:weighted-renormalization}
+\end{equation}
+Local finiteness ensures that only finitely many points lie in the support of $\chi$. The counterterm uses $\chi(p)$ because the constant term in the expansion of $\chi(x)$ near $p$ multiplies the divergence in~\eqref{w:single-log}. The remaining product of $\chi(x)-\chi(p)=O(|x-p|)$ with $1/|x-p|^2$ is locally integrable in two dimensions.
+
+The weighted Green identity also displays the boundary contribution explicitly:
+\begin{equation}
+ W_\rho(j,\chi)
+ =\pi\sum_p\chi(p)u_p(p)-\pi\rho\int\chi U\dd x
+ -\frac12\int U\nabla\chi\cdot\nabla U\dd x.
+ \label{w:weighted-boundary}
+\end{equation}
+The last term is the boundary-layer contribution retained by a smooth cutoff. It cannot be discarded for every configuration without an estimate. With a sharp characteristic function $\mathbf1_{B_R}$, passing the boundary through a point source causes a jump or even a divergence. The standard definition therefore uses a smooth boundary layer whose width remains of constant order.
+
+Choose $0\le\chi_R\le1$, equal to one on $B_{R-1}$, zero outside $B_R$, and satisfying $|\nabla\chi_R|\le C$. Define the energy per unit area by
+\begin{equation}
+ W_\rho(j)=\limsup_{R\to\infty}\frac{W_\rho(j,\chi_R)}{|B_R|}.
+ \label{w:W-infinite}
+\end{equation}
+The order of limits matters: first fix $R$ and remove the point-source cutoff $\eta$, then send $R\to\infty$. A general field need not have an ordinary limit. Different observation shapes, such as disks and squares, may also give different values for arbitrary nonminimizing fields. Appropriate shape-independence results hold for minimization and suitable translation-invariant empirical fields. To define an energy depending only on the point configuration, one must additionally take the infimum over fields satisfying~\eqref{w:admissible-current}. Adding an arbitrary constant current to a field with fixed point sources does not preserve its energy.
+
+Our $W_\rho$ includes a factor $\tfrac12$ and is normalized per unit area. The Sandier--Serfaty admissible class $\mathcal A_m$ corresponds to $m=2\pi\rho$. In their later truncated-field formulation, Petrache--Serfaty use a different set of conventions for multiplicative constants, limits, and the field infimum. When applying their theorem on the minimum, one should match conventions through the common periodic Green formula rather than identify numerical values merely because both energies are called $W$.
+
+\subsection{Density scaling and the length unit inside the logarithm}
+\label{w:density-scaling}
+
+Let $(\mathcal C_1,U_1)$ be a density-one configuration and its potential. The corresponding configuration and potential at density $\rho$ are
+\begin{equation}
+ \mathcal C_\rho=\rho^{-1/2}\mathcal C_1,
+ \qquad U_\rho(x)=U_1(\sqrt\rho\,x).
+\end{equation}
+Substitution in the Poisson equation verifies~\eqref{w:poisson-rho}. With $z=\sqrt\rho\,x$, the factor $\rho$ from the squared gradient cancels the factor $\rho^{-1}$ from the area element, but the cutoff radius becomes $\eta\sqrt\rho$. On a finite observation region,
+\begin{align}
+ \mathcal F_{D,\rho}^{\rm ren}
+ &=\mathcal F_{\sqrt\rho D,1}^{\rm ren}
+ -\frac\pi2 N_D\log\rho.
+\end{align}
+For the weighted definition on infinite fields, simultaneously transform the cutoff to $\chi_R(x)=\chi^1_{\sqrt\rho R}(\sqrt\rho x)$ so that the observation families on both sides are exactly compatible. Divide by $|D|$, take the bulk limit, and use $N_D/|D|\to\rho$ to obtain
+\begin{equation}
+ \boxed{\displaystyle
+ W_\rho=\rho W_1-\frac{\pi\rho}{2}\log\rho.}
+ \label{w:scaling-law}
+\end{equation}
+The energy per point is therefore $W_\rho/\rho=W_1-\frac\pi2\log\rho$. For periodic fields and minimum values, one may invoke the corresponding cutoff-independence results. For an arbitrary nonminimizing field, replacing the cutoff by a different boundary layer of fixed width still requires a separate estimate of the difference; it cannot be ignored without justification. The additional logarithmic term cancels when comparing two configurations at the same density, but must be retained when comparing different densities.
+
+A logarithmic potential requires a reference length. Replacing $-\log r$ by $-\log(r/r_*)$ changes constants associated with the density, background, or regular self-energy. The dimensionless coordinates and the chosen normalization of the Green function have fixed that constant here. Formula~\eqref{w:scaling-law} gives the finite correction resulting from a change of length unit.
+
+\subsection{The periodic Green function and a computable finite-part formula}
+\label{w:periodic}
+
+Let $\Gamma$ be a period lattice and $T=\R^2/\Gamma$ the flat two-dimensional torus of area $A_T$. Take distinct points $a_1,\ldots,a_N\in T$. Solvability of the periodic Poisson equation requires neutrality:
+\begin{equation}
+ \rho A_T=N.
+ \label{w:neutral-torus}
+\end{equation}
+Choose the zero-mean Green function
+\begin{equation}
+ \begin{gathered}
+ -\Delta G_T=\delta_0-\frac1{A_T},\qquad
+ \int_TG_T=0,\\
+ R_T(0)=\lim_{x\to0}\left(G_T(x)+\frac1{2\pi}\log|x|\right).
+ \end{gathered}
+ \label{w:torus-green}
+\end{equation}
+The potential $U=2\pi\sum_iG_T(\cdot-a_i)$ has mean zero and solves the equation with point sources and background. The torus has no external boundary, and $\int_TU=0$, so~\eqref{w:finite-renormalized} reduces to $\mathcal F_T^{\rm ren}=\pi\sum_i u_i(a_i)$. Separating the singular term at each point gives
+\begin{equation}
+ \boxed{\displaystyle
+ W_T(a_1,\ldots,a_N)=\frac{2\pi^2}{A_T}
+ \left\{\sum_{i\ne j}G_T(a_i-a_j)+NR_T(0)\right\}.}
+ \label{w:periodic-W}
+\end{equation}
+This energy is per unit area, and the ordered-pair sum $i\ne j$ counts every pair twice. The regular self-energy $R_T(0)$ depends on the shape and size of the periodic cell. It is a common constant only when comparing configurations with the same $N$ on the same torus. Directly summing $-\log|a_i-a_j|$ while deleting this term generally does not produce the periodic energy $W_T$.
+
+If a periodic current is allowed to have nonzero mean, decompose it as $j=j_0+c$. The zero-mean part is orthogonal to the constant vector, and the energy per unit area increases by $|c|^2/2$. Thus~\eqref{w:periodic-W} corresponds to the unique zero-mean minimizing field for fixed periodic point sources.
+
+\subsection{The heat kernel, zero-mode subtraction, and the Ewald representation}
+\label{w:heat-kernel}
+
+Define the heat kernels on the plane and on the torus by
+\begin{equation}
+ p_t(x)=\frac1{4\pi t}e^{-|x|^2/(4t)},\qquad
+ p_t^T(x)=\sum_{v\in\Gamma}p_t(x-v).
+ \label{w:heat-kernels}
+\end{equation}
+Poisson summation gives the Fourier representation of the same kernel:
+\begin{equation}
+ \begin{gathered}
+ p_t^T(x)=\frac1{A_T}\sum_{w\in\Gamma^*}
+ e^{-4\pi^2t|w|^2}e^{2\pi\mathrm i w\cdot x},\\
+ \Gamma^*=\{w:w\cdot v\in\Z\text{ for every }v\in\Gamma\}.
+ \end{gathered}
+ \label{w:heat-poisson}
+\end{equation}
+Since $-\partial_tp_t^T=-\Delta p_t^T$, integration gives
+\begin{equation}
+ \boxed{\displaystyle
+ G_T(x)=\int_0^\infty\left(p_t^T(x)-\frac1{A_T}\right)\dd t,
+ \qquad x\notin\Gamma.}
+ \label{w:heat-green}
+\end{equation}
+More explicitly, the right-hand side has mean zero, and
+$-\Delta\int_0^\infty(p_t^T-A_T^{-1})\dd t
+=-[p_t^T]_{0}^{\infty}=\delta_0-A_T^{-1}$.
+As $t\to\infty$, the nonzero Fourier modes decay exponentially; subtracting $1/A_T$ removes the nondecaying zero mode. This is the heat-kernel expression of background neutralization. As $t\to0$ with $x\notin\Gamma$, the heat kernel is exponentially small, so the integral converges there as well. At $x=0$, however, $p_t^T(0)\sim(4\pi t)^{-1}$, and the same ultraviolet logarithmic divergence reappears.
+
+For any $t_0>0$, use the real-space representation at small times and the Fourier representation at large times to write
+\begin{align}
+ G_T(x)={}&\sum_{v\in\Gamma}\int_0^{t_0}
+ \frac{e^{-|x-v|^2/(4t)}}{4\pi t}\dd t-\frac{t_0}{A_T}\notag\\
+ &+\frac1{A_T}\sum_{w\in\Gamma^*\setminus\{0\}}
+ \frac{e^{-4\pi^2t_0|w|^2}}{4\pi^2|w|^2}
+ e^{2\pi\mathrm i w\cdot x}.
+ \label{w:ewald}
+\end{align}
+This is an Ewald-type splitting. The parameter $t_0$ is a freely chosen computational parameter, not a physical one; the sum is independent of it. Distant real-space lattice points and high reciprocal-space frequencies are both exponentially suppressed, making the formula useful numerically. As $x\to0$, subtracting $-(2\pi)^{-1}\log|x|$ from the $v=0$ term gives $R_T(0)$.
+
+The heat-time cutoff can also be compared exactly with the cutoff obtained by removing small disks. Set
+\begin{equation}
+ G_T^{(\tau)}(x)=\int_\tau^\infty(p_t^T(x)-A_T^{-1})\dd t.
+\end{equation}
+Using $E_1(s)=\int_s^\infty e^{-v}\dd v/v=-\gamma_{\rm E}-\log s+o(1)$ gives
+\begin{align}
+ \int_0^{t_0}\frac{e^{-|x|^2/(4t)}}{4\pi t}\dd t
+ &=\frac1{4\pi}E_1\left(\frac{|x|^2}{4t_0}\right)\notag\\
+ &=-\frac{\log|x|}{2\pi}+\frac{\log(4t_0)-\gamma_{\rm E}}{4\pi}+o(1).
+\end{align}
+Consequently,
+\begin{equation}
+ G_T^{(\tau)}(0)=\frac1{4\pi}\log\frac1\tau
+ +R_T(0)+\frac{\gamma_{\rm E}-\log4}{4\pi}+o(1).
+ \label{w:heat-vs-hole}
+\end{equation}
+Here $\gamma_{\rm E}$ is Euler's constant and is unrelated to the core constant $\gamma_{\rm core}$. Define
+\begin{equation}
+ Q_\tau(C)=\frac{2\pi^2}{A_T}\sum_{i,j=1}^NG_T^{(\tau)}(a_i-a_j).
+\end{equation}
+Substitution of~\eqref{w:heat-vs-hole} gives the complete relation between the disk-excision and heat-kernel definitions:
+\begin{equation}
+ W_T(C)=\lim_{\tau\downarrow0}\left[
+ Q_\tau(C)+\frac{\pi\rho}{2}\log\tau\right]
+ +\frac{\pi\rho}{2}(\log4-\gamma_{\rm E}).
+ \label{w:two-regulators}
+\end{equation}
+Different regularization schemes can change the finite constant by a computable amount. At fixed density, these constants cancel from energy differences. Checking that two schemes both have a logarithmic divergence, without checking the finite constant, does not establish that their numerical values agree.
+
+\subsection{Transferring Gaussian universal optimality to the periodic renormalized energy}
+\label{w:gaussian-to-W}
+
+We now expand the Petrache--Serfaty bridge in the two-dimensional logarithmic case. First take density one and choose $\Gamma=n\Lambda_\triangle$, so that $A_T=N=n^2$. Compare an arbitrary $\Gamma$-periodic configuration $C$ with $N$ distinct points per cell to the triangular configuration $C_\triangle$ on the same torus.
+
+For each $t>0$, define the ordered-pair energy per point for the planar heat kernel:
+\begin{equation}
+ e_t(C)=\frac1N\sum_{i,j=1}^N\sum_{v\in\Gamma}'
+ p_t(a_i-a_j+v).
+ \label{w:heat-pair-energy}
+\end{equation}
+The prime removes only $i=j,v=0$; it retains all nonzero periodic images of the same point. Since
+\begin{equation}
+ p_t(x)=\frac1{4\pi t}k_{1/(4\pi t)}(x),
+ \qquad k_\alpha(x)=e^{-\pi\alpha|x|^2},
+ \label{w:gaussian-heat-normalization}
+\end{equation}
+Gaussian universal optimality in two dimensions implies $e_t(C)\ge e_t(C_\triangle)$ for every $t>0$.
+
+Restoring the deleted diagonal term in the heat-kernel double sum yields
+\begin{equation}
+ \sum_{i,j}p_t^T(a_i-a_j)=\frac{N}{4\pi t}+Ne_t(C).
+ \label{w:restore-self}
+\end{equation}
+The background double sum is $N^2/A_T=N$. Therefore,
+\begin{equation}
+ Q_\tau(C)=2\pi^2\int_\tau^\infty
+ \left[\frac1{4\pi t}+e_t(C)-1\right]\dd t.
+ \label{w:heat-energy-total}
+\end{equation}
+These three terms must be integrated together. For example, $1/t$ is not integrable by itself at large times, but its tail cancels exactly against the tail of $e_t-1$. When comparing two configurations at the same density on the same torus, both the self and background terms cancel pointwise:
+\begin{equation}
+ Q_\tau(C)-Q_\tau(C_\triangle)
+ =2\pi^2\int_\tau^\infty\bigl[e_t(C)-e_t(C_\triangle)\bigr]\dd t\ge0.
+ \label{w:heat-comparison}
+\end{equation}
+Each configuration has a positive minimum periodic separation between distinct points, so the difference decays exponentially at small times. At large times, it is controlled by nonzero Fourier modes on the common torus and again decays exponentially. Send $\tau\downarrow0$. All common finite corrections in~\eqref{w:two-regulators} cancel, giving the exact identity
+\begin{align}
+ W_T(C)-W_T(C_\triangle)
+ &=2\pi^2\int_0^\infty\bigl[e_t(C)-e_t(C_\triangle)\bigr]\dd t\notag\\
+ &=\frac\pi2\int_0^\infty
+ \bigl[E_\alpha(C)-E_\alpha(\Lambda_\triangle)\bigr]\frac{\dd\alpha}{\alpha}
+ \ge0.
+ \label{w:W-gap-integral}
+\end{align}
+The second line uses $\alpha=1/(4\pi t)$, with $E_\alpha$ denoting the ordered Gaussian pair energy per point. This identity explains why Gaussians of every width are used, why neither the background nor the self-energy may be omitted, and why the renormalization constants do not obstruct an optimality comparison at fixed periodicity.
+
+\begin{remark}
+The integral comparison in~\eqref{w:W-gap-integral} is proved in the periodic model. For general nonperiodic configurations, one cannot move their separate $\liminf_R$ values into the integral and assert equality. An additional periodic-approximation theorem is needed to treat general infinite configurations. The representation
+\[
+ -\log r=\frac12\int_0^\infty\frac{e^{-tr^2}-e^{-t}}t\dd t
+\]
+suggests the Gaussian structure, but the second term is a signed constant subtraction. After summing over infinitely many pairs, the expression cannot be handled by Tonelli's theorem for nonnegative functions. The heat-kernel construction with a neutralizing background resolves this problem.
+\end{remark}
+
+\subsection{From periodic minima to the whole-plane minimum: a theorem that must be invoked}
+\label{w:screening-theorem}
+
+\begin{theorem}[Periodic approximation and the universal-optimality consequence; cited background result]
+For the two-dimensional logarithmic Coulomb problem, with compatible conventions for neutralization, the infimum over fields, and thermodynamic normalization, any reference lattice $\Lambda$ of density one admits a minimizing sequence with increasing periods such that
+\begin{equation}
+ \min W_1=\lim_{n\to\infty}
+ \min_{\substack{C\text{ periodic}\\\text{with period lattice }n\Lambda}}
+ W_{\R^2/(n\Lambda)}(C).
+ \label{w:periodic-approximation}
+\end{equation}
+Consequently, if the triangular lattice minimizes every Gaussian energy among all configurations of density one, then it also attains the minimum of the whole-plane renormalized Coulomb energy.
+\end{theorem}
+
+Formula~\eqref{w:periodic-approximation} is a background theorem supplied by the Sandier--Serfaty screening construction and subsequent work. Petrache--Serfaty combine it with the heat-kernel comparison to connect universal optimality to the crystallization minimum.\cite[\S\,1.2--1.3, Theorem 2]{ps2019} These notes prove the comparison step in the preceding subsection; they do not reproduce all the geometric arguments of the screening construction.
+
+The role of screening here can be described concretely. Take a large window and retain the points and field in its interior. In a boundary layer whose width is much smaller than the side length, modify a small number of points and the electric field so that the normal flux satisfies conditions permitting the windows to be joined. Then repeat the window periodically. If the boundary-layer cost is $o(R^2)$, the resulting energy per unit area approaches that of the original window. Conversely, a periodic field is itself an admissible whole-plane field. These two directions give the approximation of minimum values. The difficult estimates find suitable boundaries, handle local charge excess, and control the energy of the added points. Saying only that the boundary is smaller than the bulk does not establish them.
+
+Choose $\Lambda=\Lambda_\triangle$. The previous subsection shows that the triangular configuration attains the periodic minimum for every $n$. As a whole-plane periodic field, its value of $W$ is unchanged by passing to a larger supercell. Equation~\eqref{w:periodic-approximation} therefore yields
+\begin{equation}
+ \min W_1=W_1(\Lambda_\triangle).
+ \label{w:triangular-W-minimum}
+\end{equation}
+This is a statement about the minimum value. Local changes to finitely many points may leave the energy per unit area unchanged. The statement is therefore not equivalent to requiring every minimizing configuration to coincide pointwise with a single complete lattice, and it provides no explicit rate of structural closeness for configurations of nearly minimal energy.
+
+\subsection{The rigorous GL limit and the quantitative transfer still to be proved}
+\label{w:SS-theorem}
+
+We state the part of the Sandier--Serfaty result needed to locate this project, distinguishing the cited rigorous theorem from the explanatory local-model derivations above. Let $\Omega$ be smooth, bounded, and convex, let $\varepsilon\to0$, and first consider the simplest regime
+\begin{equation}
+ h_{\rm ex}=\ell|\log\varepsilon|,
+ \qquad \ell>\ell_\Omega.
+ \label{w:simple-regime}
+\end{equation}
+For GL minimizers $(u_\varepsilon,\mathbf a_\varepsilon)$, observe the blown-up current at $x\in\omega_\ell$:
+\begin{equation}
+ \widetilde j_{\varepsilon,x}(y)
+ =\frac1{\sqrt{h_{\rm ex}}}
+ j(u_\varepsilon,\mathbf a_\varepsilon)
+ \left(x+\frac y{\sqrt{h_{\rm ex}}}\right).
+ \label{w:blown-up-current}
+\end{equation}
+Choose the center uniformly in $\omega_\ell$. The resulting empirical distribution of local fields has convergent subsequences, with a translation-invariant limiting probability measure $P$. For every $1<p<2$, this convergence can be formulated using the $L^p_{\rm loc}$ topology. The condition $p<2$ is exactly the range in which a $1/r$ point-source field is locally integrable to the $p$th power. The theorem states that $P$-almost every field minimizes $W$ in the admissible class with background strength $m_\ell$.\cite[Theorem 4]{ss2012}
+
+The source uses $\operatorname{curl}j=2\pi\sum\delta-m_\ell$; our corresponding density is $\rho_{\rm mic}=m_\ell/(2\pi)$. First use~\eqref{w:scaling-law} to pass to density one, then apply~\eqref{w:triangular-W-minimum}. This gives a rigorous connection between microscopic local GL limits and the triangular-lattice minimum energy. It does not select a single common crystal orientation throughout the sample.
+
+The full Theorem 5 in the source covers a wider regime with a diverging number of vortices:
+\begin{equation}
+ \begin{gathered}
+ \log|\log\varepsilon|\ll
+ h_{\rm ex}-\ell_\Omega|\log\varepsilon|,
+ \qquad h_{\rm ex}\ll\varepsilon^{-2},\\
+ \frac{h_{\rm ex}}{|\log\varepsilon|}\to\ell\in[\ell_\Omega,\infty].
+ \end{gathered}
+ \label{w:full-regime}
+\end{equation}
+With the refined background energy $G_\varepsilon^N$, the corresponding integer $N$, and the appropriate coincidence set, its lower bound has the form
+\begin{equation}
+ G_\varepsilon(u_\varepsilon,\mathbf a_\varepsilon)
+ \ge G_\varepsilon^N+
+ N\left[\frac{2\pi}{m_\ell}\int W_{m_\ell/(2\pi)}(j)\dd P(j)
+ +\gamma_{\rm core}+o(1)\right].
+ \label{w:SS-next-order}
+\end{equation}
+The source theorem states precise hypotheses on the permitted almost-minimizing sequences, the preliminary adjustment enforcing the field equation, and the geometry, and gives a matching upper bound. Equation~\eqref{w:SS-next-order} preserves its essential normalization. Since $N\simeq h_{\rm ex}m_\ell|\omega_\ell|/(2\pi)$, the expression $N(2\pi/m_\ell)W$ agrees with $h_{\rm ex}|\omega_\ell|W$.
+
+The $o(1)$ tends to zero along an applicable asymptotic sequence. The theorem itself does not provide an explicit uniform rate that can simply be inserted into the stability constants of this project. To prove diffraction stability at finite $\varepsilon$, one would need an explicit estimate of the form
+\begin{equation}
+ \overline{\delta_W}\le C\,
+ \frac{G_\varepsilon-\min G_\varepsilon}{N}
+ +r_\varepsilon,
+ \qquad r_\varepsilon\to0,
+ \label{w:future-quantitative-bridge}
+\end{equation}
+together with control of the errors in extracting point locations from GL vorticity and in passing from local fields to the chosen diffraction test functions. Here $\overline{\delta_W}$ should be an average energy excess in suitable local empirical fields. A finite sample cannot simply be assigned a whole-plane value of $W$. Estimate~\eqref{w:future-quantitative-bridge} is a target for further work, not an established result.
+
+\subsection{Why the regime near \texorpdfstring{$H_{c2}$}{Hc2} leads to a different problem}
+\label{w:LLL}
+
+The assumption $h_{\rm ex}\ll\varepsilon^{-2}$ ensures $\varepsilon'\to0$, so the vortex cores are much smaller than the intervortex distance. When $h_{\rm ex}$ approaches $H_{c2}=\varepsilon^{-2}$, this separation of scales disappears. The order parameter itself becomes small, and the lowest Landau level of the linear magnetic Laplacian becomes the natural space of degrees of freedom.
+
+In this approximation, restrict $u$ to the lowest-Landau-level subspace. The quadratic term determines the threshold for the appearance of a nonzero amplitude, while the quartic term selects the pattern through an Abrikosov parameter of the form
+\begin{equation}
+ \beta_{\rm A}(u)=
+ \frac{|T|\int_T|u|^4\dd x}{\left(\int_T|u|^2\dd x\right)^2}.
+ \label{w:Abrikosov-parameter}
+\end{equation}
+For periodic lattice states, this again involves theta functions and the triangular lattice. For general lowest-Landau-level wavefunctions, however, these notes have not reduced $\int|u|^4$ to a pair interaction to which the Gaussian theorem above applies. The GL--$W$--universal-optimality bridge developed here therefore does not resolve every high-field Abrikosov problem.\cite{aftalion2007,ps2019}
+
+% END included source
+
+% BEGIN included source: sections/03_fourier_stability
+\section{From sphere packing to energy minimization: the common Fourier structure}
+\label{f:chapter}
+
+This chapter connects the physical point-vortex energies introduced above to mathematical comparison principles that can be used directly. Three questions must be distinguished: the maximum density under a minimum-distance constraint, the minimum interaction energy at fixed density, and the amount by which a configuration can deviate from crystalline structure when its energy is nearly minimal. All three use Fourier positivity, but their assumptions and conclusions differ. We derive the comparison principles and energy-excess estimates in full. The modular forms, infinite-dimensional interpolation, and interval arithmetic needed to construct the special auxiliary functions are identified explicitly as external theorem inputs.
+
+\subsection{Fourier convention, reciprocal lattices, and Poisson summation}
+\label{f:poisson}
+
+For a Schwartz function on $\R^d$, meaning that the function and all its derivatives decay faster than every inverse power, we fix the convention
+\begin{equation}
+ \widehat f(\boldsymbol\xi)
+ =\int_{\R^d}f(x)e^{-2\pi\ii x\cdot\boldsymbol\xi}\,\dd x,
+ \qquad
+ f(x)=\int_{\R^d}\widehat f(\boldsymbol\xi)
+ e^{2\pi\ii x\cdot\boldsymbol\xi}\,\dd\boldsymbol\xi.
+ \label{f:fourier}
+\end{equation}
+Here $\boldsymbol\xi$ measures cycles per unit length. The physical wavevector, measured in radians per unit length, is $\mathbf k=2\pi\boldsymbol\xi$. If the coordinates have also undergone the density normalization $y=\sqrt\rho\,x$, the physical wavevector is $\mathbf k=2\pi\sqrt\rho\,\boldsymbol\xi$.
+
+Let $\Gamma=M\Z^d$ be a full-rank lattice with fundamental-cell volume $v=|\det M|$. Its reciprocal lattice is
+\begin{equation}
+ \Gamma^*=\{w:w\cdot z\in\Z\ (z\in\Gamma)\}=M^{-\mathsf T}\Z^d.
+\end{equation}
+Periodize $f$ by setting $F(x)=\sum_{z\in\Gamma}f(x+z)$. Schwartz decay ensures normal convergence of this series and of its differentiated series. For $w\in\Gamma^*$, the corresponding Fourier-series coefficient is
+\[
+ \frac1v\int_{\R^d/\Gamma}F(x)e^{-2\pi\ii w\cdot x}\,\dd x
+ =\frac1v\int_{\R^d}f(x)e^{-2\pi\ii w\cdot x}\,\dd x
+ =\frac{\widehat f(w)}v.
+\]
+Evaluating at $x=0$ gives the Poisson summation formula
+\begin{equation}
+ \sum_{z\in\Gamma}f(z)=\frac1v\sum_{w\in\Gamma^*}\widehat f(w).
+ \label{f:poisson-formula}
+\end{equation}
+A translated lattice has the same formula with an additional phase factor on the right. This identity is the basic source of Ewald summation and reciprocal-space calculations.
+
+The normalized Gaussian satisfies
+\begin{equation}
+ k_\alpha(x)=e^{-\pi\alpha|x|^2},\qquad
+ \widehat k_\alpha(\boldsymbol\xi)=\alpha^{-d/2}
+ e^{-\pi|\boldsymbol\xi|^2/\alpha}.
+ \label{f:gaussian-transform}
+\end{equation}
+The one-dimensional formula follows by completing the square or by solving a differential equation for the Fourier transform; the $d$-dimensional formula is the product over coordinates. Consequently, the theta sums satisfy
+\[
+ \sum_{z\in\Gamma}e^{-\pi\alpha|z|^2}
+ =\frac{\alpha^{-d/2}}v
+ \sum_{w\in\Gamma^*}e^{-\pi|w|^2/\alpha}.
+\]
+This relation connects short-range and long-range Gaussians, as well as direct and reciprocal space.
+
+\subsection{Normalization of the planar triangular lattice}
+
+Set
+\begin{equation}
+ b=\frac{\sqrt3}{2},\qquad
+ \ell_\triangle=b^{-1/2},\qquad
+ \Lambda_\triangle=b^{-1/2}
+ \{m(1,0)+n(1/2,b):m,n\in\Z\}.
+ \label{f:triangular}
+\end{equation}
+Its fundamental-cell area is one, its point density is one, and its nearest-neighbor distance is $\ell_\triangle$. Use the squared-radius coordinate
+\begin{equation}
+ s(v)=b|v|^2,
+ \qquad
+ \mathcal L=\{m^2+mn+n^2>0:m,n\in\Z\}
+ \label{f:shell-coordinate}
+\end{equation}
+to describe its nonzero shells. The first shell coordinates are $1,3,4,7,9,12,13,16,\ldots$.
+
+In two dimensions, if $\det M=1$, then
+\[
+ M^{-\mathsf T}=J M J^{-1},\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Since $J^{-1}\Z^2=\Z^2$, one has $\Gamma^*=J\Gamma$. In particular, $\Lambda_\triangle^*=J\Lambda_\triangle$, so the two lattices have exactly the same shell radii. This property is usually called isoduality: equality after a rotation. It does not say that each reciprocal-lattice point coincides with a direct-lattice point in the same coordinate frame.
+
+\subsection{The sphere-packing linear programming bound: proof in the periodic case}
+
+Let $\mathcal C=\Gamma+\{p_1,\ldots,p_n\}$, where the $p_i$ are inequivalent modulo the period lattice. The fundamental-cell volume is $v$, the center density is $n/v$, and the distance between any two distinct centers is at least $r_0$. Suppose a real, even Schwartz function $f$ satisfies
+\begin{equation}
+ \widehat f\ge0,\qquad \widehat f(0)>0,
+ \qquad f(x)\le0\quad (|x|\ge r_0),
+ \label{f:packing-input}
+\end{equation}
+The Cohn--Elkies bound then states that
+\begin{equation}
+ \frac nv\le\frac{f(0)}{\widehat f(0)},\qquad
+ \Delta_{\rm packing}\le |B_{r_0/2}|\frac{f(0)}{\widehat f(0)}.
+ \label{f:packing-bound}
+\end{equation}
+The proof bounds the same sum from above and below. In direct space, every term other than $i=j,z=0$ is nonpositive, and hence
+\[
+ \sum_{i,j=1}^n\sum_{z\in\Gamma}f(z+p_i-p_j)\le n f(0).
+\]
+Applying Poisson summation to each translate shows that the left-hand side equals
+\[
+ \frac1v\sum_{w\in\Gamma^*}\widehat f(w)
+ \left|\sum_{i=1}^n e^{2\pi\ii w\cdot p_i}\right|^2
+ \ge\frac{n^2}v\widehat f(0).
+\]
+Combining the two inequalities proves the result. The density bound extends to general nonperiodic packings by retaining the centers in a large container, inserting a boundary gap of fixed width, and then periodizing. The separation constraint ensures that the boundary loss is of surface order. A complete treatment of the density definitions and this extension is given in \cite{ce2003}.
+
+If a lattice attains equality, every nonzero direct-lattice vector must lie at a zero of $f$, and every nonzero reciprocal-lattice vector must lie at a zero of $\widehat f$. For radial functions, zeros of a nonpositive function and zeros of a nonnegative function in the interior of the allowed radius interval have at least even order. The minimum permitted distance $r_0$ is an endpoint of that interval, so the first direct-space zero may be simple. It would be incorrect to describe all packing zeros as double zeros.
+
+\subsection{What the eight- and twenty-four-dimensional results provide}
+
+Viazovska's eight-dimensional packing proof and the subsequent twenty-four-dimensional proof construct special functions for which the preceding bound is attained by the $E_8$ and Leech lattices. CKMRV later proved the stronger property of universal optimality: at fixed density, these two lattices minimize the average pair interaction energy for every nonnegative, completely monotone function of squared distance \cite{via2016,ckmrv2019}. When a long-range potential makes the ordinary lattice energy diverge, the ordinary-energy theorem is understood as a comparison in the extended nonnegative reals. By itself, it has not yet defined a neutralized Coulomb energy.
+
+An important analytic input is a radial interpolation formula that reconstructs $f$ and $\widehat f$ simultaneously. In the appropriate radial Schwartz space, its structure is
+\begin{align}
+ f(x)=\sum_{n\ge n_0}\bigl[
+ &f(r_n)a_n(x)+f'(r_n)b_n(x)\notag\\
+ &+\widehat f(r_n)\widetilde a_n(x)
+ +\widehat f'(r_n)\widetilde b_n(x)\bigr],
+ \quad r_n=\sqrt{2n},
+ \label{f:interpolation-shape}
+\end{align}
+where $n_0=1$ in dimension eight and $n_0=2$ in dimension twenty-four; the derivatives are radial derivatives. Existence of the basis functions, convergence, and sign control are deep theorems and do not follow directly from Poisson summation. The purpose of the formula is nevertheless concrete: it permits the values and slopes of the target potential at lattice radii, together with zero values and zero slopes on the Fourier side, to be encoded in one auxiliary function. The difficult part is to maintain the required global signs between every pair of interpolation nodes, rather than merely checking signs at finitely many sample points.
+
+The planar triangular shell coordinates $m^2+mn+n^2$ have a different distribution, so one cannot simply change the dimension in the eight-dimensional interpolation formula. The planar manuscript supplies a new certificate construction. What this project reuses is the comparison principle and the slack mechanism; the superconducting system is not being interpreted as an eight- or twenty-four-dimensional system.
+
+\section{Gaussian certificates and the derivation of planar universal optimality}
+\label{f:energy}
+
+\subsection{Configurations, energy, and the precise certificate input}
+
+Let $\mathcal C\subset\R^2$ be locally finite and have centered-disk density one:
+\[
+ \mathcal C_R=\mathcal C\cap B_R(0),\qquad
+ N_R=\#\mathcal C_R,\qquad \frac{N_R}{\pi R^2}\longrightarrow1.
+\]
+Neither periodicity, a minimum separation, nor a uniform counting bound in arbitrary translated small disks is assumed. Define the ordered-pair energy by
+\begin{equation}
+ e_{\alpha,R}=\frac1{N_R}
+ \sum_{\substack{x,y\in\mathcal C_R\\x\ne y}}k_\alpha(x-y),
+ \qquad E_\alpha(\mathcal C)=\liminf_{R\to\infty}e_{\alpha,R}.
+ \label{f:energy-definition}
+\end{equation}
+Each pair of particles is counted twice. Under the usual physical unordered-pair convention, both the energy and its excess are divided by two.
+
+\begin{theorem}[Gaussian certificates from the planar manuscript; external input]
+ For every $\alpha>0$, there exists a real radial Schwartz function $f_\alpha$ such that
+ \begin{align}
+ &f_\alpha\le k_\alpha,\qquad \widehat f_\alpha\ge0,\notag\\
+ &f_\alpha(z)=k_\alpha(z)\quad
+ (z\in\Lambda_\triangle\setminus\{0\}),\notag\\
+ &\widehat f_\alpha(w)=0\quad
+ (w\in\Lambda_\triangle^*\setminus\{0\}).
+ \label{f:sharp-certificate}
+ \end{align}
+ This is the input form of \cite[Theorem 1.2]{atomic2026}.
+\end{theorem}
+
+Poisson summation and the contact conditions immediately give
+\begin{equation}
+ E_\alpha(\Lambda_\triangle)
+ =\sum_{z\in\Lambda_\triangle\setminus\{0\}}k_\alpha(z)
+ =\widehat f_\alpha(0)-f_\alpha(0).
+ \label{f:lattice-baseline}
+\end{equation}
+The first equality uses absolute summability. For each fixed lattice vector, the fraction of corresponding pairs retained in a large disk tends to one; Gaussian summability then controls the tail.
+
+\subsection{The finite-window Fourier identity}
+
+Define the finite-window amplitude, pair measure, and diffraction measure by
+\begin{align}
+ M_R(\boldsymbol\xi)&=\sum_{x\in\mathcal C_R}
+ e^{2\pi\ii x\cdot\boldsymbol\xi},\notag\\
+ \nu_R&=\frac1{N_R}\sum_{\substack{x,y\in\mathcal C_R\\x\ne y}}
+ \delta_{x-y},\qquad
+ \sigma_R(\dd\boldsymbol\xi)
+ =\frac{|M_R(\boldsymbol\xi)|^2}{N_R}\,\dd\boldsymbol\xi.
+ \label{f:measures}
+\end{align}
+Neither measure is a probability measure. The total mass of $\nu_R$ is $N_R-1$, while the mass of $\sigma_R$ over the entire frequency plane is usually infinite. Integrals below are therefore taken either over fixed bounded regions or against sufficiently decaying test functions.
+
+Applying Fourier inversion term by term to the finite sum yields
+\begin{align}
+ \int\widehat f_\alpha\,\dd\sigma_R
+ &=\frac1{N_R}\sum_{x,y\in\mathcal C_R}f_\alpha(x-y)\notag\\
+ &=f_\alpha(0)+\int f_\alpha\,\dd\nu_R.
+\end{align}
+Thus, writing
+\[
+ P_\alpha=k_\alpha-f_\alpha\ge0,\qquad
+ H_\alpha=\widehat f_\alpha\ge0,
+\]
+one has the exact identity
+\begin{equation}
+ e_{\alpha,R}=\int P_\alpha\,\dd\nu_R
+ +\int H_\alpha\,\dd\sigma_R-f_\alpha(0).
+ \label{f:finite-identity}
+\end{equation}
+After subtracting the lattice energy, the right-hand side still contains $-H_\alpha(0)$. A finite window does not have a zero-frequency atom of mass exactly one. Simply deleting the zero-frequency point cannot remove this baseline term, because a singleton has zero $\sigma_R$ mass. One must first control the forward scattering peak near the origin, whose width shrinks with the observation window.
+
+\subsection{A forward-peak lemma using centered density alone}
+
+\begin{lemma}
+ For every fixed $\eta>0$,
+ \begin{equation}
+ \liminf_{R\to\infty}\sigma_R(B_\eta)\ge1.
+ \label{f:forward-peak}
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ Fix $u>0$ and choose a smooth radial function $0\le\phi\le1$ that equals one on $B_1$ and is supported in $B_{1+u}$. Set $q_R(\boldsymbol\xi)=R^2\widehat\phi(R\boldsymbol\xi)$. Fourier inversion gives
+ \[
+ \int_{\R^2}M_R(\boldsymbol\xi)q_R(\boldsymbol\xi)
+ \,\dd\boldsymbol\xi
+ =\sum_{x\in\mathcal C_R}\phi(-x/R)=N_R.
+ \]
+ Since $|M_R|\le N_R$, the discarded region satisfies
+ \[
+ \left|\int_{|\boldsymbol\xi|>\eta}M_Rq_R\right|
+ \le N_R\int_{|v|>\eta R}|\widehat\phi(v)|\,\dd v=o(N_R).
+ \]
+ Cauchy--Schwarz and Plancherel consequently imply
+ \begin{align*}
+ N_R^2(1-o(1))^2
+ &\le\left(\int_{B_\eta}|M_R|^2\right)
+ \left(\int_{B_\eta}|q_R|^2\right)\\
+ &\le N_R\sigma_R(B_\eta)\,R^2\|\phi\|_2^2.
+ \end{align*}
+ Dividing by $N_RR^2\|\phi\|_2^2$ and using
+ $\|\phi\|_2^2\le\pi(1+u)^2$ gives
+ $\liminf_R\sigma_R(B_\eta)\ge(1+u)^{-2}$.
+ Finally, let $u\downarrow0$. No density bound for translated disks was used anywhere in the proof.
+\end{proof}
+
+By \eqref{f:finite-identity}, nonnegativity, and the lemma,
+\[
+ \liminf_R e_{\alpha,R}
+ \ge\min_{B_\eta}H_\alpha-f_\alpha(0).
+\]
+First taking $R\to\infty$ and then letting $\eta\downarrow0$ gives
+\begin{equation}
+ E_\alpha(\mathcal C)\ge H_\alpha(0)-f_\alpha(0)
+ =E_\alpha(\Lambda_\triangle).
+ \label{f:gaussian-minimum}
+\end{equation}
+This completes the explanation of how a Gaussian certificate becomes an energy lower bound for general configurations.
+
+\subsection{Why positive Gaussian mixtures cover physical potentials}
+
+The Bernstein--Widder representation theorem states that a smooth nonnegative function $g:(0,\infty)\to[0,\infty)$ is completely monotone, meaning
+\[
+ (-1)^jg^{(j)}(t)\ge0\quad(j=0,1,\ldots),
+\]
+if and only if it is the Laplace transform of a positive measure. After rescaling the parameter, we write the representation as
+\begin{equation}
+ g(t)=\int_{[0,\infty)}e^{-\pi\alpha t}\,\mu(\dd\alpha).
+ \label{f:bernstein}
+\end{equation}
+The measure need not have finite total mass, so $g$ may diverge at the origin. The representation theorem itself is a classical external result. Once the representation is given, however, the deduction of universal optimality from Gaussian comparisons can be proved completely here.
+
+Along any window sequence realizing $E_g(\mathcal C)$, Tonelli's theorem and Fatou's lemma give
+\begin{align}
+ E_g(\mathcal C)
+ &=\lim_j\int e_{\alpha,R_j}\,\mu(\dd\alpha)\notag\\
+ &\ge\int\liminf_j e_{\alpha,R_j}\,\mu(\dd\alpha)
+ \ge\int E_\alpha(\Lambda_\triangle)\,\mu(\dd\alpha)\notag\\
+ &=\sum_{z\in\Lambda_\triangle\setminus\{0\}}g(|z|^2).
+ \label{f:mixture-minimum}
+\end{align}
+All the original Gaussian energies are nonnegative, so Fatou's lemma applies directly. If $\mu$ has an atom at parameter zero, the energy per particle of the constant kernel diverges with $N_R$. The inequality then remains valid in the extended nonnegative reals.
+
+After density normalization, the London model has parameter $L=\lambda_{\rm L}\sqrt\rho$. The integral representation of the Bessel function \cite[10.32.10]{dlmf} gives
+\[
+ K_0(r/L)=\frac12\int_0^\infty
+ e^{-u-r^2/(4L^2u)}\frac{\dd u}{u}.
+\]
+Setting $\alpha=(4\pi L^2u)^{-1}$ and reversing the integration endpoints yields
+\begin{equation}
+ K_0(\sqrt t/L)=\int_0^\infty e^{-\pi\alpha t}
+ \frac{e^{-1/(4\pi L^2\alpha)}}{2\alpha}\,\dd\alpha.
+ \label{f:london-mixture}
+\end{equation}
+The weight is positive, so Gaussian optimality applies to the London pair energy. This potential decays exponentially at infinity and has a logarithmic singularity at the origin. Its lattice energy is finite; a competing configuration must additionally be assumed to have finite energy before a finite energy excess can be discussed.
+
+Similarly, for $\mu_Y>0$,
+\begin{equation}
+ \frac{e^{-\mu_Y\sqrt t}}{\sqrt t}
+ =\int_0^\infty e^{-\pi\alpha t}
+ \alpha^{-1/2}e^{-\mu_Y^2/(4\pi\alpha)}\,\dd\alpha.
+ \label{f:yukawa-mixture}
+\end{equation}
+This can be verified by evaluating $\int_0^\infty y^{-1/2}e^{-ty-\mu_Y^2/(4y)}\dd y
+=\sqrt{\pi/t}\,e^{-\mu_Y\sqrt t}$ and setting $y=\pi\alpha$. Equation \eqref{f:yukawa-mixture} is the three-dimensional screened $1/r$ potential restricted to planar sites, whereas the two-dimensional screened Green kernel is $K_0$. Both admit positive mixtures, but they describe different physical models.
+
+\section{From optimality to stability: the two destinations of the energy excess}
+\label{f:stability}
+
+\subsection{Two cutoff radii and the joint slack}
+
+Assume $E_\alpha(\mathcal C)<\infty$ and write
+\[
+ \delta_\alpha=E_\alpha(\mathcal C)-E_\alpha(\Lambda_\triangle)\ge0.
+\]
+Choose any sequence for which $e_{\alpha,R_j}\to E_\alpha(\mathcal C)$. For a fixed observation radius $r_0>0$ and a second radius $0<\eta<r_0$, equation \eqref{f:finite-identity} gives
+\begin{align*}
+ e_{\alpha,R_j}+f_\alpha(0)
+ \ge\int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}
+ +\min_{B_\eta}H_\alpha\,\sigma_{R_j}(B_\eta).
+\end{align*}
+The entire first integral is retained, the second integral retains the fixed observation band, and the final term pays for the baseline mass of the forward peak. The left-hand side converges to a finite value, so taking the upper limit of the first two terms gives
+\begin{align}
+ \limsup_j\left[
+ \int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}\right]
+ \le\delta_\alpha+H_\alpha(0)-\min_{B_\eta}H_\alpha.
+\end{align}
+The expression in brackets is independent of $\eta$. Letting $\eta\downarrow0$ therefore gives the exact budget
+\begin{equation}
+ \limsup_j\left[
+ \int P_\alpha\,\dd\nu_{R_j}
+ +\int_{|\boldsymbol\xi|\ge r_0}H_\alpha\,\dd\sigma_{R_j}\right]
+ \le\delta_\alpha.
+ \label{f:joint-slack}
+\end{equation}
+The order of limits is first $R_j\to\infty$ and then $\eta\downarrow0$, while the observation-band radius $r_0$ remains fixed throughout. This argument does not establish estimates for observed frequencies that tend to zero simultaneously with the window limit.
+
+\subsection{True lattice shells and additional nodes in the planar certificate}
+
+The planar atomic construction chooses the interpolation nodes
+\begin{align}
+ I&=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},\notag\\
+ \mathcal N&=\{n\in\Z_{>0}:n\bmod36\in I\}.
+ \label{f:interpolation-nodes}
+\end{align}
+One has $\mathcal L\subsetneq\mathcal N$. The interpolation prescribes the value and derivative of $f_\alpha$ to agree with those of the Gaussian, and prescribes the value and derivative of $\widehat f_\alpha$ to be zero. These conditions hold at every node in $\mathcal N$. Consequently, both nonnegative slacks also vanish at some nodes that are not true lattice distances.
+
+In particular, $40\in\mathcal N$ because $40\bmod36=4$, but $40\notin\mathcal L$. The latter assertion follows from reduction modulo two: if $m^2+mn+n^2$ is even, both variables $m,n$ must be even. A representation of $40$ would therefore, after division by four, give a representation of $10$ by the same quadratic form and again force both variables to be even, contradicting the fact that $10$ is not divisible by four. Thus certificate slack alone cannot penalize mass located exactly at node $40$.
+
+\begin{assumption}[Quantitative nondegeneracy on a fixed range]
+ For the specified $\alpha>0$ and $S>0$, there is a constant $c_\alpha(S)>0$ such that
+ \begin{equation}
+ P_\alpha(v),\ H_\alpha(v)
+ \ge c_\alpha(S)\operatorname{dist}(s(v),\mathcal N)^2
+ \quad(0\le s(v)\le S).
+ \label{f:nondegeneracy}
+ \end{equation}
+\end{assumption}
+Each function in this assumption uses the variable in its own space. The assumption is stronger than \eqref{f:sharp-certificate}: nonnegativity and prescribed zeros do not rule out additional zeros, fourth-order zeros, or very small curvature. A stability proof must check this input separately.
+
+The project notes extract the following proposed explicit lower bound from the sign margins in the original construction. For $h_{\rm d}=17/50$ and $a\ge1$, set
+\begin{align}
+ z_a&=[\pi(a/b-h_{\rm d})]^{-1},\notag\\
+ Q_1&=\left(\frac\pi{18}\right)^2
+ \prod_{i\in I\setminus\{1\}}
+ \left(2\sin\frac{\pi(1-i)}{36}\right)^2,
+ \qquad D_a=Q_1z_a e^{1/z_a}.
+\end{align}
+The extracted coefficient is
+\begin{equation}
+ c_\alpha(S)=\frac{0.00024\,e^{-\pi h_{\rm d}S}}
+ {D_{\max(\alpha,1/\alpha)}}
+ \begin{cases}1,&\alpha\ge1,\\\alpha^{-1},&0<\alpha<1.\end{cases}
+ \label{f:proposed-constant}
+\end{equation}
+The entry point for an independent check is the project's \texttt{certificate.md}: the interval-by-interval Bernstein margins, the denominator comparison on the first right half-cell, and the infinite-correction error must all be checked against the source. This formula is retained here as \emph{a project-extracted input awaiting independent review}; validity of the source's main theorem does not by itself certify this extraction. The stability statements below depend only on \eqref{f:nondegeneracy}, not on this particular conservative formula. To allow subsequent work to check the number without guessing its origin, we now give the algebraic steps that convert the source margins into the formula.
+
+First take $\alpha\ge1$ and abbreviate $z=z_\alpha$ and $D=D_\alpha$. The normalized profiles in the source satisfy
+\[
+ G(s)=Q_1z e^{(1-s)/z},\qquad
+ P_\alpha=\frac{e^{-\pi h_{\rm d}s}}D(G-J_1),\qquad
+ H_\alpha=\frac{e^{-\pi h_{\rm d}s}}D J_2.
+\]
+At a nearest positive node $m$, the constant and linear terms of both $G-J_1$ and $J_2$ vanish. Setting $v=s-m$, the quantities requiring lower bounds are the quotients after deletion of those two orders,
+$[G(s)-J_1(s)]/v^2$ and $J_2(s)/v^2$. The interval margins in the source's Proposition 6.4 can be organized as follows.
+\begin{center}
+\begin{tabular}{c|c|c}
+ Range of $s$ & Direct-space quotient bound & Fourier quotient bound\\\hline
+ $[0,1]$ & $0.032$ & $0.032$\\
+ $[1,2]$ & $0.0027$ & $0.007$\\
+ $[2,14.5]$ & $0.00024$ & $0.00024$\\
+ $[14.5,23]$ & $0.0039891$ & $0.0039891$\\
+ $(23,\infty)$ & $0.00024037$ & $0.00024037$
+\end{tabular}
+\end{center}
+The first row comes from $0.05-0.018$, and the third from $0.0004-0.00016$. Global control in the final two rows uses a lower bound for the sine-square product and a curvature-error estimate for the remaining column functions: the positive barriers are respectively $0.018$ and $0.000324$, while the curvature budgets are $0.0140109$ and $0.00008363$. Thus the infinite tail is covered as well; the table does not treat signs outside a finite grid as an empirical fact.
+
+The direct-space quotient bound $0.0027$ in the second row requires an additional ratio estimate. Take $m=1$, $0\le v\le1$, $Z=0.391$, and $t=z/Z\in(0,1]$. After the error allowance in the source has been subtracted, the lower bound can be written as a cubic polynomial $A(t)$ divided by the positive denominator
+\[
+ B(t)=v^2+4Zv t+6Z^2t^2
+\]
+The first coefficient of $A$ in the cubic Bernstein basis is at least $0.017v$, and its other three coefficients are at least $0.0095$. The quadratic Bernstein coefficients of $B$ are
+\[
+ B_0=v^2,\qquad B_1=v^2+2Zv,\qquad
+ B_2=v^2+4Zv+6Z^2<3.5.
+\]
+Elevating its degree to three gives the coefficients
+\[
+ B_0,\quad\frac{B_0+2B_1}{3},\quad
+ \frac{2B_1+B_2}{3},\quad B_2.
+\]
+The first is at most $v$, and the others are at most $3.5$. Since
+$0.017>0.0027$ and $0.0095>0.0027\times3.5$, every Bernstein coefficient of $A-0.0027B$ is nonnegative. The basis functions are nonnegative on $[0,1]$, so $A/B\ge0.0027$. At $v=0$, the actual $z>0$ still makes the denominator positive. This completes the half-cell that is most easily missed.
+
+The smallest lower bound in the table is $0.00024$. Multiplying back by the normalization factor and using
+$e^{-\pi h_{\rm d}s}\ge e^{-\pi h_{\rm d}S}$ proves the $\alpha\ge1$ part of \eqref{f:proposed-constant}. At a node, use twice differentiability and continuous extension. The factor for $\alpha<1$ follows from the Fourier-complement relation below. This derives the passage from finite sign margins to a stability constant. The exact arithmetic proofs of the source's finite margins and infinite-correction norm bounds remain part of the certificate input being invoked.
+
+The central tasks in the auxiliary-function construction can now be stated explicitly. The sine-square product
+\[
+ Q(s)=\prod_{i\in I}\left(2\sin\frac{\pi(s-i)}{36}\right)^2
+\]
+provides double zeros at the nodes; Gaussian-damped column functions prescribe values and first derivatives; two finite $20\times20$ blocks determine the finite interpolation coefficients; a summable infinite-tail correction repairs the data at subsequent nodes; and Bernstein inequalities between nodes establish the global signs. Neither invertibility of a finite matrix nor positivity on a numerical grid can replace the last two steps. For $0<\alpha<1$, the extension is obtained by
+\begin{equation}
+ f_\alpha=k_\alpha-\alpha^{-1}\widehat f_{1/\alpha},\qquad
+ P_\alpha=\alpha^{-1}H_{1/\alpha},\qquad
+ H_\alpha=\alpha^{-1}P_{1/\alpha}
+ \label{f:reciprocal-parameter}
+\end{equation}
+The two slacks are therefore exchanged. This uses the planar Gaussian Fourier normalization.
+
+\subsection{Second moments and off-shell intensity on fixed frequency bands}
+
+Let $d(s)=\operatorname{dist}(s,\mathcal N)$ and define
+\begin{align}
+ T_R(r_0,S)=
+ &\int_{s(x)\le S}d(s(x))^2\,\nu_R(\dd x)\notag\\
+ &+\int_{|\boldsymbol\xi|\ge r_0,\ s(\boldsymbol\xi)\le S}
+ d(s(\boldsymbol\xi))^2\,\sigma_R(\dd\boldsymbol\xi).
+ \label{f:shell-moment}
+\end{align}
+Equations \eqref{f:joint-slack} and \eqref{f:nondegeneracy} imply
+\begin{equation}
+ \limsup_j T_{R_j}(r_0,S)
+ \le\frac{\delta_\alpha}{c_\alpha(S)}.
+ \label{f:moment-bound}
+\end{equation}
+On a region where $d(s)\ge u>0$, the indicator inequality $1_{\{d\ge u\}}\le d^2/u^2$ bounds the sum of the corresponding direct-space and Fourier-space off-shell masses by
+\begin{equation}
+ \frac{\delta_\alpha}{c_\alpha(S)u^2}
+ \quad\text{in the upper limit}.
+ \label{f:tail-bound}
+\end{equation}
+This controls total intensity. A sufficiently weak satellite peak may remain at a location far from the shells as long as its intensity is small enough. The bound does not imply that every nonzero peak lies near a lattice shell.
+
+Take a fixed frequency band $B\subset\{|\boldsymbol\xi|\ge r_0,\ s(\boldsymbol\xi)\le S\}$ with $r_0>0$. Only if one additionally knows $\liminf_j\sigma_{R_j}(B)\ge m_B>0$ may the unnormalized second moment be divided by the mass to give the normalized RMS bound
+\begin{equation}
+ \limsup_j\left[
+ \frac{\int_Bd(s)^2\,\dd\sigma_{R_j}}
+ {\sigma_{R_j}(B)}\right]^{1/2}
+ \le\sqrt{\frac{\delta_\alpha}{c_\alpha(S)m_B}}.
+ \label{f:rms}
+\end{equation}
+To interpret this as a width about a specified true shell $s_*=br_*^2\in\mathcal L$, the band $B$ must also lie entirely within the nearest-node cell of $s_*$ in the interpolation-node set $\mathcal N$. Then $d(s)=|s-s_*|$, and $r_*>0$, so
+$|s-s_*|=b\bigl||\boldsymbol\xi|-r_*\bigr|
+(|\boldsymbol\xi|+r_*)$. Thus squared-radius RMS and radius RMS control one another on a fixed positive-radius band. This conclusion does not provide a full width at half maximum and does not prescribe a peak profile or an azimuthal intensity distribution.
+
+\subsection{Stability for a mixed potential must retain a common observation subsequence}
+
+Suppose $g(t)=\int_{(0,\infty)}e^{-\pi\alpha t}\mu(\dd\alpha)$, with both $E_g(\Lambda_\triangle)$ and $E_g(\mathcal C)$ finite. Choose a compact interval $I_0\subset(0,\infty)$ satisfying
+\[
+ 0<\mu(I_0)<\infty,\qquad
+ c_{g,I_0}(S):=\int_{I_0}c_\alpha(S)\mu(\dd\alpha)>0.
+\]
+Require $c_\alpha(S)$ to be measurable and the integral to be finite. For example, it suffices that this coefficient have a positive lower bound and a finite upper bound on $I_0$. Choose any window sequence realizing $E_g(\mathcal C)$ and then pass to a subsequence along which $T_{R_j}\to L_*:=\limsup_jT_{R_j}$, temporarily allowing $L_*=\infty$.
+
+For every fixed $\alpha\in I_0$ and $0<\eta<r_0$, the finite-window identity gives
+\[
+ e_{\alpha,R_j}\ge c_\alpha(S)T_{R_j}
+ +\min_{B_\eta}H_\alpha\,\sigma_{R_j}(B_\eta)-f_\alpha(0).
+\]
+Taking the lower limit first, and then letting $\eta\downarrow0$, yields
+\begin{equation}
+ \liminf_j e_{\alpha,R_j}
+ \ge E_\alpha(\Lambda_\triangle)+c_\alpha(S)L_*
+ \quad(\alpha\in I_0).
+\end{equation}
+For $\alpha$ outside this interval, the same argument at least retains the lattice baseline. Apply Fatou's lemma to the nonnegative original finite-window energies, rather than to the possibly signed finite-window excesses, to obtain
+\begin{align}
+ E_g(\mathcal C)
+ &\ge\int\liminf_j e_{\alpha,R_j}\,\mu(\dd\alpha)\notag\\
+ &\ge E_g(\Lambda_\triangle)+c_{g,I_0}(S)L_*.
+\end{align}
+Finiteness of the energy excludes $L_*=\infty$. Therefore
+\begin{equation}
+ \limsup_jT_{R_j}(r_0,S)
+ \le\frac{E_g(\mathcal C)-E_g(\Lambda_\triangle)}
+ {c_{g,I_0}(S)}.
+ \label{f:mixed-moment}
+\end{equation}
+This is the version required for the London potential. Choosing an energy-realizing sequence separately for each Gaussian and then integrating those conclusions would not prove that the estimate is observable in the same physical window.
+
+\subsection{An exact identity for periodic configurations and the normalization of the structure factor}
+
+Let $\mathcal C=\Gamma+\{p_1,\ldots,p_n\}$ have density one, so that $v=n$. Its ordered-pair energy per particle is
+\[
+ E_k(\mathcal C)=\frac1n\sum_{i,j=1}^n\sum_{z\in\Gamma}'
+ k(z+p_i-p_j),
+\]
+where the prime deletes only $i=j,z=0$. For Schwartz kernels and exponentially decaying screened potentials with finite energy, this is the limit in the large-disk definition. Define
+\[
+ a_w=\frac1{n^2}\left|\sum_{i=1}^n e^{2\pi\ii w\cdot p_i}\right|^2,
+ \quad w\in\Gamma^*,\qquad a_0=1.
+\]
+The normalized infinite-volume diffraction atoms have weights $a_w$, rather than an amplitude square missing one factor of $n$. Poisson summation gives
+\begin{align}
+ E_k(\mathcal C)=\widehat f(0)-f(0)
+ &+\frac1n\sum_{i,j,z}'(k-f)(z+p_i-p_j)\notag\\
+ &+\sum_{w\in\Gamma^*\setminus\{0\}}a_w\widehat f(w).
+ \label{f:periodic-slack}
+\end{align}
+When $f$ is a sharp certificate for the triangular lattice, the first term is the minimum energy. The remaining two terms are nonnegative and are respectively the direct-space and Fourier-space slacks. There is no finite-window forward-peak error in the periodic model.
+
+Any nonsharp minorant still gives \eqref{f:periodic-slack}, but the first term no longer equals the triangular-lattice energy. A numerical verification using such a function must subtract the two residual slacks of the triangular lattice itself; they cannot be mistakenly treated as zero.
+
+\subsection{From shell control to local crystalline order: what is proved and what still needs review}
+
+Equation \eqref{f:moment-bound} is a conditional consequence derived rigorously from the finite-window identity and the quantitative certificate input. Upgrading it to local triangular-lattice structure requires geometric steps. One short-range step can be proved directly: for $0<u<1$, connect every unordered pair satisfying $s(x-y)<1-u$ by an edge. Each edge contributes twice to the ordered-pair measure, and $d(s)>u$, so the edge count $D_j$ satisfies
+\[
+ \limsup_j\frac{2D_j}{N_{R_j}}
+ \le\frac{\delta_\alpha}{c_\alpha(1)u^2}.
+\]
+Delete one endpoint from each edge. This removes at most $D_j$ points and leaves a set with minimum separation at least $\ell_\triangle\sqrt{1-u}$. Placing a disk of radius half this separation at every retained point gives a disk packing with density near the optimum. For sufficiently small $q=\delta_\alpha/c_\alpha(1)>0$, balance $u$ against $q/u^2$ by choosing $u=q^{1/3}$. The deleted fraction and the relative packing-density loss are then both $O(q^{1/3})$.
+
+The subsequent geometry must show that most points actually have six near neighbors, propagate orientation along shared neighbor bonds, and finally control the two-way matching of actual points and ideal lattice sites as well as the window boundary. The current project draft proposes a window radius $R_{\rm win}\asymp\ell_\triangle q^{-1/24}$, an exceptional-root fraction $O(q^{1/12})$, and a Hausdorff error $O(\ell_\triangle q^{1/12})$. These are further derivations internal to the project. The entry points for independent review are \texttt{local-order.md}, \texttt{windows.md}, and \texttt{true-shells.md}. This chapter does not replace those proofs with a short verbal rigidity argument, nor does it present these exponents as direct consequences of the Gaussian optimality theorem.
+
+If the local-window conclusion and the pair-count estimates for exceptional points both hold, one can further compare diffraction against fixed radial Schwartz tests with the shell multiplicities of the triangular reciprocal lattice. This supplies a lower mass bound on true shells and hence the denominator condition in \eqref{f:rms}. Nonradial tests instead permit a common distribution of local orientations. The additional interpolation-node problem is handled by this geometric information, not merely by changing the Gaussian parameter.
+
+\subsection{The BRR stability results and the position of this project}
+
+BRR \cite{brr2023} use the sharp packing functions in dimensions eight and twenty-four to prove stability. The basic mechanism is that a small density loss forces the total magnitude of the negative direct-space terms to be small; quantitative lower bounds near zeros place most relevant distances near lattice shells; and lattice geometry converts these approximate distance constraints into local lattice structure.
+
+Three levels of the source results must be distinguished accurately. For \emph{lattices} with the minimum vector length fixed and covolume at most $1+\varepsilon$, Theorems 1.3--1.4 control basis vectors by $O(\varepsilon)$ after an orthogonal transformation. The shorter proof of Proposition 3.1 gives only the weaker $O(\sqrt\varepsilon)$ bound. For general periodic packings, Theorems 1.5--1.6 give the typical local-window radius
+\[
+ R_\varepsilon=\frac{|\log\varepsilon|}{\log|\log\varepsilon|},
+\]
+and closeness to a lattice fragment in a sense that allows a small fraction of missing points. The local Hausdorff error is of order $\varepsilon^{1/4-o(1)}$. Later parts of the source extend the results to packings in containers, so general nonperiodicity by itself is not a novelty claim for the present project.
+
+The polycrystalline example also shows that near-optimal energy or density may coexist with large grains of different orientations. Appropriate targets for this project are therefore fixed-band intensity estimates, local windows, and orientation mixtures, rather than forcing the entire infinite sample to approach one single crystal with a fixed orientation. The specific additional questions are quantitative margins for a planar \emph{energy} certificate and the diffraction information that can be extracted from the Fourier side. The full GL model also requires the renormalized stability and quantitative error transfer discussed in the preceding chapter. The London point-model estimates in this chapter have not automatically completed that step.
+
+% END included source
+
+% BEGIN included source: sections/04_research_handoff
+\section{Stability Research: Interfaces, Open Estimates, and Tasks}\label{sec:handoff}
+
+\subsection{From a minimum-energy theorem to a stability theorem}
+Universal optimality gives $E(C)\ge E(\Lambda_\triangle)$. A stability theorem additionally chooses an observable discrepancy $\mathcal D(C)$ and proves
+\begin{equation}\label{eq:handoff:generic-stability}
+ \mathcal D(C)\le \Phi\bigl(E(C)-E(\Lambda_\triangle)\bigr),
+ \qquad \Phi(t)\longrightarrow0\quad(t\downarrow0).
+\end{equation}
+Choosing $\mathcal D$ is part of the mathematical problem. Changing finitely many points may leave an infinite-volume mean energy unchanged, so global pointwise agreement with one complete lattice is generally too strong a target. Grain boundaries in a polycrystal may also occupy a vanishing fraction of the volume. Suitable discrepancies include the average fraction of defective neighbor environments, an average geometric error in fixed-radius windows, off-shell diffraction mass in fixed nonzero-frequency bands, or a shell second moment with an explicit normalization.
+
+The natural starting point is the pair of nonnegative slacks left by the Fourier certificate. They first control distance from the certificate's nodes. Local geometry is needed to turn this information into proximity to the actual triangular lattice and to handle extra zeros of the certificate. Even with convergence of diffraction measures, fixed smooth tests, frequency bands shrinking with the energy excess, and actual instrumental line shapes require distinct quantitative estimates.
+
+\subsection{A precise main theorem for the London model}
+In density-one coordinates, let $L=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}>0$ and set
+\begin{align}
+ V_L(x)&=K_0(|x|/L),\notag\\
+ E_L(C)&=\liminf_{R\to\infty}\frac1{N_R}
+ \sum_{\substack{x,y\in C\cap B_R\\x\ne y}}V_L(x-y),\qquad
+ \delta_L=E_L(C)-E_L(\Lambda_\triangle).
+\end{align}
+The physical prefactor has been removed, and pairs remain ordered. To restore physical energy, use the unordered-pair coefficient derived in the physics chapter. In particular, $\delta_L$ cannot be interpreted directly as an SI energy in joules.
+
+Let $I\subset(0,\infty)$ be a compact interval of positive length, and let $c_\alpha(S)$ be the common nondegeneracy coefficient explicitly assumed in the Fourier chapter. Define
+\begin{equation}\label{eq:handoff:london-c}
+ c_{L,I}(S)=\int_I c_\alpha(S)
+ \frac{\exp\{-1/(4\pi L^2\alpha)\}}{2\alpha}\dd\alpha>0.
+\end{equation}
+The basic stability claim can then be stated precisely: provided the lattice and configuration energies are finite, along every sequence of radii realizing $E_L(C)$, the upper limit of the joint real-space and Fourier-space node second moment on fixed observation bands is at most $\delta_L/c_{L,I}(S)$. This is the conclusion of the preceding chapter's mixture argument. Its assumptions include the quantitative certificate lower bound, in addition to $f_\alpha\le k_\alpha$ and $\widehat f_\alpha\ge0$.
+
+A main theorem intended for numerical or experimental use should specify at least four things: a fixed range of $L$; the observation band and its separation from the origin; whether the shell discrepancy is measured in frequency radius or squared radius; and, for a normalized RMS width, the source of a positive denominator bound. The phrase ``near optimality gives narrow diffraction rings'' does not by itself define a testable proposition.
+
+\subsection{Error estimates needed to transfer \texorpdfstring{$W$}{W} stability to GL}
+Mean-field and vortex-core contributions may account for most of the original GL energy. Dividing $G_\varepsilon-\min G_\varepsilon$ by the wrong scale can therefore erase the microscopic meaning of near minimality. First choose a next-order normalization $s_\varepsilon>0$ compatible with the GL\,$\to W$ theorem, and define
+\begin{equation}
+ \delta_{{\rm GL},\varepsilon}
+ =\frac{G_\varepsilon(u_\varepsilon,\mathbf a_\varepsilon)
+              -\inf G_\varepsilon}{s_\varepsilon}.
+\end{equation}
+In a bulk region with a fixed density, write $P_\varepsilon$ for the distribution of local fields obtained by extracting vortices, rescaling microscopically, and choosing an observation center at random. Denote its mean excess in $W$, relative to the corresponding minimum, by $\Delta_{W,\varepsilon}$. One \emph{research target} is a quantitative comparison of the form
+\begin{equation}\label{eq:handoff:gl-transfer}
+ \delta_{{\rm GL},\varepsilon}
+ \ge a_\varepsilon\Delta_{W,\varepsilon}-r_\varepsilon,
+ \qquad a_\varepsilon>0.
+\end{equation}
+This notation does not by itself construct $P_\varepsilon$ as a measure supported on admissible Coulomb fields on the whole plane. Finite-window definitions, boundary corrections, and cutoff limits have to be included in the proof. If the macroscopic density varies, the minimum of $W$, the rescaling, and the averaging weights depend on the center. A tagged empirical field is then needed, together with justification for any replacement by a single constant density.
+
+Suppose an averaged stability estimate is also available,
+\begin{equation}
+ \mathcal D_W(P_\varepsilon)\le C\,\Delta_{W,\varepsilon}^{\gamma},
+ \qquad \gamma>0,
+\end{equation}
+and suppose the passage from extracted vortices to the desired observable has error $b_\varepsilon$. These inputs yield
+\begin{equation}\label{eq:handoff:observable-target}
+ \mathcal D_{\rm GL}(u_\varepsilon,\mathbf a_\varepsilon)
+ \le C\left(\frac{\delta_{{\rm GL},\varepsilon}+r_\varepsilon}
+ {a_\varepsilon}\right)^\gamma+b_\varepsilon.
+\end{equation}
+This algebraic implication is straightforward. The work lies in constructing the objects and proving
+$r_\varepsilon/a_\varepsilon\to0$ and $b_\varepsilon\to0$. Qualitative $\Gamma$-convergence supplies a limiting lower bound, compactness, and recovery sequences. Explicit rates for the three error functions require further estimates. Subsequent work must retain the status of \eqref{eq:handoff:gl-transfer} as a target rather than cite it as an established quantitative result.
+
+\subsection{Proof dependencies and current status}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Conclusion & Required inputs & Status in these notes\\\midrule
+\endhead
+London kernel and coefficients & Fixed-magnitude approximation outside cores, straight vortices, Maxwell equations, phase winding & Derived step by step. The core cutoff is a model approximation.\\
+Renormalization in a bounded domain & Local point-source expansion, integration by parts, background, boundary conditions & Divergence coefficient and finite part derived explicitly.\\
+Periodic $W$ and heat-kernel representation & Neutral periodic cell, zero-mean Green function & Expanded in the text; limiting comparisons require distinct sites and the same cell and particle count.\\
+Sharp certificates for all Gaussians & Interpolation and positivity in the OpenAI planar manuscript & Input from the literature; the complete finite certificate is not reconstructed or rerun here.\\
+Joint shell excess bound & Sharp certificate, quantitative nondegeneracy, forward-peak density lemma & Proved in the text, with nondegeneracy retained as an explicit input to be checked.\\
+Transfer to London mixtures & Positive Gaussian mixture, finite energies, common observation sequence & Proved in the text.\\
+Six neighbors, growing windows, true shells & Short-range moment control, local area defects, propagation of orientation & Existing project arguments, retained as geometric inputs awaiting independent review.\\
+Identification of $\min W$ for general configurations & Periodic Gaussian comparison, screening, approximation of the minimum & Uses Petrache--Serfaty and the screening theorems on which it depends.\\
+Quantitative order and diffraction for full GL & $W$ stability, quantitative GL splitting, vortex-extraction error & Research target requiring more than a theorem about the minimum value.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Tasks with concrete completion criteria}
+The course presentation on December 15, 2026 is the first delivery milestone. Give priority to a reviewable result for the London model, then extend the analysis to unscreened models. Each task should produce a specific artifact or checkable conclusion; having read the relevant text is only an intermediate step.
+
+\begin{enumerate}
+\item \textbf{Fix notation and models.} Compare the notation table with $A$, $\kappa$, $\xi$, and the ordered-pair conventions in the existing notes. Produce a one-page conversion dictionary containing $\rho_{\rm phys}$, $\rho_x$, $L$, and the physical energy scale. Record edits to older notes separately and retain the original papers' notation when quoting their results.
+\item \textbf{Freeze a main theorem.} State the Gaussian node second-moment theorem and London corollary without omitted hypotheses. Specify quantifiers, configuration assumptions, fixed bands, and sequences realizing the lower energy. Completion means that the theorem and definitions determine its scope without additional oral qualifications.
+\item \textbf{Review the Fourier and mixture proofs.} Check the signed finite-window baseline, the order of the two cutoff radii, and the nonnegative quantities to which Fatou's lemma is applied. Produce a step-by-step review record. For a gap, give a counterexample or the smallest missing lemma.
+\item \textbf{Independently review geometric transfer.} Check thinning, the truncated Voronoi area defect, propagation of orientation across shared bonds, path errors, window boundaries, exceptional points, and long-range tails. First establish which qualitative conclusions follow, then audit exponents such as $1/12$. A successful computation does not settle these geometric steps.
+\item \textbf{Improve usable constants.} For the first few true shells and a compact $\alpha$ interval, obtain stronger certified $c_\alpha(S)$ and integrate them in \eqref{eq:handoff:london-c}. State the constants and their observation bands, together with the physical energy range in which the normalized excess is sufficiently small.
+\item \textbf{Extend the London numerical comparisons.} At several fixed values of $L$, compare homogeneous strain with periodic displacements. The former tests motion of strong peaks; the latter tests weak satellite intensity. Cross-check real-space and reciprocal-space energies and report truncation errors separately.
+\item \textbf{Check polycrystals and spurious shells.} Use the minority strained-phase example at shell 40, varying the grain fraction, window size, and orientation. Separate finite-window bias from the thermodynamic limit and identify the gap between the exponent in a general upper bound and that allowed by the counterexample.
+\item \textbf{Specify a scattering model.} Fix the specimen geometry, London magnetic form factor, resolution, and angular averaging. Write the mapping from the point-configuration measure to the measured intensity before selecting a shell moment for comparison with experiment.
+\item \textbf{Check novelty and prepare the course deliverable.} Compare the result with BRR packing stability and existing local optimality results for interaction energies. Deliver a main theorem, its necessary lemmas, a London corollary, numerical examples, explicit open questions, and reproduction instructions.
+\item \textbf{Develop periodic $W$ stability.} Start from the same-cell excess integral in the renormalization chapter. For a fixed period and a fixed nonzero-frequency band, test whether the energy excess controls a positive weighted integral of Gaussian slacks. Completion is a proposition with specified constants or a precise obstruction caused by noncommuting limits or degenerating constants.
+\item \textbf{Extend to nonperiodic $W$ and GL.} Determine whether screening preserves the required local observables with controlled errors, then investigate the scale of \eqref{eq:handoff:gl-transfer}. Record new assumptions, boundary corrections, and rates separately. Until the errors are controlled, retain the conclusions in their qualitative limiting form.
+\end{enumerate}
+
+\subsection{Minimum continuation record for subsequent researchers}
+Each update should record the exact proposition and version, the inputs used, the new proof or computation, what was checked, the unresolved gap, and the next step capable of closing it. A change to a constant or normalization requires updating its dependent conclusions. Keep retrievable links to source papers, source files, and proof records. Repeating an unchanged check does not by itself improve a mathematical claim's proof status.
+
+\paragraph{Local source locations.}
+The source papers are in the project's \path{papers/} directory, two directory levels above this English edition. They are grouped into GL physics, bridges, Fourier methods, stability, and the OpenAI planar certificates. Exact local paths and the relevant source sections appear in \path{SOURCE_MAP.md} in this directory.
+
+The existing stability research notes are in the project's \path{fourier_stability_proposal/} directory. The files \path{derivations.md}, \path{certificate.md}, \path{local-order.md}, \path{windows.md}, and \path{true-shells.md} contain the arguments at the respective interfaces. Their status must be assessed from the proofs themselves; a completion flag in a progress log does not replace an independent mathematical review.
+
+% END included source
+
+\begin{thebibliography}{99}
+\bibitem{ss2012} E. Sandier and S. Serfaty, \emph{From the Ginzburg--Landau model to vortex lattice problems}, Communications in Mathematical Physics \textbf{313} (2012), 635--743. \url{https://arxiv.org/abs/1011.4617}. Used for the definition of the renormalized energy, periodic approximation, and the next-order GL limit.
+\bibitem{ps2019} M. Petrache and S. Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proceedings of the American Mathematical Society \textbf{148} (2020), 3047--3057. \url{https://arxiv.org/abs/1908.09714}. Used for the periodic heat-kernel representation and the passage from universal optimality to the minimum renormalized energy.
+\bibitem{ce2003} H. Cohn and N. Elkies, \emph{New upper bounds on sphere packings I}, Annals of Mathematics \textbf{157} (2003), 689--714. \url{https://arxiv.org/abs/math/0110009}.
+\bibitem{via2016} M. Viazovska, \emph{The sphere packing problem in dimension 8}, Annals of Mathematics \textbf{185} (2017), 991--1015. \url{https://arxiv.org/abs/1603.04246}.
+\bibitem{ckmrv2019} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Annals of Mathematics \textbf{196} (2022), 983--1082. \url{https://arxiv.org/abs/1902.05438}.
+\bibitem{brr2023} K. J. B\"or\"oczky, D. Radchenko and J. P. G. Ramos, \emph{A quantitative stability result for the sphere packing problem in dimensions 8 and 24}, \url{https://arxiv.org/abs/2303.07908}. Used for the method of controlling distances and local structure through nonnegative slacks in an optimal Fourier certificate.
+\bibitem{atomic2026} OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, September 26, 2026, Problem 090 manuscript. \href{https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026}{Frozen manuscript directory in the source repository}, commit \texttt{4eaee8754825}. Used for Gaussian auxiliary functions, energy comparison for general configurations, and the finite certificate.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S10.32, Eq. 10.32.10, integral representations of modified Bessel functions. \url{https://dlmf.nist.gov/10.32.E10}.
+\bibitem{aftalion2007} A. Aftalion and S. Serfaty, \emph{Lowest Landau level approach in superconductivity for the Abrikosov lattice close to $H_{c_2}$}, Selecta Mathematica \textbf{13} (2007), 183--202. Background for the high-field LLL problem.
+\bibitem{serfaty2015} S. Serfaty, \emph{Coulomb Gases and Ginzburg--Landau Vortices}, Zurich Lectures in Advanced Mathematics, European Mathematical Society, 2015. \url{https://doi.org/10.4171/152}.
+\end{thebibliography}
+\end{document}

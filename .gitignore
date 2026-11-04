@@ -1,0 +1,47 @@
+# Generated local reading site. Markdown sources stay in the repo.
+.quartz/
+
+# Scratch downloads
+tmp/
+
+# Separate clone of https://github.com/openai/math (own remote and history).
+# Extracted preprints remain under papers/00_openai_090/.
+papers/00_openai_090/formal-source-4eaee875/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX / Typst compile intermediates
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+**/.build/
+
+# Lecture-note compile directories. Deliverable PDFs sit next to the sources.
+# Do not ignore papers/**/build/: those folders hold manuscript sources.
+gl_lattice_notes/build/
+gl_lattice_notes/english/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/

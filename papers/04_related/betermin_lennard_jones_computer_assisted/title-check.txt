@@ -1,0 +1,53 @@
+                                              Optimality of the triangular lattice for Lennard-Jones type lattice
+                                                            energies: a computer-assisted method
+                                                                                       Laurent Bétermin
+
+                                                            Institut Camille Jordan, Université Claude Bernard Lyon 1
+                                                          43 Bd du 11 novembre 1918, 69622 Villeurbanne Cedex, France
+                                                         betermin@math.univ-lyon1.fr. ORCID id: 0000-0003-4070-3344
+
+                                                                                         March 9, 2023
+arXiv:2104.09795v3 [math-ph] 8 Mar 2023
+
+
+
+
+                                                                                               Abstract
+                                                   It is well-known that any Lennard-Jones type potential energy must have a periodic ground
+                                               state given by a triangular lattice in dimension 2. In this paper, we describe a computer-assisted
+                                               method that rigorously shows such global minimality result among 2-dimensional lattices once the
+                                               exponents of the potential have been fixed. The method is applied to the widely used classical (12, 6)
+                                               Lennard-Jones potential, which is the main result of this work. Furthermore, a new bound on the
+                                               inverse density (i.e. the co-volume) for which the triangular lattice is minimal is derived, improving
+                                               those found in [L. Bétermin and P. Zhang, Commun. Contemp. Math., 17 (2015), 1450049] and [L.
+                                               Bétermin, SIAM J. Math. Anal., 48 (2016), 3236–3269]. The same results are also shown to hold
+                                               for other exponents as additional examples and a new conjecture implying the global optimality of
+                                               a triangular lattice for any parameters is stated.
+
+                                          AMS Classification: Primary 74G65, Secondary 82B20, 52C15.
+                                          Keywords: Lennard-Jones potential, Crystallization, Lattices, Triangular lattice, Epstein zeta func-
+                                          tion, Ground state.
+
+
+                                          1    Introduction and main results
+                                          The question of existence and uniqueness of periodic ground states for interacting particles systems has
+                                          been addressed in many contexts (see [13]). The crucial question “Why are solids crystalline?” asked
+                                          for instance by Radin [37] in the context of low-temperature matter is still under investigation and only
+                                          few rigorous answers have emerged, leaving the “Crystallization Conjecture” largely open. Even when
+                                          particles are interacting through a pairwise potential, finding theoretically or numerically the optimal
+                                          configuration of points minimizing the potential energy of such system is extremely challenging due to
+                                          the huge number of parameters and the presence of lots of critical points.
+                                              We usually expect for a pairwise interaction potential between radially symmetric neutral particles
+                                          at very low temperature to be repulsive at small distances (due to Pauli Principle) and attractive
+                                          at large distances (due to Van der Waals forces). A prototypical example of such interaction is the
+                                          classical Lennard-Jones potential
+                                                                                    a     b
+                                                                         f (r) =     12
+                                                                                        − 6,     where    (a, b) ∈ (0, ∞)2 ,                            (1.1)
+                                                                                   r     r
+                                          popularized by Lennard-Jones in [28] to study the thermodynamical properties of rare gases (e.g. liquid
+                                          argon), but originally proposed by Mie in [33] in the general form f (r) = ar−α −br−β for α > β (we will
+                                          however call such potential “Lennard-Jones type potentials”). The repulsion is therefore given by the
+
+                                                                                                  1
+

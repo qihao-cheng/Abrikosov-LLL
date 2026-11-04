@@ -1,0 +1,422 @@
+{
+  "snapshot_date": "2026-11-04",
+  "created_at_utc": "2026-11-04T14:15:32.791627+00:00",
+  "workspace": "E:\\Projects\\functional_analysis",
+  "selection": "All pre-existing paper files, including parts, PDFs, reviews, build script and build logs; all top-level GL Markdown notes and retained experiment files, excluding Python caches. No existing source modified.",
+  "files": [
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\AGENT_HANDOFF.md",
+      "archive_path": "gl_lattice_notes/AGENT_HANDOFF.md",
+      "bytes": 3023,
+      "sha256": "a893f5514da1e61ad533fcc8fe98e66f8452d436174180626551e181bed6076f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\audit-disk-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/audit-disk-2026-11-04.md",
+      "bytes": 19431,
+      "sha256": "0d873348610afd42b54e5e0dd1a5d9a24585859dc2a87ffd6faaa34d40911238"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\audit-prior-art-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/audit-prior-art-2026-11-04.md",
+      "bytes": 27159,
+      "sha256": "2c097c78cb630dc9bd6b27989295040de8deb67a5a91699190fe71325387b9d2"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\audit-torus-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/audit-torus-2026-11-04.md",
+      "bytes": 17067,
+      "sha256": "c0dc43edae83ed3fdc47cb4d32f11b9138cc816ab24c2444d9e62e4c20498278"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\competition-check.md",
+      "archive_path": "gl_lattice_notes/competition-check.md",
+      "bytes": 8141,
+      "sha256": "03ea1e1ca564e91fdd5407753c122f29ec6ea08d13a0a056b6d4aa1cbcc7b3ac"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\disk-boundary.md",
+      "archive_path": "gl_lattice_notes/disk-boundary.md",
+      "bytes": 8098,
+      "sha256": "afeefc3aa0b3710e433b5f1ee3b4e5eba57366d640fd7f06e7c4d46888df10f1"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\computation-record.json",
+      "archive_path": "gl_lattice_notes/experiments/computation-record.json",
+      "bytes": 3913,
+      "sha256": "84e00b3e57be3042f1165f220d0d216610d47c8acf753f7e082ad9bab341aa05"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\lll-results.json",
+      "archive_path": "gl_lattice_notes/experiments/lll-results.json",
+      "bytes": 3725,
+      "sha256": "38b82c7b1900058fbd32a4db914537f1c9f7868ca12b74413ea0616e3acbde0b"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\lll_lp.py",
+      "archive_path": "gl_lattice_notes/experiments/lll_lp.py",
+      "bytes": 4298,
+      "sha256": "eabdd2b6e69fd21d7ef0a62627e10b89e433af7344bcee93517d58b7a93f8869"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\README.md",
+      "archive_path": "gl_lattice_notes/experiments/README.md",
+      "bytes": 2134,
+      "sha256": "2f8936a3b9f14148d362d50c1aef440e57cc3b51d2ed6085d68984e495a8b80d"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\computation-record.json",
+      "archive_path": "gl_lattice_notes/experiments/stability/computation-record.json",
+      "bytes": 7309,
+      "sha256": "f29a804142ee3e44321e736cf76e9852479f80a971ca17f6f735d715527d6750"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\exponential-results.json",
+      "archive_path": "gl_lattice_notes/experiments/stability/exponential-results.json",
+      "bytes": 13230,
+      "sha256": "0ad93e74063382c9748de8ed5e5b41a58eb0e7d55166faca803372efe5798070"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\exponential_paths.py",
+      "archive_path": "gl_lattice_notes/experiments/stability/exponential_paths.py",
+      "bytes": 3912,
+      "sha256": "a44c99ebf22c102f02869d7625d1170e557759551bb2e0d9534275bfc3471f38"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\extended-results.json",
+      "archive_path": "gl_lattice_notes/experiments/stability/extended-results.json",
+      "bytes": 16812,
+      "sha256": "fbacb11d2b21105e4390d96fcc3abf9b1fc58e1a71d97968f02d3dbda77b550f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\phase-counterexample.md",
+      "archive_path": "gl_lattice_notes/experiments/stability/phase-counterexample.md",
+      "bytes": 5940,
+      "sha256": "bb198200e9e4f3b03e71b87ddd670ef48ada897de764a0c3a734269dd12395d4"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\README.md",
+      "archive_path": "gl_lattice_notes/experiments/stability/README.md",
+      "bytes": 6187,
+      "sha256": "f3aad8c1435df1b1e1ad8771448b160435f3d70a2426b931521d3348529e6f31"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\results.json",
+      "archive_path": "gl_lattice_notes/experiments/stability/results.json",
+      "bytes": 36575,
+      "sha256": "d198987547e608db36f67beba6872149d5927c0b1d3b1fb77c3f7dda5315ac82"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\task.md",
+      "archive_path": "gl_lattice_notes/experiments/stability/task.md",
+      "bytes": 1882,
+      "sha256": "bb771240b6e12587c5dd3317c1495ccd650e4a95b3905e46b6cd1fbede5a018d"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\torus_stability.py",
+      "archive_path": "gl_lattice_notes/experiments/stability/torus_stability.py",
+      "bytes": 9960,
+      "sha256": "164cfafc714bab8318174735f490a056ba070180844b880102d6a4c7a2ab7e7d"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\stability\\validate_and_extend.py",
+      "archive_path": "gl_lattice_notes/experiments/stability/validate_and_extend.py",
+      "bytes": 5741,
+      "sha256": "17bb80e327eab6294008299b28fc20b0f54160f35f85134036646422083d22dc"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\zero_soft_mode\\computation-record.json",
+      "archive_path": "gl_lattice_notes/experiments/zero_soft_mode/computation-record.json",
+      "bytes": 5349,
+      "sha256": "ae3d4cc21e416a1fe99842096e2a50fcc09e33210b22b15ef04fc026e6091e72"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\zero_soft_mode\\README.md",
+      "archive_path": "gl_lattice_notes/experiments/zero_soft_mode/README.md",
+      "bytes": 4135,
+      "sha256": "a7da0578b58ae8757c13ce0f655313f4933d5f9421897be44880dcfe1d9ce461"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\zero_soft_mode\\results.json",
+      "archive_path": "gl_lattice_notes/experiments/zero_soft_mode/results.json",
+      "bytes": 43463,
+      "sha256": "7846cf36b300068c7d09b131fe95032a941c7f7af018cdcc4b7ee1595deba6bc"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\zero_soft_mode\\task.md",
+      "archive_path": "gl_lattice_notes/experiments/zero_soft_mode/task.md",
+      "bytes": 1860,
+      "sha256": "55dacf4d340580a2fb7a1d7b0800dd3d22259f5ed1b4a1919cb467c8f95ba549"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\experiments\\zero_soft_mode\\zero_shift.py",
+      "archive_path": "gl_lattice_notes/experiments/zero_soft_mode/zero_shift.py",
+      "bytes": 6244,
+      "sha256": "692853fc2ed87181df570f9b1f5e5642cb915027a2ef14b4af0663185b396ae7"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\interpolation-redteam-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/interpolation-redteam-2026-11-04.md",
+      "bytes": 10012,
+      "sha256": "5a00bbd40fdc8e0fb65eaa3b9c92c9dd579292969662f183c6413ba6efdbfd56"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\linear-shell-attempt-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/linear-shell-attempt-2026-11-04.md",
+      "bytes": 19067,
+      "sha256": "1e36da8229ad2d960f8069f6f68e44cf3aee1b85c5cd2fd843604cec21d651c3"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\lll-shell-stability-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/lll-shell-stability-2026-11-04.md",
+      "bytes": 27755,
+      "sha256": "ddac94b14db5a97180f643fb29b1445380eaec2d67087349ef4bd0e6ce70692a"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\lll-test.md",
+      "archive_path": "gl_lattice_notes/lll-test.md",
+      "bytes": 12848,
+      "sha256": "5fc3256e50fed466dc33f048c5fb298f121c728f5d0a10911a373e360f539034"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\localized-defect-redteam-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/localized-defect-redteam-2026-11-04.md",
+      "bytes": 7014,
+      "sha256": "c5eed3b172740baba434dcc4367847c2ccbc9b8bb2d50463f4ba0dd9668a4ded"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\localized-zero-defect-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/localized-zero-defect-2026-11-04.md",
+      "bytes": 3532,
+      "sha256": "2d51c7094103297ff33016e0a39c7bce51d0db0ba22f69496975b0c644461156"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\NEXT_ROUND_TODO.md",
+      "archive_path": "gl_lattice_notes/NEXT_ROUND_TODO.md",
+      "bytes": 6506,
+      "sha256": "ec8b64a092139802f47105d19f51f6fc7e7ecd6f77cbf00e2cc5fe3d9a056fd4"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\prior-art-lll.md",
+      "archive_path": "gl_lattice_notes/prior-art-lll.md",
+      "bytes": 11970,
+      "sha256": "b9d9adf435081266229fec1f33afa2e636127c43f62b1d4ff7a6523a8d01e9c0"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\prior-art-quant.md",
+      "archive_path": "gl_lattice_notes/prior-art-quant.md",
+      "bytes": 14714,
+      "sha256": "6fef23c4cd453ea0b15544129e9c3042479123184ba44ec81a8de04bd895b9b4"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\prior-art-search-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/prior-art-search-2026-11-04.md",
+      "bytes": 6070,
+      "sha256": "4ca0baaa21ae9e33b0d6c34f65eaa0ca31832a92fac0b347e924032c7672f3d9"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\prior-art-stability-rigidity-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/prior-art-stability-rigidity-2026-11-04.md",
+      "bytes": 21137,
+      "sha256": "8000bc0820145c2711f18cd68196de9307a7f41219cba973c660775476c112ed"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\README.md",
+      "archive_path": "gl_lattice_notes/README.md",
+      "bytes": 2781,
+      "sha256": "b2c50209f1334119e107fa98992bd2521c6266bc4f53e9069e1352c501336008"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\round-gate.md",
+      "archive_path": "gl_lattice_notes/round-gate.md",
+      "bytes": 2997,
+      "sha256": "1c8d0652dc96d7726024ce22e9607ecc9a177385fa81e6c1b2fd417163058722"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\SOURCE_MAP.md",
+      "archive_path": "gl_lattice_notes/SOURCE_MAP.md",
+      "bytes": 2384,
+      "sha256": "47c4c9ff9eee5938ff46e7135284766ee88706c7d1b18232b5eb6a93264ba56f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\STATUS.md",
+      "archive_path": "gl_lattice_notes/STATUS.md",
+      "bytes": 12728,
+      "sha256": "8febb51574949734a751e10167d61effd16930c95a95364ab34b31316a590337"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\TODO.md",
+      "archive_path": "gl_lattice_notes/TODO.md",
+      "bytes": 3053,
+      "sha256": "fcd38e561de3eb7d526c557b7f16079bdde0c1a2c85cc8f3fd68908432887fad"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\torus-rigidity-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/torus-rigidity-2026-11-04.md",
+      "bytes": 25185,
+      "sha256": "11ce3408751ccc2fa5a170cb991f077f21d7c2900481415401b1b1741911ad4f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\two-grain-obstruction-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/two-grain-obstruction-2026-11-04.md",
+      "bytes": 8976,
+      "sha256": "1483c9e9edb414cd19598a9e0d0ee4aff0fa25e5db9807c94bc4f2deb7297661"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\two-grain-redteam-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/two-grain-redteam-2026-11-04.md",
+      "bytes": 11018,
+      "sha256": "458c34be0184c9bcd0021eaaa713cb553a53aa356d4bf4132b23229f5b73de39"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\zero-soft-mode-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/zero-soft-mode-2026-11-04.md",
+      "bytes": 11970,
+      "sha256": "d2fbf0c42776ab712252c3c9b8299b087eeb17d5dfd0af205b0f19e35134ecbe"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\gl_lattice_notes\\zero-soft-mode-redteam-2026-11-04.md",
+      "archive_path": "gl_lattice_notes/zero-soft-mode-redteam-2026-11-04.md",
+      "bytes": 12823,
+      "sha256": "7d04ced2b96db0b444392e1172ed031172f3888118299902a664c4f8eeca077f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\abrikosov_gaussian_certificate.aux",
+      "archive_path": "paper/.build/abrikosov_gaussian_certificate.aux",
+      "bytes": 9555,
+      "sha256": "dc1fc32493b9a75da1af195d8fd0f7a7931fe9bc508c941b6c486ba672007247"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\abrikosov_gaussian_certificate.log",
+      "archive_path": "paper/.build/abrikosov_gaussian_certificate.log",
+      "bytes": 28501,
+      "sha256": "cf8cf89a71c3bb2d6e39453f06e6b6c8992e60e69694f561789a615b4972b92a"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\abrikosov_gaussian_certificate.out",
+      "archive_path": "paper/.build/abrikosov_gaussian_certificate.out",
+      "bytes": 4765,
+      "sha256": "d1847f578c54a106da92c361acd0bd2d241232c11a835aff08b37ea09b1bda59"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\abrikosov_gaussian_certificate.pdf",
+      "archive_path": "paper/.build/abrikosov_gaussian_certificate.pdf",
+      "bytes": 474258,
+      "sha256": "5bcf25ca78172924515ade23a8f5bf53ae78dee0230ed6ae6f368a2d5bce1fc8"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability-build-output.txt",
+      "archive_path": "paper/.build/stability-build-output.txt",
+      "bytes": 18815,
+      "sha256": "4e43356c976c0a14603281e25b2c93f1629ec403e2682f455505b681cda409b8"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability-qa.json",
+      "archive_path": "paper/.build/stability-qa.json",
+      "bytes": 1354,
+      "sha256": "32b0d6a3e148c60ee708eef4ba66c8dfa50c79b06339a5628d9072612f540514"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability_and_rigidity.aux",
+      "archive_path": "paper/.build/stability_and_rigidity.aux",
+      "bytes": 17169,
+      "sha256": "5fff74e18f95996d02a9e189456760b1293470f436d800c625d8942abd7257f1"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability_and_rigidity.log",
+      "archive_path": "paper/.build/stability_and_rigidity.log",
+      "bytes": 29284,
+      "sha256": "20281af23aa4829d8c2d1940be8fba4f95a09f22fd2faea7ccdcaa4c5aa8a943"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability_and_rigidity.out",
+      "archive_path": "paper/.build/stability_and_rigidity.out",
+      "bytes": 8248,
+      "sha256": "58e5d5ae0a47240e5e4416e66950384dfb8bdb53aa61d003f8c1010d42a285ab"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\.build\\stability_and_rigidity.pdf",
+      "archive_path": "paper/.build/stability_and_rigidity.pdf",
+      "bytes": 596257,
+      "sha256": "66fdb2a71ae141ab8331a5d057ed72f48020a16d30d778627b46e8168718f2ec"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\abrikosov_gaussian_certificate.pdf",
+      "archive_path": "paper/abrikosov_gaussian_certificate.pdf",
+      "bytes": 474258,
+      "sha256": "5bcf25ca78172924515ade23a8f5bf53ae78dee0230ed6ae6f368a2d5bce1fc8"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\abrikosov_gaussian_certificate.tex",
+      "archive_path": "paper/abrikosov_gaussian_certificate.tex",
+      "bytes": 42455,
+      "sha256": "66f030021f21cd4970d7b3f82ffad28c9c530229c9c318a93074877e36c3c7c4"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\build.ps1",
+      "archive_path": "paper/build.ps1",
+      "bytes": 934,
+      "sha256": "9952b37009cd17df0fd0b61b7291b277c77b9b9d3808e83c41a149ce0b81d540"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\parts\\linear_shell.tex",
+      "archive_path": "paper/parts/linear_shell.tex",
+      "bytes": 17860,
+      "sha256": "e0e2a58862362ee80a73327295afc1d35c79a8e596ed8231b00f6e795b4c293e"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\parts\\localized_defect.tex",
+      "archive_path": "paper/parts/localized_defect.tex",
+      "bytes": 6535,
+      "sha256": "1b1ebfec21cd60c6161687c577f9110c06478b4a35f40ab4cbda2105ee4af31e"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\parts\\torus_rigidity.tex",
+      "archive_path": "paper/parts/torus_rigidity.tex",
+      "bytes": 27756,
+      "sha256": "8b6040f01976033da3c685f0958b3a8eb8512aa1eee5150178e42e65b2a1107f"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\parts\\two_grain.tex",
+      "archive_path": "paper/parts/two_grain.tex",
+      "bytes": 12148,
+      "sha256": "a2bb0fed29fafdb843c52ec4344fd079feca5db2eeac0d26a63bd1ff0eb4029c"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\parts\\zero_soft_mode.tex",
+      "archive_path": "paper/parts/zero_soft_mode.tex",
+      "bytes": 15342,
+      "sha256": "9205f777b34b4fca675d9ba1e91dc6eee4c09f7492bc431578acfce4df7c5ec1"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\README.md",
+      "archive_path": "paper/README.md",
+      "bytes": 5187,
+      "sha256": "397ee7b30fc2ce281200f4f641f6c0c09216f0f14d4ae811ba1d44439b41fc43"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\REVIEW.md",
+      "archive_path": "paper/REVIEW.md",
+      "bytes": 4852,
+      "sha256": "12deaf7175141469d770082a18cd27b1160b948d870a1f0e9e2de14cc3c70762"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\stability_and_rigidity.pdf",
+      "archive_path": "paper/stability_and_rigidity.pdf",
+      "bytes": 596257,
+      "sha256": "66fdb2a71ae141ab8331a5d057ed72f48020a16d30d778627b46e8168718f2ec"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\stability_and_rigidity.tex",
+      "archive_path": "paper/stability_and_rigidity.tex",
+      "bytes": 29740,
+      "sha256": "75814808d1a1492781c1da4718f7f78c664a8397886f8b0675c8eaf3e13ed9a7"
+    },
+    {
+      "original_path": "E:\\Projects\\functional_analysis\\paper\\STABILITY_REVIEW.md",
+      "archive_path": "paper/STABILITY_REVIEW.md",
+      "bytes": 8816,
+      "sha256": "47d79020073dc967014b8db3665693455cb19cfcdf4af8e73bf722b39229f277"
+    }
+  ]
+}

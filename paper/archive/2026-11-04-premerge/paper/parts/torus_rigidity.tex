@@ -1,0 +1,619 @@
+\section{Integer-shell rigidity and equality on magnetic tori}
+\label{sec:torus-rigidity}
+
+This section uses the LLL, magnetic translations, and overlap measure
+defined above, with magnetic field $2\pi$ and
+$\btri=\sqrt3/2$.  The algebraic rigidity statement below does not require
+an auxiliary function.  Its application to equality uses both the base
+certificate hypothesis (H) and the additional strictness assumption
+(IZ).  In particular, strictness away from integer shells is not being
+inferred from contact with the triangular lattice alone.  The atomic
+construction provides this stronger input, conditionally on the
+construction and its sign estimates~\cite{atomic2026}.
+
+Write
+\[
+ \OO=\mathbb Z[\omega],\qquad \omega=e^{2\pi i/3},\qquad
+ \ENorm(r+s\omega)=r^2-rs+s^2.
+\]
+The elementary Eisenstein arithmetic used below consists of the
+Euclidean property of $\OO$, the splitting of primes congruent to $1$
+modulo $3$, the inertness of primes congruent to $2$ modulo $3$, and the
+ramification of $3$; see, for example,~\cite[Sections 2.3--2.4]{garrett2006}.
+We include the local consequences needed for the argument.
+
+\begin{theorem}[Integer-shell rigidity]\label{thm:rig-integer-shell}
+Let $\Lambda$ be any oriented lattice of area $N\in\mathbb N$, with
+compatible magnetic boundary phases, and let $u\ne0$ be a pure LLL
+state on its magnetic torus.  Suppose its overlap measure satisfies
+\begin{equation}\label{eq:rig-integer-support}
+ \operatorname{supp}\mu_u\setminus\{0\}
+ \subset
+ \{k\in\mathbb R^2:\ \btri|k|^2\in\mathbb Z_{>0}\}.
+\end{equation}
+Then there is a rotation $R$ such that
+\[
+ \mu_u=\sum_{k\in RA^*}\delta_k.
+\]
+Moreover, $\Lambda\subset RA$, and $u$ is a one-flux magnetic-periodic
+state on $RA$.  Its zeros are exactly $z_0+RA$, for some $z_0$, and
+all are simple.
+\end{theorem}
+
+\begin{corollary}[Equality classification]\label{cor:rig-equality}
+Assume (H) and (IZ).  On every integer-flux magnetic torus, a nonzero
+pure state satisfies $\beta_Q(u)=\ThetaTri$ if and only if its zeros
+are a translate of a rotated triangular lattice of area one.
+For a fixed period lattice $\Lambda$, equality is attained if and only
+if $\Lambda$ is a finite-index sublattice of some $RA$.  When this
+condition holds, equality is attained for every compatible choice of
+boundary phases.
+\end{corollary}
+
+Indeed, the nonnegative slack identity and (IZ) imply
+\eqref{eq:rig-integer-support}.  The converse and the statement about
+phases follow from the one-flux triangular test state and magnetic
+translations, as in~\cite{baseline}.  We give the remaining details
+after proving the theorem.
+
+\subsection{Weyl coefficients, prime factors, and auxiliary spaces}
+\label{subsec:rig-weyl}
+
+For a torus of flux $M$, its finite Weyl system is indexed by
+$G_M=(\mathbb Z/M\mathbb Z)^2$ and satisfies
+\begin{equation}\label{eq:rig-weyl-relations}
+ U_jU_k=e^{2\pi i(j\wedge k)/M}U_kU_j,
+ \qquad \operatorname{tr}(U_j^*U_k)=M\,\mathbf1_{j=k}.
+\end{equation}
+For a unit vector $v$, let $P=|v\rangle\langle v|$.  The vanishing of
+$q_j=|\langle v,U_jv\rangle|^2$ is equivalent to the vanishing of the
+corresponding Weyl coefficient of $P$, up to reversing the label.
+All support conditions below are invariant under this reversal.
+Multiplying any $U_j$ by a scalar of modulus one also leaves them
+unchanged.
+
+We recall explicitly how to use the Chinese remainder theorem without
+assuming that the state is a tensor product.  If
+$M=\prod_p p^{n_p}$, then
+\[
+ G_M\simeq\prod_p G_{p^{n_p}}.
+\]
+Different prime components have trivial mutual commutator.  On a
+component of order $d^2$, where $d=p^n$, the commutator is
+$e^{2\pi i c(j\wedge k)/d}$ for a unit $c$ modulo $d$.  Choose its two
+cyclic generators.  Their $d$th powers are scalar, so their phases
+can be adjusted to make these powers the identity.  Replacing one
+generator by a unit power gives generators $X,Z$ with
+$ZX=e^{2\pi i/d}XZ$.
+
+The eigenspaces of $Z$ have equal dimension: $X$ takes each one
+isomorphically to the next.  Starting from one eigenspace and applying
+$X$ identifies the ambient Hilbert space with
+$\mathbb C^d\otimes K$, with $X,Z$ acting as the standard shift and
+clock on the first factor.  An operator commuting with both acts as
+the identity on this factor.  The other prime components therefore
+act on $K$, and iteration gives
+\begin{equation}\label{eq:rig-crt-hilbert}
+ \mathcal H_M\simeq\bigotimes_{p\mid M}\mathbb C^{p^{n_p}}.
+\end{equation}
+The product of the displayed dimensions is $M$, so there is no
+remaining multiplicity.  This argument also covers the even prime
+component and requires no half-phase convention.
+
+For a local factor $\mathbb C^d$ and the tensor product $K$ of the
+remaining factors, the coefficient
+\[
+ B_j=\operatorname{Tr}_{\mathbb C^d}
+       \bigl[(U_j^*\otimes I)P\bigr]
+ \quad\hbox{belongs to }\operatorname{End}(K).
+\]
+If the global Weyl coefficient vanishes for a fixed local label $j$
+and every remaining label, then $B_j=0$, since the remaining Weyl
+operators form a basis of $\operatorname{End}(K)$.  Thus the local
+support restrictions are \emph{operator-valued} restrictions.  Replacing
+them by restrictions only on the reduced density matrix would lose
+information about entanglement and is not justified here.
+
+\begin{lemma}[A hyperbolic support condition for a pure state]
+\label{lem:rig-hyperbolic}
+Let $d=p^n$, where $p$ is odd, let $K$ be a finite-dimensional Hilbert
+space, and let $v\in\mathbb C^d\otimes K$ be a unit vector.  Suppose
+the operator-valued local Weyl coefficients of
+$|v\rangle\langle v|$ vanish unless
+\begin{equation}\label{eq:rig-hyperbolic-cone}
+ XY=0\pmod {p^n}.
+\end{equation}
+Then there are $r\in\{0,\ldots,n\}$, a residue $a$ modulo $p^r$,
+a residue $c$ modulo $p^{n-r}$, and a unit vector $b\in K$ such that,
+up to an overall phase,
+\begin{equation}\label{eq:rig-comb-character}
+ \begin{aligned}
+ v_{a+p^rt}&=p^{-(n-r)/2}
+       e^{2\pi ict/p^{n-r}}b,
+       &&t\in\mathbb Z/p^{n-r}\mathbb Z,\\
+ v_s&=0,&&s\not\equiv a\pmod {p^r}.
+ \end{aligned}
+\end{equation}
+In particular, $v=f\otimes b$ is a product state, and the overlap of
+its first factor is the indicator of
+\begin{equation}\label{eq:rig-Hr}
+ H_r=\{(X,Y):p^r\mid X,\ p^{n-r}\mid Y\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $v=\sum_t e_t\otimes v_t$ and set
+\[
+ F_X(t)=|v_{t+X}\rangle\langle v_t|.
+\]
+The local Weyl coefficients, apart from harmless phases and signs of
+labels, are the finite Fourier coefficients of $F_X$ in $t$.
+For $X\ne0$ put $a_X=v_p(X)<n$.  Condition
+\eqref{eq:rig-hyperbolic-cone} says that this Fourier support is
+contained in the multiples of $p^{n-a_X}$, and hence
+\begin{equation}\label{eq:rig-periodic-outer}
+ F_X(t+p^{a_X})=F_X(t).
+\end{equation}
+
+Suppose first that some unit $X$ has $F_X\not\equiv0$.
+Then $F_X(t)=B\ne0$ for every $t$.  Consequently all $v_t$ are
+nonzero and lie in the same one-dimensional range of $B$.
+Write $v_t=z_tb$ with $b$ a unit vector.  We obtain
+$z_{t+X}\overline{z_t}=c_0\ne0$.  The map $t\mapsto t+X$ is a
+single cycle of odd length $p^n$.  The successive moduli have fixed
+product, so their alternating possible values must coincide around
+this odd cycle.  All $|z_t|$ are therefore equal.  It follows that
+$z_{t+X}/z_t$ is constant.  Since $X$ generates the cyclic group,
+$z_t$ is a character times a constant.  This is
+\eqref{eq:rig-comb-character} with $r=0$.
+
+Otherwise $F_X\equiv0$ for every unit $X$.  Two nonzero vectors have
+nonzero outer product, so any two indices with nonzero $v_t$ differ
+by a multiple of $p$.  The support lies in a single residue class
+$a$ modulo $p$.  Write $v_{a+pt}=w_t$ and discard the zero entries.
+For $X=pX'$, the Fourier condition is now
+$X'Y=0\pmod {p^{n-1}}$: the original Fourier transform depends on
+$Y$ modulo $p^{n-1}$, and
+$pX'Y=0\pmod {p^n}$ is exactly the stated condition.
+Equivalently, \eqref{eq:rig-periodic-outer} reduces to the same
+period condition on the smaller group.  Induction on $n$, starting
+with the one-dimensional case $n=0$, proves
+\eqref{eq:rig-comb-character}.  A finite Fourier sum of the displayed
+vector gives precisely \eqref{eq:rig-Hr} as its overlap support,
+with value one there and zero elsewhere.
+\end{proof}
+
+\subsection{Classification on a homothetic triangular cell}
+\label{subsec:rig-homothetic}
+
+Consider $\Lambda=\sqrt M\,A$, where $M\in\mathbb N$.  A simultaneous
+rotation does not affect the argument.  Choose a complex number $c_A$
+such that $A^*=c_A\OO$ and $\btri|c_A|^2=1$.  Then
+\[
+ \Lambda^*=\frac{c_A}{\sqrt M}\OO,
+ \qquad
+ \btri\left|\frac{c_Az}{\sqrt M}\right|^2
+      =\frac{\ENorm(z)}M.
+\]
+Thus \eqref{eq:rig-integer-support} implies the finite support condition
+\begin{equation}\label{eq:rig-norm-cone}
+ q_z>0\ \Longrightarrow\ \ENorm(z)=0\pmod M,
+ \qquad z\in\OO/M\OO.
+\end{equation}
+We classify pure states satisfying this condition.  The classification
+uses only the congruence, not the smaller residue set of atomic nodes.
+
+\paragraph{Inert primes.}
+Let $d=p^n$ with $p\equiv2\pmod3$, including $p=2$.
+The norm is anisotropic over $\mathbb F_p$: if
+$r^2-rs+s^2=0$ modulo $p$, then $r=s=0$ modulo $p$.
+For $p=2$ this follows by inspecting the three nonzero pairs.
+For odd $p\equiv2\pmod3$, a nonzero solution would produce a
+nontrivial cube root of unity in $\mathbb F_p$.
+Successively removing common factors gives
+\[
+ v_p\ENorm(r+s\omega)=2\min(v_p(r),v_p(s)).
+\]
+The allowed local labels are therefore the subgroup
+\begin{equation}\label{eq:rig-inert-H}
+ H=p^{\lceil n/2\rceil}\OO/p^n\OO,
+ \qquad |H|=h=p^{2\lfloor n/2\rfloor}.
+\end{equation}
+Its Weyl operators commute, since the determinant of two such labels
+is divisible by $p^n$.
+
+We record the relevant multiplicity, including the projective phases.
+Choose any simultaneous eigenvector of the commuting operators, and
+write its eigenvalues as $\tau_h$.  The operators
+$V_h=\overline{\tau_h}U_h$ form an ordinary representation of $H$:
+the eigenvalues satisfy exactly the same cocycle as the operators.
+For every character $\chi$ of $H$, its character projection has trace
+\[
+ \frac1h\sum_{h\in H}\overline{\chi(h)}\operatorname{tr}(V_h)
+   =\frac dh,
+\]
+because every nonidentity Weyl operator has trace zero.  Every joint
+eigenspace thus has dimension $d/h$.
+
+The allowed local operator algebra consists of scalar operators on
+these eigenspaces.  Keeping the other factors as an auxiliary space
+$K$, a globally supported rank-one projection would have the form
+\[
+ P=\bigoplus_\chi (I_{d/h}\otimes B_\chi).
+\]
+If $n$ is odd, then $d/h=p>1$, and any nonzero such matrix has rank
+at least $p$.  This is impossible.  If $n$ is even, then $d/h=1$,
+and rank one permits exactly one nonzero block.  The local state is
+a joint eigenvector, factors from $K$, and has overlap $\mathbf1_H$.
+
+\paragraph{The ramified prime.}
+Let $d=3^n$ and $\pi=1-\omega$.  The integer $3$ is a unit times
+$\pi^2$, and $\ENorm(\pi)=3$.  Conjugation takes $\pi$ to an
+associate, so $3^n\mid\ENorm(z)$ is equivalent to $\pi^n\mid z$.
+The allowed labels are
+\begin{equation}\label{eq:rig-ramified-H}
+ H=\pi^n\OO/3^n\OO.
+\end{equation}
+This subgroup has order $3^n=d$ and is isotropic.  Indeed, the ideal
+$\pi^n\OO$ has index $3^n$ in $\OO$, so the coordinate determinant
+of any two of its elements is divisible by $3^n$.
+The preceding commuting-algebra argument, now with $h=d$, gives a
+one-dimensional local eigenstate, a product decomposition, and overlap
+$\mathbf1_H$.  Odd $n$ is allowed in this case.
+
+\paragraph{Split primes.}
+If $p\equiv1\pmod3$, the polynomial $t^2+t+1$ has two distinct
+roots modulo $p$, and each lifts uniquely modulo $p^n$ by solving its
+linear correction at each step.  Evaluation at these roots gives
+\[
+ \OO/p^n\OO\simeq
+ (\mathbb Z/p^n\mathbb Z)\times(\mathbb Z/p^n\mathbb Z),
+ \qquad \ENorm(z)=XY.
+\]
+The coordinate change has unit determinant.  The Weyl commutator in
+these coordinates is the standard alternating form times a unit;
+rescaling one coordinate by that unit gives a standard clock-and-shift
+pair as in Section~\ref{subsec:rig-weyl}.  This rescaling does not
+change the condition $XY=0$ or either coordinate's $p$-adic valuation.
+Lemma~\ref{lem:rig-hyperbolic}, with the full auxiliary space retained,
+therefore applies.  For some $r\in\{0,\ldots,n\}$ the local overlap
+is $\mathbf1_{H_r}$.  In ideal notation this is the reduction of
+\[
+ \mathfrak p^r\overline{\mathfrak p}^{\,n-r}
+\]
+modulo $p^n\OO$, where $p\OO=\mathfrak p\overline{\mathfrak p}$.
+
+\paragraph{Recombination.}
+The auxiliary-space arguments apply successively to all prime factors,
+so no entanglement remains between them.  A pure state satisfying
+\eqref{eq:rig-norm-cone} can exist only if every inert-prime exponent
+in $M$ is even.  When it exists its overlap is exactly
+\begin{equation}\label{eq:rig-ideal-support}
+ q=\mathbf1_{I/M\OO},
+ \qquad [\OO:I]=M,
+ \qquad I\overline I=M\OO,
+\end{equation}
+with the local ideals just listed.  Since $\OO$ is Euclidean,
+$I=\alpha\OO$ and $\ENorm(\alpha)=M$.  For completeness, the
+Euclidean property follows by rounding both real coordinates in the
+basis $1,\omega$: the resulting squared error is at most $3/4<1$.
+Norm division then implies that every ideal is principal.
+
+Periodicity of $q$ now gives the full, unbounded measure
+\begin{equation}\label{eq:rig-rotated-comb}
+ \mu_u=\sum_{z\in I}\delta_{c_Az/\sqrt M}
+      =\sum_{k\in(\alpha/\sqrt M)A^*}\delta_k.
+\end{equation}
+Since $|\alpha|=\sqrt M$, this is a rotated triangular comb.
+Conversely, any Eisenstein integer of norm $M$ gives such a compatible
+rotated one-flux lattice.  Thus, under (H) and (IZ), the cell
+$\sqrt M A$ admits equality precisely when $M$ is an Eisenstein norm.
+For $M=m^2$, the possible
+orientations, modulo the sixfold symmetry of $A$, are indexed by the
+ideals of norm $m^2$ with $I\overline I=m^2\OO$; their number is
+\[
+ \prod_{\substack{p^e\parallel m\\p\equiv1\ ({\rm mod}\ 3)}}(2e+1).
+\]
+In particular, exact triangularity need not mean the orientation of
+the originally chosen triangular cell.
+
+\subsection{An arbitrary cell and the zero set}
+\label{subsec:rig-arbitrary-cell}
+
+We now prove Theorem~\ref{thm:rig-integer-shell} for general
+$\Lambda$.  The overlap weights equal one on the alias lattice
+\[
+ N\Lambda^*=J\Lambda.
+\]
+The sign of the rotation is immaterial for this identity of lattices.
+Condition \eqref{eq:rig-integer-support} consequently implies
+\begin{equation}\label{eq:rig-integral-period-norms}
+ \btri|\lambda|^2\in\mathbb Z
+ \qquad(\lambda\in\Lambda).
+\end{equation}
+Choose an oriented basis $\lambda_1,\lambda_2$ and put
+\[
+ a=\btri|\lambda_1|^2\in\mathbb Z_{>0},\qquad
+ B=2\btri\operatorname{Re}(\overline{\lambda_1}\lambda_2)
+       \in\mathbb Z.
+\]
+The second assertion follows by polarizing
+\eqref{eq:rig-integral-period-norms}.  Since
+$\operatorname{Im}(\overline{\lambda_1}\lambda_2)=N$,
+\[
+ \tau=\frac{\lambda_2}{\lambda_1}
+      =\frac{B+i\sqrt3N}{2a}\in\mathbb Q(\sqrt{-3}).
+\]
+Set $\Gamma=\lambda_1\OO$, a triangular lattice of area $a$.
+The explicit identity
+\[
+ 2N\omega=-(N+B)+2a\tau
+\]
+shows that
+\begin{equation}\label{eq:rig-common-supercell}
+ \Lambda'=2N\Gamma\subset\Lambda.
+\end{equation}
+Thus the same function is a pure LLL state on the larger period cell
+$\Lambda'$, whose integer flux is $M=4aN^2$.  This cell is a rotation
+of $\sqrt M A$.
+
+The plane overlap measure does not change under this enlargement.
+Indeed, the averaged Fourier coefficients of $\rho=|u|^2$, computed
+using $\Lambda'$, agree with the original coefficients on $\Lambda^*$
+and vanish on $(\Lambda')^*\setminus\Lambda^*$.  To see the vanishing,
+decompose a $\Lambda'$ cell into translates of a $\Lambda$ cell and
+sum the nontrivial character of the finite quotient
+$\Lambda/\Lambda'$.  The Gaussian form-factor identity
+\[
+ q(k)=e^{\pi|k|^2}\left|\frac{\rho_k}{\rho_0}\right|^2
+\]
+then proves that the new and old overlap measures are identical.
+In particular, \eqref{eq:rig-integer-support} is preserved.  Applying
+the homothetic classification gives \eqref{eq:rig-rotated-comb} for
+the original state.
+
+For every $k\in RA^*$, the overlap has modulus one, so equality in
+Cauchy--Schwarz implies $T_{Jk}u=\eta_ku$ with $|\eta_k|=1$.
+Since $JRA^*=-RA$, the state is magnetic-periodic on $RA$.
+The one-flux dimension and zero-counting statement from~\cite{baseline}
+gives one simple zero per such cell.  Hence the complete zero set is
+$z_0+RA$.  Every original period preserves it, forcing
+$\Lambda\subset RA$.  This proves the theorem.
+
+To finish Corollary~\ref{cor:rig-equality}, a one-flux triangular
+state has ratio $\ThetaTri$, and its restriction to a finite-index
+period sublattice has the same ratio.  Magnetic translation changes
+the two prescribed boundary eigenvalues by the character
+$\lambda\mapsto e^{2\pi i(\lambda\wedge h)}$, which realizes every
+phase pair.  Conversely, if a given state has exactly the same simple
+triangular zeros as a one-flux state, their holomorphic factors have
+a nowhere-zero entire quotient.  Both densities are periodic on
+$\Lambda$, which must preserve the triangular zero set.  The logarithm
+of the modulus of this quotient is a periodic harmonic function and
+is therefore constant.  The quotient is consequently constant, and
+the state has the triangular ratio.
+
+\subsection{Tangential rigidity and the Hessian on a fixed cell}
+\label{subsec:rig-hessian}
+
+Local stability and Hessian calculations for triangular states have
+been studied by Nier~\cite{nier2007}.  The argument here derives
+fixed-cell coercivity from the preceding global equality classification
+and a linearized support statement, under (H) and (IZ).  It does not
+claim a bound uniform in the cell or a priority statement for local
+stability.
+
+\begin{lemma}[Tangential hyperbolic rigidity]\label{lem:rig-tangent-hyperbolic}
+In Lemma~\ref{lem:rig-hyperbolic}, let $v=f\otimes b$ be one of the
+states \eqref{eq:rig-comb-character}.  Suppose $w\in\mathbb C^d\otimes K$
+and
+\[
+ \dot P=|w\rangle\langle v|+|v\rangle\langle w|
+\]
+has operator-valued Weyl support contained in
+\eqref{eq:rig-hyperbolic-cone}.  Then $w=f\otimes b'$ for some
+$b'\in K$.
+\end{lemma}
+
+\begin{proof}
+Conjugation by a Weyl operator multiplies Weyl coefficients by phases
+and does not change their support.  We may therefore move the relevant
+coset to zero and, when necessary, remove its character.
+
+First suppose $r=0$, so $f$ is constant on the whole cyclic group.
+Write $w_t=z_tb+y_t$, with $y_t\perp b$.  For every unit $X$, the
+linearization of \eqref{eq:rig-periodic-outer} says that
+\[
+ D_X(t)=|w_{t+X}\rangle\langle b|+|b\rangle\langle w_t|
+\]
+is constant in $t$, after dropping a common positive normalization
+factor.  Its blocks between $\mathbb Cb$ and $b^\perp$ show that
+$y_t$ is constant.  Its scalar block says that
+$z_{t+X}+\overline{z_t}$ is constant.  With
+$\zeta=e^{2\pi i/d}$, the nonzero Fourier coefficients therefore
+satisfy, for $X=1$ and $X=2$,
+\[
+ \zeta^k\widehat z(k)+\overline{\widehat z(-k)}=0,
+ \qquad
+ \zeta^{2k}\widehat z(k)+\overline{\widehat z(-k)}=0.
+\]
+Both shifts are units because $p$ is odd.  For $k\ne0$ modulo $d$,
+$\zeta^k-\zeta^{2k}\ne0$, so $\widehat z(k)=0$.  Thus $z_t$ is
+constant as well, and $w=f\otimes b'$.
+
+If $r\ge1$, the vector $v_t$ is supported in one residue class modulo
+$p$.  For a unit $X$, the sequence
+\[
+ D_X(t)=|w_{t+X}\rangle\langle v_t|
+          +|v_{t+X}\rangle\langle w_t|
+\]
+is again constant.  Since $p>2$, one can choose a residue of $t$
+for which both $t$ and $t+X$ are outside the supporting residue class.
+There $D_X(t)=0$, so its constant value is zero.  Fix $t_0$ with
+$v_{t_0}\ne0$.  Given any $s$ outside that residue class,
+$X=s-t_0$ is a unit, and $D_X(t_0)=0$ gives
+$|w_s\rangle\langle v_{t_0}|=0$.  Hence $w_s=0$.
+
+Both $v$ and $w$ therefore lie in the same residue class modulo $p$.
+Compression to that class reduces the Weyl condition to the same
+condition modulo $p^{n-1}$, exactly as in the proof of
+Lemma~\ref{lem:rig-hyperbolic}, and reduces the comb parameter to
+$r-1$.  Induction proves the result; the case $n=0$ is immediate.
+\end{proof}
+
+For the allowed inert and ramified components, the local Weyl algebra
+is maximal commutative.  If $v=e_0\otimes b$ is a local joint
+eigenstate and $w=\sum_i e_i\otimes w_i$, then the $(i,0)$ block of
+$\dot P$ for $i\ne0$ is $|w_i\rangle\langle b|$.  Membership in the
+allowed algebra forces these blocks to vanish.  Thus again
+$w=e_0\otimes b'$.  Applying this argument and
+Lemma~\ref{lem:rig-tangent-hyperbolic} successively to all prime
+factors proves the following consequence:
+\begin{equation}\label{eq:rig-tangent-consequence}
+ \begin{gathered}
+ v\text{ satisfies \eqref{eq:rig-ideal-support}},\quad
+ \dot P\text{ has Weyl support in the norm cone}
+ \quad\Longrightarrow\quad w\in\mathbb Cv.
+ \end{gathered}
+\end{equation}
+In particular, a horizontal projective tangent vector
+$\langle v,w\rangle=0$ satisfying this condition is zero.
+
+\begin{proposition}[Positive projective Hessian]\label{prop:rig-hessian}
+Assume (H) and (IZ).  For any fixed integer-flux period lattice and
+fixed compatible phases, the Hessian of $\beta_Q$ at every equality
+state is positive definite on the tangent space of the complex
+projective LLL space.
+\end{proposition}
+
+\begin{proof}
+First use a homothetic cell $\sqrt M A$.  Let $v$ be a unit equality
+state and $w$ a horizontal projective tangent.  For each label $j$
+outside the norm cone, choose its frequency representative $k_j$.
+Then $(g-f)(k_j)=c_j>0$ by (IZ).  Keeping just this term of the
+nonnegative slack identity gives, for every unit state $v'$,
+\begin{equation}\label{eq:rig-one-term-hessian}
+ \beta_Q(v')-\ThetaTri
+     \ge c_j|\langle v',U_jv'\rangle|^2.
+\end{equation}
+The amplitude on the right vanishes at $v$.  Along
+$v(t)=(v+tw)/\|v+tw\|$, a zero Hessian value would make the left
+side $o(t^2)$, and would therefore force the first derivative of
+every such amplitude to vanish.  Equivalently, $\dot P$ has no
+Weyl coefficients outside the norm cone.  Equation
+\eqref{eq:rig-tangent-consequence} forces $w=0$.  Since the Hessian
+at a minimum is nonnegative, it is positive definite.  Notice that
+this proof retains individual positive terms and does not differentiate
+an infinite alias sum.
+
+For an arbitrary cell, choose the homothetic larger cell
+\eqref{eq:rig-common-supercell} using an equality state.  The inclusion
+of its fixed-phase LLL space in the larger-cell space, with a fixed
+normalizing scalar, is a linear isometric embedding: every squared
+norm is multiplied by the number of small cells in the large one.
+It preserves $\beta_Q$ for every vector in the smaller space, not
+only at the equality state.  Its induced projective embedding
+therefore preserves the restricted energy and its Hessian.
+Positive definiteness in the larger space implies the required
+positive definiteness in the original space.
+\end{proof}
+
+The boundary phases are fixed in this Hessian statement.
+Continuous magnetic translation generally changes those phases,
+so its infinitesimal directions are not tangent vectors of this
+fixed Hilbert space. This is consistent with the absence of
+translation zero modes in the projective Hessian, and with the
+degeneration of its smallest eigenvalue as the cell grows.
+
+\subsection{State and zero stability for a fixed period lattice}
+\label{subsec:rig-fixed-stability}
+
+For unit vectors set
+\[
+ d([v],[w])=\min_{\theta\in\mathbb R}\|v-e^{i\theta}w\|_{L^2(Q)}.
+\]
+Let $\mathcal Z_{\Lambda,\tau}$ denote the equality set in the
+projective LLL space with the indicated phases.
+
+\begin{theorem}[Fixed-cell square-root stability]\label{thm:rig-fixed-stability}
+Assume (H) and (IZ), and fix an integer-flux lattice $\Lambda$ which
+is a finite-index sublattice of some area-one triangular lattice.
+There are constants $c_\Lambda,C_\Lambda,\varepsilon_\Lambda>0$,
+independent of the compatible boundary phases, with the following
+properties.  The equality set $\mathcal Z_{\Lambda,\tau}$ is finite
+and nonempty, and every unit state satisfies
+\begin{equation}\label{eq:rig-quadratic-state}
+ \beta_Q(v)-\ThetaTri
+   \ge c_\Lambda d([v],\mathcal Z_{\Lambda,\tau})^2.
+\end{equation}
+If $\delta=\beta_Q(v)-\ThetaTri\le\varepsilon_\Lambda$, its $N$
+zeros can be matched, on $\mathbb C/\Lambda$, to the zeros of an
+equality state so that
+\begin{equation}\label{eq:rig-square-root-zeros}
+ \max_{1\le j\le N}
+   \operatorname{dist}_{\mathbb C/\Lambda}(z_j,z_j^{\triangle})
+      \le C_\Lambda\sqrt\delta.
+\end{equation}
+No uniformity as $\Lambda$ or its flux varies is asserted.
+\end{theorem}
+
+\begin{proof}
+Fix the phases initially.  The state space is the compact manifold
+$\mathbb{CP}^{N-1}$.  Proposition~\ref{prop:rig-hessian} makes each
+equality state isolated and supplies a positive quadratic lower bound
+in a neighborhood of it.  The equality set is closed and compact;
+if it were infinite, an accumulation point in the set would contradict
+isolation.  It is therefore finite.  Taking the minimum of the finitely
+many local constants gives \eqref{eq:rig-quadratic-state} near the
+equality set.  On the remaining compact set the deficit has a positive
+minimum, and the projective distance is bounded.  Reducing the
+constant if necessary gives \eqref{eq:rig-quadratic-state} everywhere.
+
+We spell out the quantitative zero argument.  Choose unit
+representatives of the finitely many equality rays.  Each has $N$
+simple zeros on the torus.  Choose lifts and small pairwise disjoint
+coordinate disks around these zeros.  In each disk use the same
+holomorphic LLL trivialization for all states in the fixed space.
+Finite dimensionality gives a constant $C_0$ such that the supremum
+norm of the difference of two local holomorphic factors on these
+disks is at most $C_0$ times the Hilbert norm of the difference of
+the states.  The finiteness of the list and simplicity of the zeros
+give $a_0,r_0>0$ such that, for every equality factor $F_0$ and its
+central zero $z_0$,
+\[
+ |F_0(z)|\ge a_0|z-z_0|
+ \qquad (|z-z_0|\le r_0).
+\]
+The disks can be reduced so that each contains only this zero.
+
+Choose the closest equality ray and its phase, and let the Hilbert
+distance be $\epsilon$.  For $\epsilon>0$ sufficiently small, the
+circle of radius $2C_0\epsilon/a_0$ around each $z_0$ lies in its
+chosen disk.  On that circle the equality factor has modulus at
+least $2C_0\epsilon$, while the perturbation has modulus at most
+$C_0\epsilon$.  Rouch\'e's theorem gives exactly one zero in each
+circle.  The torus has exactly $N$ zeros counted with multiplicity,
+so these circles account for all of them and provide the required
+matching.  Their radii bound the displacement by a constant times
+$\epsilon$.  The case $\epsilon=0$ is immediate.  Combining with
+\eqref{eq:rig-quadratic-state} proves
+\eqref{eq:rig-square-root-zeros} after decreasing the deficit threshold.
+
+Finally, magnetic translation by $h$ is a unitary map between the
+spaces whose boundary phases differ by
+$\lambda\mapsto e^{2\pi i(\lambda\wedge h)}$.  The two period
+generators make this character realize any phase pair.  Translation
+preserves cell averages, $\beta_Q$, projective distances, and the
+torus distance between matched zeros; it also maps equality sets to
+equality sets.  Transporting the constants from one reference phase
+choice therefore makes all three constants independent of the phases.
+This does not require controlling local holomorphic trivializations
+uniformly over different phase choices.
+\end{proof}
+
+If $\Lambda$ is not a sublattice of any rotated area-one triangular
+lattice, Corollary~\ref{cor:rig-equality} and compactness instead give
+a strictly positive energy gap.  There is then no equality set to
+which \eqref{eq:rig-quadratic-state} could refer.  In both cases the
+fixed-cell conclusions leave open the behavior of the coercivity and
+zero-matching constants on sequences of growing magnetic tori.

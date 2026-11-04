@@ -1,0 +1,49 @@
+100            COHN, KUMAR, MILLER, RADCHENKO, and VIAZOVSKA
+
+
+[46] J.-P. Serre, A Course in Arithmetic, Graduate Texts in Mathematics 7, Springer,
+     New York, 1973. https://doi.org/10.1007/978-1-4684-9884-4
+[47] B. Simon, Fifteen problems in mathematical physics, in Perspectives in Mathe-
+     matics: Anniversary of Oberwolfach 1984 (W. Jäger, J. Moser, and R. Remmert,
+     eds.), pp. 423–454, Birkhäuser Verlag, Basel, 1984.
+[48] B. Simon, Convexity: An Analytic Viewpoint, Cambridge Tracts in Mathematics
+     187, Cambridge University Press, Cambridge, 2011. https://doi.org/10.1017/
+     CBO9780511910135
+[49] W. A. Stein et al., Sage Mathematics Software (Version 9.5), The Sage Develop-
+     ment Team, 2022, https://www.sagemath.org.
+[50] F. H. Stillinger, Phase transitions in the Gaussian core system, J. Chem. Phys.
+     65 (1976), no. 10, 3968–3974. https://doi.org/10.1063/1.432891
+[51] F. Theil, A proof of crystallization in two dimensions, Comm. Math. Phys. 262
+     (2006), no. 1, 209–236. https://doi.org/10.1007/s00220-005-1458-7
+[52] W. J. Ventevogel and B. R. A. Nijboer, On the configuration of systems of
+     interacting particles with minimum potential energy per particle, Phys. A 98
+     (1979), no. 1–2, 274–288. https://doi.org/10.1016/0378-4371(79)90178-X
+[53] M. S. Viazovska, The sphere packing problem in dimension 8, Ann. of Math.
+     (2) 185 (2017), no. 3, 991–1015. https://doi.org/10.4007/annals.2017.185.3.7
+     arXiv:1603.04246
+[54] E. T. Whittaker and G. N. Watson, A Course of Modern Analysis, reprint of the
+     fourth edition, Cambridge Mathematical Library, Cambridge University Press,
+     Cambridge, 1996. https://doi.org/10.1017/CBO9780511608759
+[55] Wolfram Research, Inc., Mathematica (Version 11.1.1), Champaign, IL, 2017.
+[56] V. A. Yudin, The minimum of potential energy of a system of point charges
+     (Russian), Diskret. Mat. 4 (1992), no. 2, 115–121; English translation in Discrete
+     Math. Appl. 3 (1993), no. 1, 75–81. https://doi.org/10.1515/dma.1993.3.1.75
+[57] D. Zagier, Elliptic modular forms and their applications, in The 1-2-3 of Modular
+     Forms (K. Ranestad, ed.), pp. 1–103, Universitext, Springer, Berlin, 2008. https:
+     //doi.org/10.1007/978-3-540-74119-0 1
+
+      Microsoft Research New England, Cambridge, MA, USA
+      E-mail : cohn@microsoft.com
+
+      Stony Brook University, Stony Brook, NY, USA
+      E-mail : thenav@gmail.com
+
+      Rutgers University, Piscataway, NJ, USA
+      E-mail : miller@math.rutgers.edu
+
+      Max Planck Institute for Mathematics, Bonn, Germany
+      E-mail : danradchenko@gmail.com
+
+      École Polytechnique Fédérale de Lausanne, Lausanne, Switzerland
+      E-mail : viazovska@gmail.com
+

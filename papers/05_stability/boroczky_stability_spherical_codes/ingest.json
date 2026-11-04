@@ -1,0 +1,19 @@
+{
+  "title": "Stability of optimal spherical codes",
+  "authors": [
+    "Károly J. Böröczky",
+    "Alexey Glazyrin"
+  ],
+  "year": "2017",
+  "journal": "Monatshefte für Mathematik",
+  "publisher_url": "https://doi.org/10.1007/s00605-024-02021-6",
+  "source": "arxiv",
+  "arxiv": "1711.06012",
+  "arxiv_url": "https://arxiv.org/abs/1711.06012",
+  "doi": "10.1007/s00605-024-02021-6",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

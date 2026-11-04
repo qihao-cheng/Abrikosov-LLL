@@ -1,0 +1,101 @@
+\section{稳定性研究的接口、待证问题与任务清单}\label{sec:handoff}
+
+\subsection{从一个最小值定理走向一个稳定性定理}
+普适最优性给出 $E(C)\ge E(\Lambda_\triangle)$。稳定性需要额外选择一个可观测的误差量 $\mathcal D(C)$，并证明
+\begin{equation}\label{eq:handoff:generic-stability}
+ \mathcal D(C)\le \Phi\bigl(E(C)-E(\Lambda_\triangle)\bigr),
+ \qquad \Phi(t)\longrightarrow0\quad(t\downarrow0).
+\end{equation}
+选择 $\mathcal D$ 本身是数学问题的一部分。有限个点的修改可不改变无限体积平均能量，因此全局逐点与单一完整格子一致不是合适的普遍目标。多晶的晶粒边界在体积极限中也可能只占很小的比例。可行的误差量包括每点平均的坏近邻比例、固定半径窗口的平均几何误差、固定非零频带的壳外衍射质量，或经过明确归一化的壳层二阶矩。
+
+本项目的自然出发点是 Fourier 证书留下的两个非负松弛量。它们先控制“离证书节点有多远”；要进一步得到“离真实三角格子有多远”，还必须使用局部几何，并处理证书中的额外零点。即使有衍射测度收敛，也应把固定平滑测试、随亏损收缩的频带和真实仪器线形区分开，三者之间需要各自的定量估计。
+
+\subsection{London 模型的主定理应怎样写}
+在密度一坐标中设 $L=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}>0$，令
+\begin{equation}
+ V_L(x)=K_0(|x|/L),\qquad
+ E_L(C)=\liminf_{R\to\infty}\frac1{N_R}
+ \sum_{\substack{x,y\in C\cap B_R\\x\ne y}}V_L(x-y),\qquad
+ \delta_L=E_L(C)-E_L(\Lambda_\triangle).
+\end{equation}
+这里去掉了物理前因子，仍采用有序对。恢复真实物理能量时，按物理章的无序对系数换算，不能把 $\delta_L$ 当成 SI 焦耳量直接代入估计。
+
+设 $I\subset(0,\infty)$ 是具有正长度的紧区间，$c_\alpha(S)$ 是 Fourier 章所明确假设的共同非退化系数。定义
+\begin{equation}\label{eq:handoff:london-c}
+ c_{L,I}(S)=\int_I c_\alpha(S)
+ \frac{\exp\{-1/(4\pi L^2\alpha)\}}{2\alpha}\dd\alpha>0.
+\end{equation}
+于是基本稳定性论断应准确写成：在有限格子能量和有限配置能量条件下，对每条实现 $E_L(C)$ 的半径序列，固定频带上的实空间与 Fourier 空间联合节点二阶矩，其上极限不超过 $\delta_L/c_{L,I}(S)$。该结论由前章的混合势论证给出。它的前提包括证书的定量下界，而不仅是 $f_\alpha\le k_\alpha$ 和 $\widehat f_\alpha\ge0$。
+
+供数值与实验使用的主定理至少要写清四点：$L$ 的固定范围；观测频带及与原点的距离；壳层误差采用频率半径还是平方半径；以及当使用归一化 RMS 宽度时，分母为何有正下界。只说“近最优就有窄衍射环”不足以确定一个可检验的命题。
+
+\subsection{从 \texorpdfstring{$W$}{W} 稳定性传回 GL 需要怎样的误差估计}
+GL 原始总能量的大部分可能来自平均场和涡旋核。用 $G_\varepsilon-\min G_\varepsilon$ 除以错误的量级，会让“接近极小”失去微观意义。应该先选定 GL\,$\to W$ 定理对应的次阶归一化量 $s_\varepsilon>0$，并令
+\begin{equation}
+ \delta_{{\rm GL},\varepsilon}
+ =\frac{G_\varepsilon(u_\varepsilon,\mathbf a_\varepsilon)
+              -\inf G_\varepsilon}{s_\varepsilon}.
+\end{equation}
+在某个固定密度的体内区域，可以把经涡旋提取、微观放大和随机选中心得到的局部场分布记为 $P_\varepsilon$。记它相对于相应最小值的平均 $W$ 亏损为 $\Delta_{W,\varepsilon}$。一个\emph{研究目标}是建立如下形式的定量比较：
+\begin{equation}\label{eq:handoff:gl-transfer}
+ \delta_{{\rm GL},\varepsilon}
+ \ge a_\varepsilon\Delta_{W,\varepsilon}-r_\varepsilon,
+ \qquad a_\varepsilon>0.
+\end{equation}
+这里不是直接声明 $P_\varepsilon$ 已经支撑于无限平面上的 admissible Coulomb 场；有限窗口的定义、边界修正和截断极限必须成为证明的一部分。若宏观密度不均匀，则 $W$ 的最小值、缩放和平均权重也依赖中心位置，应使用带位置标签的经验场，而不能无条件地用单一常数密度替代。
+
+如果另有平均形式的稳定性估计
+\begin{equation}
+ \mathcal D_W(P_\varepsilon)\le C\,\Delta_{W,\varepsilon}^{\gamma},
+ \qquad \gamma>0,
+\end{equation}
+并控制从提取涡旋到目标可观测量的误差 $b_\varepsilon$，则可得到
+\begin{equation}\label{eq:handoff:observable-target}
+ \mathcal D_{\rm GL}(u_\varepsilon,\mathbf a_\varepsilon)
+ \le C\left(\frac{\delta_{{\rm GL},\varepsilon}+r_\varepsilon}
+ {a_\varepsilon}\right)^\gamma+b_\varepsilon.
+\end{equation}
+这一代数传递本身很简单，难点是构造所有对象并使
+$r_\varepsilon/a_\varepsilon\to0$、$b_\varepsilon\to0$。已有的定性 $\Gamma$ 收敛给出极限下界、紧性和恢复序列；它不自动给出上述三个误差函数的显式速率。后续 agent 不能把式~\eqref{eq:handoff:gl-transfer} 当成文献已经提供的定量结论。
+
+\subsection{证明依赖与当前状态}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+结论 & 所需输入 & 本讲义中的状态\\\midrule
+\endhead
+London 核与系数 & 核外定模近似、直涡旋、Maxwell 与相位绕数 & 正文逐步推导；核截断是模型近似。\\
+有限区域重整化 & 点源局部展开、分部积分、背景和边界条件 & 正文逐步推导发散系数及有限部。\\
+周期 $W$ 与热核表示 & 中性周期胞、零均值 Green 函数 & 正文展开；取极限时要求无碰撞并共用同一胞与粒子数。\\
+全部 Gaussian 的 sharp 证书 & OpenAI 二维手稿的插值与正性证明 & 文献输入；本讲义不重新运行或重写全部有限证书。\\
+联合壳层亏损界 & sharp 证书、定量非退化性、前向峰密度引理 & 正文给证明；非退化系数作为可核对输入保留。\\
+London 混合势传递 & 正 Gaussian 混合、有限能量、共同观测序列 & 正文给证明。\\
+六近邻、增长窗口、真实壳层 & 短程矩估计、局部面积缺陷与取向传播 & 项目已有论证，继续作为待独立审查的几何输入。\\
+任意配置 $\min W$ 的识别 & 周期 Gaussian 比较、屏蔽与最小值逼近 & 调用 Petrache--Serfaty 及其所依赖的屏蔽定理。\\
+完整 GL 的定量晶序／衍射 & $W$ 稳定性、定量 GL 分裂、涡旋提取误差 & 研究目标；不能由最小值定理直接代替。\\
+\bottomrule
+\end{longtable}
+
+\subsection{可执行的任务清单}
+本节以 2026 年 12 月 15 日的课程展示为第一交付点。优先完成 London 模型的可审查结果，再推进无屏蔽模型。每项都应有具体文件或可核对结论，不能以“已经读过”作为唯一完成标准。
+
+\begin{enumerate}
+\item \textbf{冻结符号与模型。} 对照本讲义符号表，检查现有笔记中的 $A$、$\kappa$、$\xi$ 和有序对归一化。产出一页变换字典，列出 $\rho_{\rm phys}$、$\rho_x$、$L$ 和实际能标。对旧文档的修改另行记录，不改变原始论文的记号。
+\item \textbf{冻结一个主定理。} 将 Gaussian 节点二阶矩定理与 London 推论整理成无省略版本，写清所有量词、配置假设、固定频带和实现下能量的序列。完成标准是读者只凭定理和定义便知道它适用于哪些配置。
+\item \textbf{审查 Fourier 与混合势证明。} 重点检查有限窗的有符号基线、两个截断半径的顺序和 Fatou 所作用的非负量。产出逐条审查记录；发现缺口时给反例或最小缺失引理。
+\item \textbf{独立审查几何传递。} 分别核对稀疏化、截断 Voronoi 面积缺陷、共享边取向传播、路径误差、窗口边界以及坏点与长程尾的控制。先验证能否得到定性结论，再审查现有 $1/12$ 等指数，不以程序运行成功代替几何证明。
+\item \textbf{改善可用常数。} 对前几个真实壳层，在紧的 $\alpha$ 区间上给出经认证的更强 $c_\alpha(S)$，并积分得到式~\eqref{eq:handoff:london-c}。报告常数及其适用频带，同时给出使归一化亏损真正足够小的物理能量范围。
+\item \textbf{扩展 London 数值对照。} 在若干固定 $L$ 下比较均匀应变与周期位移。前者检验强峰位移，后者检验弱卫星峰强度。直接空间和倒空间的能量计算应相互核对，截断误差单独报告。
+\item \textbf{核对多晶与假壳层。} 使用第 40 壳层的少数应变相例子，改变晶粒比例、窗口尺寸和晶粒取向。完成标准是把有限窗偏差与体积极限分开，并明确一般上界与反例下界之间的指数差距。
+\item \textbf{接入一个具体散射模型。} 固定样品几何、London 磁性形状因子、分辨率与角平均方法。写出从点配置测度到可测强度的映射，再决定哪一个壳层矩最适合比较实验。
+\item \textbf{核对新颖性并形成课程交付。} 与 BRR 的堆积稳定性和现有能量局部最优性结果逐项比较。最终交付一个主定理、必要引理、London 推论、数值例子、明确的未解决问题和复现说明。
+\item \textbf{推进周期 $W$ 稳定性。} 从重整化章的同胞差值积分入手，先在固定周期及固定非零频带上检验能量亏损是否控制 Gaussian 松弛量的正加权积分。完成标准是一个带清晰常数的命题，或一个准确的不可交换极限／退化障碍。
+\item \textbf{推进非周期 $W$ 与 GL。} 检查屏蔽过程能否保持所需局部观测量与误差，随后研究式~\eqref{eq:handoff:gl-transfer} 的量级。把新增假设、边界修正和速率分开登记；没有误差控制前，只保留定性极限结论。
+\end{enumerate}
+
+\subsection{给后续研究者的最小接续记录}
+每次修改记录应包含：所处理的确切命题与版本、所用输入、证明或计算的新增内容、已检查部分、仍未解决的缺口和下一项能够消除该缺口的工作。若调整常数或归一化，应同时更新依赖它的结论。已有原文、源文件和证明记录应保留可定位链接；重复运行相同检查并不能自动提高一个数学结论的证明状态。
+
+\paragraph{原始资料的本地入口。}
+源论文位于项目上一级的 \path{papers/} 目录，按 GL 物理、桥梁、Fourier 方法、稳定性和 OpenAI 二维证书分组。精确本地路径与所用章节见本文件夹的 \path{SOURCE_MAP.md}。
+
+已有稳定性研究笔记位于同级的 \path{fourier_stability_proposal/}。其中 \path{derivations.md}、\path{certificate.md}、\path{local-order.md}、\path{windows.md} 和 \path{true-shells.md} 是不同接口的具体论证。它们的状态应从实际证明内容判断；进度文件的“完成”标记本身不替代独立数学审查。

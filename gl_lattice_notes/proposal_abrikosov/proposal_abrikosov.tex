@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{target}{Target}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+
+\title{The Abrikosov lattice near the upper critical field:\\ a linear-programming approach to the lowest-Landau-level problem}
+\author{Qihao Cheng\\[2pt] \small School of Mathematics, Georgia Institute of Technology}
+\date{Research proposal (draft), 3 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Near the upper critical field $H_{c2}$, the Ginzburg--Landau energy of a type-II superconductor reduces to the Abrikosov problem. That problem asks for the minimum of $\beta(u)=\avg{|u|^4}/\avg{|u|^2}^2$ over lowest-Landau-level (LLL) functions. The minimum is known for functions whose zeros form a lattice, where it is attained by the triangular lattice. Aftalion and Serfaty identified the general, nonperiodic case as the main open problem. We observe that $\beta(u)$ is the Gaussian energy, at the self-dual parameter, of a positive measure whose Fourier transform is again positive. This is exactly the setting of the Cohn--Elkies linear-programming bound. If the observation survives a complete proof, the sharp Gaussian certificate recently announced for the plane would imply the Abrikosov lower bound for all LLL states. We propose to make this rigorous and to derive its consequences: the asymptotic Ginzburg--Landau energy near $H_{c2}$, quantitative vortex-lattice stability, and the analogous statement for rapidly rotating Bose--Einstein condensates.
+\end{abstract}
+
+\section{Background}
+
+\paragraph{The Abrikosov lattice.} In a type-II superconductor in an applied field $H$ with $H_{c1}<H<H_{c2}$, magnetic flux penetrates as quantized vortices. Abrikosov~\cite{Abr57} linearized the Ginzburg--Landau (GL) equations near $H_{c2}$. In that regime the order parameter lies, to leading order, in the lowest Landau level of the magnetic Schrödinger operator, and the energy is governed by the ratio
+\[
+\beta(u)=\frac{\avg{|u|^4}}{\avg{|u|^2}^2}.
+\]
+Abrikosov proposed a square lattice of zeros. Kleiner, Roth and Autler~\cite{KRA64} found that the triangular lattice is better ($\beta_\triangle\approx1.1596$ against $\beta_\square\approx1.1803$). Figure~\ref{f:lattice} shows the two lattice states and a disordered competitor.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_vortex_lattice.pdf}
+\caption{Lowest-Landau-level densities $|u|^2$ at one flux quantum per unit area, on the same $4\times4$ window. Dark spots (red dots) are the zeros of $u$, i.e.\ the normal vortex cores; the local field is largest there. In the LLL the supercurrent is $\hat z\times\nabla|u|^2$, so the white contours are current streamlines circulating around each core. Yellow: Wigner--Seitz cell of one vortex. Left: the triangular Abrikosov state, $\beta_\triangle=1.1596$. Middle: the square lattice proposed by Abrikosov, $\beta_\square=1.1803$. Right: an LLL state with i.i.d.\ Gaussian coefficients on a $25$-flux torus, $\beta=1.913$; clustered zeros leave large superconducting patches and a strongly fluctuating density. The problem is to show that no LLL state, periodic or not, has $\beta$ below the left panel. (\texttt{fig\_vortex\_lattice.py})}
+\label{f:lattice}
+\end{figure}
+
+\paragraph{Rigorous results.} Sandier and Serfaty treated the regime $H_{c1}\ll H\ll H_{c2}$. There the vortices, blown up at the intervortex scale, minimize the renormalized energy $W$~\cite{SS12,SSbook}. The minimality of the triangular lattice for $W$ is the Sandier--Serfaty conjecture, which a recent unrefereed preprint claims to prove~\cite{OA-coul}. Near $H_{c2}$, Aftalion and Serfaty~\cite{AS07} proved that the GL energy reduces to minimizing
+\[
+F_{\tau,R}(u)=\frac{\avg{|u|^4}}{\avg{|u|^2}^2},\qquad u\in L_{\tau,R}.
+\]
+Here $L_{\tau,R}$ is the $N$-dimensional LLL space on a large torus $\C/R(\Z+\tau\Z)$ carrying $N$ flux quanta, and $\avg{\cdot}$ denotes the average over the torus. When the zeros of $u$ form a lattice, the triangular lattice is optimal~\cite{NV98,ABN06}. Nier proved that it is a local minimizer~\cite{Nie07}. Aftalion and Serfaty state the general case as the main open problem.
+
+\begin{conjecture}[Abrikosov problem; {\cite[Open problems]{AS07}}]\label{c:abr}
+$\liminf_{R\to\infty}\min_{L_{\tau,R}}F_{\tau,R}=\beta_\triangle$ for every $\tau$. Moreover, for $\tau=e^{2\pi i/3}$ and suitable $R$, the minimizers have their zeros exactly on a triangular lattice.
+\end{conjecture}
+
+The same functional describes rapidly rotating Bose--Einstein condensates in the LLL regime, where the problem is posed on the plane with a trap instead of on a torus~\cite{ABN06}.
+
+\section{The key observation}
+
+Use magnetic units: the magnetic length is $1$, so each flux quantum occupies area $2\pi$. For $u$ in the LLL, projecting the density operator onto the Landau level gives the identity
+\begin{equation}\label{e:proj}
+\widehat{|u|^2}(q)=e^{-|q|^2/4}\,\mathcal A_u(q),\qquad \mathcal A_u(q)=\langle u,\,T_{q}\,u\rangle,
+\end{equation}
+where $T_q$ is the magnetic (guiding-centre) translation by $Jq$ and $J$ is rotation by $\pi/2$~\cite{GMP86}. Thus $\mathcal A_u$ is the ambiguity function of $u$. On the torus, Parseval's identity gives
+\begin{equation}\label{e:beta}
+F_{\tau,R}(u)=\sum_{q\in\Lambda_R^*}e^{-|q|^2/2}\,\mu_u(q),\qquad \mu_u(q)=\frac{|\mathcal A_u(q)|^2}{|\mathcal A_u(0)|^2}.
+\end{equation}
+The function $\mu_u$ has three properties.
+\begin{enumerate}
+\item $\mu_u\ge0$ and $\mu_u(0)=1$.
+\item $\mu_u$ is periodic modulo $N\Lambda_R^*$. It is therefore a function on the finite Heisenberg quotient $\Z_N^2$, and $\sum_{\Z_N^2}\mu_u=N$ by the discrete Moyal identity.
+\item \emph{Self-duality}: $\mu_u$ is invariant under the finite symplectic Fourier transform on $\Z_N^2$. This is the discrete counterpart of the identity $\mathcal F_\sigma(|V_gf|^2)=V_ff\cdot\overline{V_gg}$ for short-time Fourier transforms.
+\end{enumerate}
+Regard $\mu_u$ as the periodic measure $\sum_q\mu_u(q)\delta_q$ on $\R^2$. Rescale so that it has density one; the Gaussian $e^{-|q|^2/2}$ then becomes $k_1(x)=e^{-\pi|x|^2}$. Property 3 says that the Fourier transform of $\mu_u$ is again a nonnegative measure with unit atom at the origin. Property 3 is also what fixes the Gaussian parameter at $\alpha=1$, the point at which the triangular lattice $A_2$ is self-dual ($A_2^*$ is a rotation of $A_2$).
+
+\begin{proposition}[formal; to be made rigorous]\label{p:lp}
+Let $f$ be radial, with $f\le k_1$, $\widehat f\ge0$, and $f=k_1$ on $A_2\setminus\{0\}$, $\widehat f=0$ on $A_2^*\setminus\{0\}$. Such an $f$ is claimed to exist in~\cite{OA-atom}. Then for every $u\in L_{\tau,R}$,
+\[
+F_{\tau,R}(u)\ \ge\ 1-f(0)+\widehat f(0)\ =\ \sum_{x\in A_2}e^{-\pi|x|^2}\ =\ \beta_\triangle .
+\]
+\end{proposition}
+
+\noindent\emph{Sketch.} Write $\mu=\mu_u$. Then
+\[
+\sum_q k_1\mu=1+\sum_{q\ne0}k_1\mu\ \ge\ 1-f(0)+\sum_q f\mu .
+\]
+Poisson summation for the periodic measure $\mu$ gives $\sum_q f\mu=\sum_y \widehat f(y)\,\widehat\mu(y)$. Every term is nonnegative by Property~3, so the sum is at least the $y=0$ term, which is $\widehat f(0)$ by Property~2. For the triangular Abrikosov state, $\mu$ is the counting measure of $A_2^*$, and every inequality is an equality by the interpolation conditions. \qed
+
+\paragraph{Consistency checks already performed.}
+(i) For lattice states, \eqref{e:beta} reduces to the theta function $\sum_{x\in L}e^{-\pi|x|^2}$ at covolume one. Numerically this equals $1.159595\ldots$ for the triangular lattice and $1.180340\ldots$ for the square lattice, matching the classical values of Abrikosov and Kleiner--Roth--Autler.
+(ii) We verified the self-duality and the Moyal normalization (Properties 2--3) to machine precision for random vectors in $\C^N$, $N=5,6,7$, using clock-and-shift operators (\texttt{check\_selfduality.py}).
+What remains to be checked is the precise correspondence between $\Lambda_R^*$, $\Z_N^2$, the Euclidean dual and the rotation $J$ for an arbitrary torus shape $\tau$.
+
+\begin{remark}
+The argument uses only positivity and self-duality. It is therefore a Cohn--Elkies-type bound in which the ``configuration'' is the positive self-dual measure $\mu_u$ rather than a point set. If it is correct, Conjecture~\ref{c:abr} (the energy statement) was \emph{reducible} to the planar Gaussian LP conjecture at $\alpha=1$ all along. This parallels Petrache--Serfaty's reduction of the $W$-problem to the Cohn--Kumar conjecture~\cite{PS20}. The reduction may already be known. Checking this is our first task.
+\end{remark}
+
+\section{Research targets}
+
+\begin{target}[the Abrikosov lower bound]\label{t:1}
+Make Proposition~\ref{p:lp} rigorous for all $\tau,R$. Combined with~\cite{AS07}, deduce the leading-order GL energy near $H_{c2}$ with the triangular constant $\beta_\triangle$, and the analogous statement for the LLL problem of rotating condensates.
+\end{target}
+
+\begin{target}[equality and exact triangularity for $\tau=e^{2\pi i/3}$]\label{t:2}
+Equality forces $\mu_u$ to be supported on the common zero set of $k_1-f$ and $\widehat f$. That set contains the true shells of $A_2$ and also ``false'' nodes, the first at squared radius $40$, where the certificate imposes no cost. We will show that the zeros of a minimizer lie exactly on a triangular lattice. Possible routes are the additional structure of ambiguity functions (for instance their analyticity in Bargmann coordinates) and the local-rigidity methods developed in our companion project on Fourier stability.
+\end{target}
+
+\begin{target}[quantitative stability]\label{t:3}
+We want to show that $F_{\tau,R}(u)\le\beta_\triangle+\delta$ forces $\mu_u$ to concentrate on the reciprocal shells of $A_2$, at a rate in $\delta$. The joint second-moment estimate from the companion project applies verbatim to positive self-dual measures. The goal is to translate this into the location of the zeros of $u$. That translation is the second open problem of~\cite{AS07}, which is to show that the projection $u_\Pi$ of a GL minimizer is close to an LLL minimizer.
+\end{target}
+
+\begin{target}[intermediate fields; fallback]\label{t:4}
+Assume~\cite{OA-coul}. For $H_{c1}\ll H\ll H_{c2}$, prove a quantitative crystallization statement for GL minimizers: the fraction of vortices whose neighbourhoods are not close to a triangular patch is bounded by an explicit power of the GL parameter. This combines a quantitative version of the GL-to-$W$ reduction~\cite{SS12} with the $W$-stability lemma of the companion proposal.
+\end{target}
+
+\section{Plan, risks and fallbacks}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Immediately.} We will search the literature for any existing reduction of the Abrikosov problem to an LP or Cohn--Kumar statement. Places to look include the Gabor-frame and ambiguity-function literature (Faulhuber and coauthors; the Strohmer--Beaver conjecture), the work of Nonnenmacher--Voros, Aftalion--Blanc--Nier and Nier, and all papers since September 2026 citing~\cite{OA-atom,OA-univ}. The matter is time-sensitive, because the observation is short once the certificate is available.
+\item \emph{By mid-November.} We will write a complete proof of Proposition~\ref{p:lp}, including the general-$\tau$ bookkeeping, together with a numerical test on small tori in which $F_{\tau,R}$ is minimized directly over $L_{\tau,R}$.
+\item \emph{By 15 December.} We will complete Target~\ref{t:1} and the GL consequence, and write a note.
+\item \emph{Spring 2027.} We will work on Targets~\ref{t:2}--\ref{t:3}, with Target~\ref{t:4} as a parallel track.
+\end{enumerate}
+\emph{Risks.} The first risk is that the formal computation hides a normalization error in the passage from $\Lambda_R^*$ to $\Z_N^2$; this would be detected quickly. The second is that the reduction is already known, in which case Targets~\ref{t:2}--\ref{t:4} remain. The third is that the certificate of~\cite{OA-atom} is unrefereed. Every theorem will be stated conditionally on it, with the precise input named. \emph{Fallbacks.} Target~\ref{t:4} and the lecture notes on GL, the renormalized energy and Fourier certificates already in preparation form a self-contained course deliverable.
+
+\begin{thebibliography}{99}\small
+\bibitem{Abr57} A.\,A. Abrikosov, On the magnetic properties of superconductors of the second group, \emph{Sov. Phys. JETP} 5 (1957), 1174--1182.
+\bibitem{ABN06} A. Aftalion, X. Blanc, F. Nier, Lowest Landau level functional and Bargmann spaces for Bose--Einstein condensates, \emph{J. Funct. Anal.} 241 (2006), 661--702.
+\bibitem{AS07} A. Aftalion, S. Serfaty, Lowest Landau level approach in superconductivity for the Abrikosov lattice close to $H_{c2}$, \emph{Selecta Math. (N.S.)} 13 (2007), 183--202.
+\bibitem{GMP86} S.\,M. Girvin, A.\,H. MacDonald, P.\,M. Platzman, Magneto-roton theory of collective excitations in the fractional quantum Hall effect, \emph{Phys. Rev. B} 33 (1986), 2481--2494.
+\bibitem{KRA64} W.\,H. Kleiner, L.\,M. Roth, S.\,H. Autler, Bulk solution of Ginzburg--Landau equations for type II superconductors: upper critical field region, \emph{Phys. Rev.} 133 (1964), A1226--A1227.
+\bibitem{Nie07} F. Nier, À propos des fonctions thêta et des réseaux d'Abrikosov, \emph{Séminaire EDP, École Polytechnique} (2006--2007).
+\bibitem{NV98} S. Nonnenmacher, A. Voros, Chaotic eigenfunctions in phase space, \emph{J. Stat. Phys.} 92 (1998), 431--518.
+\bibitem{OA-univ} OpenAI, Universal optimality of the triangular lattice, preprint, 23 Sept.\ 2026, \url{https://github.com/openai/math}.
+\bibitem{OA-coul} OpenAI, Triangular minimality for planar Coulomb renormalized energy, preprint, 23 Sept.\ 2026.
+\bibitem{OA-atom} OpenAI, An atomic certificate for triangular-lattice universal optimality, preprint, 26 Sept.\ 2026.
+\bibitem{PS20} M. Petrache, S. Serfaty, Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture, \emph{Proc. Amer. Math. Soc.} 148 (2020); arXiv:1908.09714.
+\bibitem{SS12} E. Sandier, S. Serfaty, From the Ginzburg--Landau model to vortex lattice problems, \emph{Comm. Math. Phys.} 313 (2012), 635--743.
+\bibitem{SSbook} E. Sandier, S. Serfaty, \emph{Vortices in the Magnetic Ginzburg--Landau Model}, Birkhäuser, 2007.
+\end{thebibliography}
+\end{document}

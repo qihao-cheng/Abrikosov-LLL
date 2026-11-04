@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "parts": [
+    {
+      "number": 1,
+      "directory": "parts/part-0001",
+      "markdown": "parts/part-0001/source.md",
+      "archive": "parts/part-0001/part-0001.tex.zip",
+      "payload_bytes": 79456
+    },
+    {
+      "number": 2,
+      "directory": "parts/part-0002",
+      "markdown": "parts/part-0002/source.md",
+      "archive": "parts/part-0002/part-0002.tex.zip",
+      "payload_bytes": 79742
+    },
+    {
+      "number": 3,
+      "directory": "parts/part-0003",
+      "markdown": "parts/part-0003/source.md",
+      "archive": "parts/part-0003/part-0003.tex.zip",
+      "payload_bytes": 76557
+    },
+    {
+      "number": 4,
+      "directory": "parts/part-0004",
+      "markdown": "parts/part-0004/source.md",
+      "archive": "parts/part-0004/part-0004.tex.zip",
+      "payload_bytes": 5980
+    }
+  ]
+}

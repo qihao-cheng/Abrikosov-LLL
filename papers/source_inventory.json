@@ -1,0 +1,156 @@
+[
+  {
+    "group": "00_openai_090",
+    "filename": "1_atomic_certificate.pdf",
+    "expected_title": "An atomic certificate for triangular-lattice universal optimality",
+    "repo_directory": "An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026",
+    "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf"
+  },
+  {
+    "group": "00_openai_090",
+    "filename": "2_universal_optimality.pdf",
+    "expected_title": "Universal optimality of the triangular lattice",
+    "repo_directory": "Universal-optimality-of-the-triangular-lattice-September-23-2026",
+    "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Universal-optimality-of-the-triangular-lattice-September-23-2026/paper.pdf"
+  },
+  {
+    "group": "00_openai_090",
+    "filename": "3_circle_packing_certificate.pdf",
+    "expected_title": "A sharp Fourier certificate for planar circle packing",
+    "repo_directory": "A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026",
+    "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf"
+  },
+  {
+    "group": "00_openai_090",
+    "filename": "4_coulomb_renormalized_energy.pdf",
+    "expected_title": "Triangular minimality for planar Coulomb renormalized energy",
+    "repo_directory": "Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026",
+    "url": "https://raw.githubusercontent.com/openai/math/4eaee87548250b2682affda7d05d947c05554bae/preprints/Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026/paper.pdf"
+  },
+  {
+    "group": "01_physics_GL",
+    "filename": "sandier_serfaty_2012_GL_to_vortex_lattice.pdf",
+    "expected_title": "From the Ginzburg-Landau model to vortex lattice problems",
+    "arxiv": "1011.4617",
+    "url": "https://arxiv.org/pdf/1011.4617"
+  },
+  {
+    "group": "01_physics_GL",
+    "filename": "serfaty_coulomb_gases_GL_lectures.pdf",
+    "expected_title": "Coulomb Gases and Ginzburg-Landau Vortices",
+    "arxiv": "1403.6860",
+    "url": "https://arxiv.org/pdf/1403.6860"
+  },
+  {
+    "group": "01_physics_GL",
+    "filename": "FHSS_2012_microscopic_derivation_GL.pdf",
+    "expected_title": "Microscopic Derivation of Ginzburg-Landau Theory",
+    "arxiv": "1102.4001",
+    "url": "https://arxiv.org/pdf/1102.4001"
+  },
+  {
+    "group": "01_physics_GL",
+    "filename": "aftalion_blanc_LLL_vortex_distribution.pdf",
+    "expected_title": "Vortex distribution in the Lowest Landau Level",
+    "arxiv": "cond-mat/0508521",
+    "url": "https://arxiv.org/pdf/cond-mat/0508521"
+  },
+  {
+    "group": "01_physics_GL",
+    "filename": "aftalion_serfaty_LLL_abrikosov.pdf",
+    "expected_title": "Lowest Landau level approach in superconductivity for the Abrikosov lattice close to Hc2",
+    "url": "https://math.nyu.edu/~serfaty/glas9.pdf",
+    "doi": "10.1007/s00029-007-0043-7"
+  },
+  {
+    "group": "02_bridge",
+    "filename": "petrache_serfaty_2019_crystallization_from_cohn_kumar.pdf",
+    "expected_title": "Crystallization for Coulomb and Riesz Interactions as a Consequence of the Cohn-Kumar Conjecture",
+    "arxiv": "1908.09714",
+    "url": "https://arxiv.org/pdf/1908.09714"
+  },
+  {
+    "group": "02_bridge",
+    "filename": "betermin_sandier_renormalized_energy_sphere.pdf",
+    "expected_title": "Renormalized Energy and Asymptotic Expansion of Optimal Logarithmic Energy on the Sphere",
+    "arxiv": "1404.4485",
+    "url": "https://arxiv.org/pdf/1404.4485"
+  },
+  {
+    "group": "02_bridge",
+    "filename": "BHS_next_order_term_sphere.pdf",
+    "expected_title": "The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere",
+    "arxiv": "1202.4037",
+    "url": "https://arxiv.org/pdf/1202.4037"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "cohn_elkies_2003_sphere_packing_bounds.pdf",
+    "expected_title": "New upper bounds on sphere packings I",
+    "arxiv": "math/0110009",
+    "url": "https://arxiv.org/pdf/math/0110009"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "cohn_kumar_2007_universally_optimal.pdf",
+    "expected_title": "Universally optimal distribution of points on spheres",
+    "arxiv": "math/0607446",
+    "url": "https://arxiv.org/pdf/math/0607446"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "viazovska_2016_E8.pdf",
+    "expected_title": "The sphere packing problem in dimension 8",
+    "arxiv": "1603.04246",
+    "url": "https://arxiv.org/pdf/1603.04246"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "CKMRV_2019_universal_optimality_E8_Leech.pdf",
+    "expected_title": "Universal optimality of the E8 and Leech lattices and interpolation formulas",
+    "arxiv": "1902.05438",
+    "url": "https://arxiv.org/pdf/1902.05438"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "radchenko_viazovska_fourier_interpolation.pdf",
+    "expected_title": "Fourier interpolation on the real line",
+    "arxiv": "1701.00265",
+    "url": "https://arxiv.org/pdf/1701.00265"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "cohn_deCourcyIreland_gaussian_core.pdf",
+    "expected_title": "The Gaussian core model in high dimensions",
+    "arxiv": "1603.09684",
+    "url": "https://arxiv.org/pdf/1603.09684"
+  },
+  {
+    "group": "03_fourier_LP",
+    "filename": "cohn_conceptual_breakthrough.pdf",
+    "expected_title": "A conceptual breakthrough in sphere packing",
+    "arxiv": "1611.01685",
+    "url": "https://arxiv.org/pdf/1611.01685"
+  },
+  {
+    "group": "04_related",
+    "filename": "faulhuber_shafkulovska_zlotnikov_energy_dimension_2.pdf",
+    "expected_title": "A note on energy minimization in dimension 2",
+    "arxiv": "2306.16266",
+    "url": "https://arxiv.org/pdf/2306.16266"
+  },
+  {
+    "group": "04_related",
+    "filename": "betermin_lennard_jones_computer_assisted.pdf",
+    "expected_title": "Optimality of the triangular lattice for Lennard-Jones type lattice energies: a computer-assisted method",
+    "arxiv": "2104.09795",
+    "url": "https://arxiv.org/pdf/2104.09795"
+  },
+  {
+    "group": "04_related",
+    "filename": "leble_hexagonal_lattice_locally_optimal.pdf",
+    "expected_title": "The hexagonal lattice is universally locally optimal",
+    "arxiv": "2511.03353",
+    "url": "https://arxiv.org/pdf/2511.03353"
+  }
+]

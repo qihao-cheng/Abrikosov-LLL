@@ -1,0 +1,29 @@
+24                                       HENRY COHN
+
+
+ [5] H. Cohn and S. D. Miller, Some properties of optimal functions for sphere packing in
+     dimensions 8 and 24, preprint, 2016. arXiv:1603.04759
+ [6] J. H. Conway and N. J. A. Sloane, What are all the best sphere packings in low dimensions?,
+     Discrete Comput. Geom. 13 (1995), no. 3–4, 383–403. MR1318784 doi:10.1007/BF02574051
+ [7] J. H. Conway and N. J. A. Sloane, Sphere packings, lattices and groups, third edition,
+     Grundlehren der Mathematischen Wissenschaften 290, Springer, New York, 1999. MR1662447
+     doi:10.1007/978-1-4757-6568-7
+ [8] T. C. Hales, Cannonballs and honeycombs, Notices Amer. Math. Soc. 47 (2000), no. 4, 440–449.
+     MR1745624
+ [9] T. C. Hales, A proof of the Kepler conjecture, Ann. of Math. (2) 162 (2005), no. 3, 1065–1185.
+     MR2179728 doi:10.4007/annals.2005.162.1065
+[10] T. Hales, M. Adams, G. Bauer, D. T. Dang, J. Harrison, T. L. Hoang, C. Kaliszyk, V. Magron,
+     S. McLaughlin, T. T. Nguyen, T. Q. Nguyen, T. Nipkow, S. Obua, J. Pleso, J. Rute,
+     A. Solovyev, A. H. T. Ta, T. N. Tran, D. T. Trieu, J. Urban, K. K. Vu, and R. Zumkeller, A
+     formal proof of the Kepler conjecture, preprint, 2015. arXiv:1501.02155
+[11] G. A. Kabatyanskii and V. I. Levenshtein, Bounds for packings on a sphere and in space,
+     Problems Inform. Transmission 14 (1978), no. 1, 1–17. MR0514023
+[12] D. de Laat and F. Vallentin, A semidefinite programming hierarchy for packing problems
+     in discrete geometry, Math. Program. 151 (2015), no. 2, Ser. B, 529–553. arXiv:1311.3789
+     MR3348162 doi:10.1007/s10107-014-0843-4
+[13] D. de Laat and F. Vallentin, A breakthrough in sphere packing: the search for magic functions,
+     Nieuw Arch. Wiskd. (5) 17 (2016), no. 3, 184–192. arXiv:1607.02111
+[14] A. Venkatesh, A note on sphere packings in high dimension, Int. Math. Res. Not. 2013 (2013),
+     no. 7, 1628–1642. MR3044452 doi:10.1093/imrn/rns096
+[15] M. S. Viazovska, The sphere packing problem in dimension 8, preprint, 2016. arXiv:1603.04246
+

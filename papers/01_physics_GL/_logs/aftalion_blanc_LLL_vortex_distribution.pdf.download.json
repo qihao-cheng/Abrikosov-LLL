@@ -1,0 +1,23 @@
+{
+  "title": "Vortex distribution in the Lowest Landau Level",
+  "authors": [
+    "Amandine Aftalion",
+    "Xavier Blanc",
+    "Francis Nier"
+  ],
+  "year": "2005",
+  "journal": "Physical Review A",
+  "publisher_url": "https://doi.org/10.1103/physreva.73.011601",
+  "source": "arxiv",
+  "arxiv": "cond-mat/0508521",
+  "arxiv_url": "https://arxiv.org/abs/cond-mat/0508521",
+  "doi": "10.1103/physreva.73.011601",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\01_physics_GL\\[2005aftalion] Vortex-distribution-in-the-Lowest-Landau-Level",
+  "ok": true,
+  "status": "downloaded"
+}

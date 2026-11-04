@@ -1,0 +1,19 @@
+{
+  "title": "Coulomb Gases and Ginzburg–Landau Vortices",
+  "authors": [
+    "Sylvia Serfaty"
+  ],
+  "year": "2015",
+  "journal": "Zurich Lectures in Advanced Mathematics",
+  "publisher_url": "https://doi.org/10.4171/152",
+  "source": "local",
+  "doi": "10.4171/152",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\.metadata\\[2015serfaty] Coulomb-Gases-and-Ginzburg-Landau-Vortices",
+  "ok": true,
+  "status": "downloaded"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Remarks on the Brascamp--Lieb inequality",
+  "authors": [
+    "Dario Cordero-Erausquin",
+    "Galyna V. Livshyts",
+    "Liran Rotem"
+  ],
+  "year": "2026",
+  "source": "arxiv",
+  "arxiv": "2610.34289",
+  "arxiv_url": "https://arxiv.org/abs/2610.34289",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

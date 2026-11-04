@@ -1,0 +1,23 @@
+{
+  "title": "A note on energy minimization in dimension 2",
+  "authors": [
+    "Markus Faulhuber",
+    "Irina Shafkulovska",
+    "Ilia Zlotnikov"
+  ],
+  "year": "2023",
+  "journal": "Proceedings of the American Mathematical Society, Series B",
+  "publisher_url": "https://doi.org/10.1090/bproc/247",
+  "source": "arxiv",
+  "arxiv": "2306.16266",
+  "arxiv_url": "https://arxiv.org/abs/2306.16266",
+  "doi": "10.1090/bproc/247",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\04_related\\faulhuber_shafkulovska_zlotnikov_energy_dimension_2",
+  "ok": true,
+  "status": "converted"
+}

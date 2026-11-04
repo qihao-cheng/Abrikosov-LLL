@@ -1,0 +1,52 @@
+                                             A CONCEPTUAL BREAKTHROUGH IN SPHERE PACKING
+
+
+                                                                               HENRY COHN
+arXiv:1611.01685v1 [math.MG] 5 Nov 2016
+
+
+
+
+                                             On March 14, 2016, the world of mathematics received an extraordinary Pi Day
+                                          surprise when Maryna Viazovska posted to the arXiv a solution of the sphere packing
+                                          problem in eight dimensions [15]. Her proof shows that the E8 root lattice is the
+                                          densest sphere packing in eight dimensions, via a beautiful and conceptually simple
+                                          argument. Sphere packing is notorious for complicated proofs of intuitively obvious
+                                          facts, as well as hopelessly difficult unsolved problems, so it’s wonderful to see a
+                                          relatively simple proof of a deep theorem in sphere packing. No proof of optimality
+                                          had been known for any dimension above three, and Viazovska’s paper does not even
+                                          address four through seven dimensions. Instead, it relies on remarkable properties
+                                          of the E8 lattice. Her proof is thus a notable contribution to the story of E8 , and
+                                          more generally the story of exceptional structures in mathematics.
+                                             One measure of the complexity of a proof is how long it takes the community
+                                          to digest it. By this standard, Viazovska’s proof is remarkably simple. It was
+                                          understood by a number of people within a few days of her arXiv posting, and
+                                          within a week it led to further progress: Abhinav Kumar, Stephen D. Miller, Danylo
+                                          Radchenko, and I worked with Viazovska to adapt her methods to prove that the
+                                          Leech lattice is an optimal sphere packing in twenty-four dimensions [4]. This is the
+                                          only other case above three dimensions in which the sphere packing problem has
+                                          been solved.
+                                             The new ingredient in Viazovska’s proof is a certain special function, which
+                                          enforces the optimality of E8 via the Poisson summation formula. The existence of
+                                          such a function had been conjectured by Cohn and Elkies in 2003, but what sort
+                                          of function it might be remained mysterious despite considerable effort. Viazovska
+                                          constructs this function explicitly in terms of modular forms by using an unexpected
+                                          integral transform, which establishes a new connection between modular forms and
+                                          discrete geometry.
+                                             A landmark achievement like Viazovska’s deserves to be appreciated by a broad
+                                          audience of mathematicians, and indeed it can be. In this article we’ll take a look at
+                                          how her proof works, as well as the background and context. We won’t cover all the
+                                          details completely, but we’ll see the main ideas and how they fit together. Readers
+                                          who wish to read a complete proof will then be well prepared to study Viazovska’s
+                                          paper [15] and the follow-up work on the Leech lattice [4]. See also de Laat and
+                                          Vallentin’s survey article and interview [13] for a somewhat different perspective, as
+                                          well as [1] and [7] for further background and references.
+
+
+
+
+                                              Henry Cohn is principal researcher at Microsoft Research New England and adjunct pro-
+                                          fessor of mathematics at the Massachusetts Institute of Technology. His email address is
+                                          cohn@microsoft.com.
+                                                                                     1
+

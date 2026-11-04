@@ -1,0 +1,51 @@
+    An atomic certificate for triangular-lattice universal optimality
+                                                  OpenAI
+
+                                         September 26, 2026
+
+
+                                                  Abstract
+        We prove that the density-one triangular lattice minimizes the lower energy per particle for
+     every nonnegative completely monotone function of squared distance, among all locally finite
+     planar configurations of centered disk density one. The comparison includes infinite energies.
+     The proof constructs sharp Gaussian Fourier minorants using an atomic interpolation certificate.
+
+
+1    Introduction
+Universal optimality asks for one configuration that minimizes energy for an entire family of repulsive
+interactions. For the triangular lattice, the difficulty is not only to compare different lattices. A
+competing planar set may have no periods, arbitrarily close pairs, and arbitrarily large counts in
+small translated disks. We begin by isolating a Fourier comparison that uses only the asymptotic
+number of points
+            √     in centered disks, and then construct functions that make this comparison sharp.
+    Put b = 3/2 and let
+
+                              A = b−1/2 {m(1, 0) + n(1/2, b) : m, n ∈ Z}
+
+be the triangular lattice of covolume one. Write BR for the closed disk of radius R centered at
+the origin. A locally finite set C ⊂ R2 has centered disk density one if NR /(πR2 ) → 1, where
+NR = #(C ∩ BR ). A smooth function g : (0, ∞) → [0, ∞) is completely monotone if
+
+                            (−1)j g (j) (t) ≥ 0        (j = 0, 1, 2, . . . , t > 0).
+
+For such a function, define its lower energy per particle by
+                                              1    ∑︂
+                              Eg (C) = lim inf          g(|x − y|2 ).
+                                         R→∞ NR
+                                                x,y∈C∩B           R
+                                                           x̸=y
+
+The sum counts ordered pairs. Density one makes NR > 0 for all sufficiently large R. Each finite-disk
+sum is finite, although the lower energy and the lattice series below may be infinite.
+
+Theorem 1.1 (Universal energy minimum). For every smooth nonnegative completely monotone
+function g on (0, ∞) and every locally finite planar set C of centered disk density one,
+                                                  ∑︂
+                                  Eg (C) ≥              g(|a|2 ) = Eg (A).
+                                             a∈A\{0}
+
+The comparison and the equality are in the extended nonnegative reals.
+
+
+                                                       1
+

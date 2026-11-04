@@ -1,0 +1,445 @@
+\section{从 Maxwell 场到 GL 泛函}
+\label{gl:effective}
+
+本章考虑局域、各向同性的体超导体。最终将取沿 $z$ 方向平行的直涡旋，所有场与 $z$ 无关，并研究横截面上的每单位涡旋长度能量。这里的二维化来自直线平移对称性；它不等同于把三维电磁场限制在原子级薄膜内。后者会改变涡旋间的作用核。
+
+\subsection{静态有效能量及其变量}
+
+GL（Ginzburg--Landau）理论引入复场 $\psi:\R^3\to\mathbb C$，用它描述超导凝聚态的局部振幅与相位。采用有效粒子数密度归一化时，$|\psi|^2$ 的量纲为 $\mathrm m^{-3}$。这是有效理论中的归一化约定，不要求把所有正常电子也计入 $|\psi|^2$。取有效质量 $m_*>0$，并用 $q_*>0$ 表示耦合电荷的模。电荷符号可由复共轭场和相位绕向的选择吸收；下文把正绕数定义为沿 $+z$ 的正磁通。
+
+设 $\mathbf A_{\rm em}$ 是 SI 单位的磁矢势，$\mathbf B=\nabla\times\mathbf A_{\rm em}$。局域规范对称性为
+\begin{equation}
+ \psi\longmapsto e^{\mathrm i q_*\chi/\hbar}\psi,
+ \qquad \mathbf A_{\rm em}\longmapsto\mathbf A_{\rm em}+\nabla\chi.
+ \label{gl:gauge}
+\end{equation}
+与它相容的最低阶空间导数为
+\begin{equation}
+ \mathbf D\psi:=(-\mathrm i\hbar\nabla-q_*\mathbf A_{\rm em})\psi.
+\end{equation}
+在均匀系统、无外加电流、忽略高阶梯度的近似下，静态 Helmholtz 自由能写作
+\begin{equation}
+ F[\psi,\mathbf A_{\rm em}]
+ =\int\left\{\frac{|\mathbf D\psi|^2}{2m_*}
+       +\alpha_{\rm GL}|\psi|^2
+       +\frac{\beta_{\rm GL}}2|\psi|^4
+       +\frac{|\mathbf B|^2}{2\mu_0}\right\}\dd^3x,
+ \qquad\beta_{\rm GL}>0.
+ \label{gl:si-free}
+\end{equation}
+势能只依赖 $|\psi|^2$ 是规范不变性的要求；保留到四次项是 Landau 展开在连续相变附近的最低稳定截断。它是一种静态有效自由能，并不是仅凭规范对称性就精确确定的微观量子作用量。温度依赖、材料差异和积分掉的电子自由度都进入系数中。在本讲义的超导相，$\alpha_{\rm GL}<0$。
+
+实验常控制的是外加磁场 $\mathbf H_{\rm ext}$，而不是样品内的总磁通。理想化为均匀外场并暂不处理退磁几何时，相应 Gibbs 泛函包含磁功项
+\begin{equation}
+ \mathcal G_{\mathbf H_{\rm ext}}=F-
+ \int\mathbf H_{\rm ext}\cdot\mathbf B\,\dd^3x.
+ \label{gl:gibbs}
+\end{equation}
+因此磁场项等于
+\begin{equation}
+ \frac{|\mathbf B|^2}{2\mu_0}-\mathbf H_{\rm ext}\cdot\mathbf B
+ =\frac{|\mathbf B-\mu_0\mathbf H_{\rm ext}|^2}{2\mu_0}
+  -\frac{\mu_0|\mathbf H_{\rm ext}|^2}{2}.
+ \label{gl:complete-square}
+\end{equation}
+最后一项与待优化场无关。$\mathbf B$ 的 SI 单位是 tesla，$\mathbf H$ 的单位是 $\mathrm A/\mathrm m$；只有在相应真空外场约定下，才可写外加感应强度 $\mathbf B_{\rm ext}=\mu_0\mathbf H_{\rm ext}$。真实有限样品应把外部 Maxwell 场和场源一起纳入边界值问题，不能对任意形状直接套用本节的无退磁近似。
+
+\subsection{变分方程与超流电流}
+
+把 $\psi$ 与 $\bar\psi$ 视作独立变量，先对 $\bar\psi$ 变分并积分分部，得到
+\begin{equation}
+ \frac1{2m_*}\mathbf D^2\psi+
+ \alpha_{\rm GL}\psi+\beta_{\rm GL}|\psi|^2\psi=0.
+ \label{gl:first}
+\end{equation}
+在绝缘边界上，无穿出样品的凝聚态流对应自然条件
+\begin{equation}
+ \mathbf n\cdot\mathbf D\psi=0.
+\end{equation}
+对 $\mathbf A_{\rm em}$ 的变分则给出
+\begin{align}
+ \delta_{\mathbf A}\frac{|\mathbf D\psi|^2}{2m_*}
+ &=-\mathbf j_s\cdot\delta\mathbf A_{\rm em},\\
+ \mathbf j_s
+ &=\frac{q_*}{m_*}\operatorname{Re}(\bar\psi\mathbf D\psi)
+ =\frac{q_*\hbar}{m_*}\operatorname{Im}(\bar\psi\nabla\psi)
+   -\frac{q_*^2}{m_*}|\psi|^2\mathbf A_{\rm em}.
+ \label{gl:current}
+\end{align}
+磁场能的体变分为
+$\mu_0^{-1}\nabla\times\mathbf B\cdot\delta\mathbf A_{\rm em}$。
+在外场局部无旋的区域，Euler--Lagrange 方程恰是静态 Amp\`ere 定律
+\begin{equation}
+ \nabla\times\mathbf B=\mu_0\mathbf j_s.
+ \label{gl:ampere}
+\end{equation}
+因此 GL 理论并未替换 Maxwell 方程；它给出了产生电流的凝聚态自由度，以及电流与相位、磁矢势之间的本构关系。
+
+在 $\psi\ne0$ 处写 $\psi=f e^{\mathrm i\varphi}$，则
+\begin{align}
+ |\mathbf D\psi|^2
+ &=\hbar^2|\nabla f|^2+
+    f^2|\hbar\nabla\varphi-q_*\mathbf A_{\rm em}|^2,\\
+ \mathbf j_s&=\frac{q_*}{m_*}f^2
+   (\hbar\nabla\varphi-q_*\mathbf A_{\rm em}).
+ \label{gl:phase-current}
+\end{align}
+相位本身依赖规范，但括号中的组合及 $\mathbf j_s$ 都是规范不变的。这一点在把场能量化为点配置能量时很重要：不能通过令相位处处为零而删除涡旋的绕数。
+
+\subsection{相干长度、穿透深度和 GL 参数}
+
+无场、无空间变化时，势能的极小振幅为
+\begin{equation}
+ \psi_0^2=\frac{|\alpha_{\rm GL}|}{\beta_{\rm GL}},
+ \qquad
+ \alpha_{\rm GL}|\psi|^2+\frac{\beta_{\rm GL}}2|\psi|^4
+ =\frac{\beta_{\rm GL}}2(|\psi|^2-\psi_0^2)^2
+   -\frac{\alpha_{\rm GL}^2}{2\beta_{\rm GL}}.
+ \label{gl:potential-square}
+\end{equation}
+比较梯度能和凝聚能，定义
+\begin{equation}
+ \xi_{\rm coh}^2=\frac{\hbar^2}{2m_*|\alpha_{\rm GL}|},
+ \qquad
+ \lambda_{\rm L}^2=\frac{m_*}{\mu_0q_*^2\psi_0^2},
+ \qquad
+ \kappa_{\rm GL}=\frac{\lambda_{\rm L}}{\xi_{\rm coh}}.
+ \label{gl:lengths}
+\end{equation}
+$\xi_{\rm coh}$ 给出振幅从受抑制状态恢复的特征尺度；按此标准定义，围绕 $f=\psi_0$ 的小振幅偏差的指数衰减长度为 $\xi_{\rm coh}/\sqrt2$。$\lambda_{\rm L}$ 将在下面给出磁场的屏蔽长度。两者都是长度，而 $\kappa_{\rm GL}$ 无量纲。对于简单 Cooper 对，可取 $q_*=2e$；$m_*$ 和 $\psi_0$ 的有效归一化必须配套使用。
+
+在局域、各向同性的单分量 GL 模型中，$\kappa_{\rm GL}=1/\sqrt2$ 是 I 型与 II 型的分界。这里需要的是强 II 型区间 $\kappa_{\rm GL}\gg1$，即核尺度远小于磁屏蔽尺度。这个材料参数条件本身并不意味着任意外场下都存在分离良好的涡旋核；核是否重叠还要与涡旋间距比较。
+
+\section{涡旋、通量量子与 London 点源方程}
+\label{gl:london}
+
+\subsection{涡旋中心为什么成为二维的点}
+
+取沿 $z$ 方向的直涡旋。横截面上若闭合曲线 $\gamma$ 围住一个孤立零点，且曲线上 $\psi\ne0$，单值性要求
+\begin{equation}
+ \frac1{2\pi}\oint_\gamma\nabla\varphi\cdot\dd\boldsymbol\ell
+ =n\in\Z.
+ \label{gl:winding}
+\end{equation}
+这就是涡旋的整数绕数。在原点附近用轴对称形式
+$\psi=\psi_0 f(r)e^{\mathrm i n\theta}$，能量有限要求 $f(0)=0$；在矢势局部不带更强奇点时，振幅方程的首项给出 $f(r)\sim c r^{|n|}$。远离核，$f$ 恢复到接近 $1$。因此横截面中一个涡旋由一个核中心 $a_i\in\R^2$ 和整数 $n_i$ 标记。
+
+在核外取 $f\simeq\psi_0$，式~\eqref{gl:phase-current} 化为
+\begin{equation}
+ \mathbf j_s=\frac1{\mu_0\lambda_{\rm L}^2}
+       \left(\frac{\hbar}{q_*}\nabla\varphi-\mathbf A_{\rm em}\right).
+ \label{gl:london-current}
+\end{equation}
+沿闭合曲线积分，得到磁通子关系
+\begin{equation}
+ \Phi_\gamma+\mu_0\lambda_{\rm L}^2
+      \oint_\gamma\mathbf j_s\cdot\dd\boldsymbol\ell
+ =n\Phi_0,
+ \qquad \Phi_0:=\frac{2\pi\hbar}{q_*}.
+ \label{gl:fluxoid}
+\end{equation}
+当曲线处超流足够小，第二项消失，围住的磁通为 $n\Phi_0$。这里 $\Phi_0$ 的单位是 weber。有限半径上严格量子化的是式~\eqref{gl:fluxoid} 中的磁通子；只保留磁通需要附加远场条件。
+
+以分布的语言，绕数条件等价于
+\begin{equation}
+ \nabla\times\nabla\varphi
+ =2\pi\sum_i n_i\delta_{a_i}\,\mathbf e_z.
+ \label{gl:phase-vorticity}
+\end{equation}
+这不是说普通光滑函数的混合偏导不对易，而是说 $\varphi$ 在穿孔平面上才有局部分支；把这些局部分支的相位梯度视为全平面的分布场时，其旋度记录了穿孔的拓扑绕数。
+
+\subsection{从 Amp\`ere 定律推导屏蔽方程}
+
+令 $\mathbf B=B(x_1,x_2)\mathbf e_z$，则
+$\mathbf j_s=\mu_0^{-1}(\partial_2B,-\partial_1B,0)$。
+对式~\eqref{gl:london-current} 取旋度并使用式~\eqref{gl:phase-vorticity}，可得
+\begin{equation}
+ \nabla\times\mathbf j_s
+ =\frac1{\mu_0\lambda_{\rm L}^2}
+     \left(\Phi_0\sum_i n_i\delta_{a_i}-B\right)\mathbf e_z.
+\end{equation}
+另一方面，$\nabla\cdot\mathbf B=0$ 和 Amp\`ere 定律给出
+$\mu_0\nabla\times\mathbf j_s=-\Delta\mathbf B$。联立得
+\begin{equation}
+ (1-\lambda_{\rm L}^2\Delta)B
+ =\Phi_0\sum_i n_i\delta_{a_i}.
+ \label{gl:london-pde}
+\end{equation}
+在没有点源的半空间内，它给出 $B\propto e^{-x/\lambda_{\rm L}}$，这正是 Meissner 屏蔽的穿透深度。
+
+在整个横截面 $\R^2$ 上取衰减边界条件。二维屏蔽算子的 Green 核满足
+\begin{equation}
+ (-\Delta+\lambda_{\rm L}^{-2})K_0(|x|/\lambda_{\rm L})
+ =2\pi\delta_0.
+ \label{gl:k0-green}
+\end{equation}
+可在 $x\ne0$ 处由径向方程
+$K_0''(s)+s^{-1}K_0'(s)-K_0(s)=0$ 验证；原点的 $2\pi$ 系数来自
+$K_0(s)\sim-\log s$ 及小圆周上的法向通量。由此
+\begin{equation}
+ B(x)=\sum_i n_i B_i(x),\qquad
+ B_i(x):=\frac{\Phi_0}{2\pi\lambda_{\rm L}^2}
+          K_0(|x-a_i|/\lambda_{\rm L}).
+ \label{gl:single-field}
+\end{equation}
+其小、大距离行为分别是
+\begin{align}
+ K_0(s)&=-\log(s/2)-\gamma_{\rm E}
+                 +O(s^2|\log s|),\qquad s\downarrow0,\\
+ K_0(s)&=\sqrt{\frac\pi{2s}}e^{-s}(1+O(s^{-1})),
+                 \qquad s\to\infty.
+ \label{gl:k0-asymptotic}
+\end{align}
+第一式说明近场是二维对数作用，第二式说明远场被磁屏蔽截断。对式~\eqref{gl:london-pde} 积分，也可直接验证单个正涡旋有总磁通 $\int_{\R^2}B_i\,\dd^2x=\Phi_0$。本章使用的 Bessel 函数约定和积分表示见 \cite{dlmf}。
+
+\section{从场能量算出 London 两体能与自能}
+\label{gl:pair-energy}
+
+本节保留自能扣除的每个系数。它展示如何把二次场能转成点源间的 Green 相互作用；后面定义无屏蔽重整化能量 $W$ 时，还需要另加均匀背景和热力学极限。
+
+\subsection{场能的二次型}
+
+在 London 近似中，核外的动力学能密度为
+\begin{equation}
+ \frac{\psi_0^2}{2m_*}|\hbar\nabla\varphi-q_*\mathbf A_{\rm em}|^2
+ =\frac{m_*}{2q_*^2\psi_0^2}|\mathbf j_s|^2
+ =\frac{\mu_0\lambda_{\rm L}^2}{2}|\mathbf j_s|^2.
+\end{equation}
+代入 Amp\`ere 定律，得到每单位 $z$ 长度的核外能量
+\begin{equation}
+ F_{\rm L}[B]=\frac1{2\mu_0}\int_{\R^2}
+                 \left(B^2+\lambda_{\rm L}^2|\nabla B|^2\right)\dd^2x.
+ \label{gl:london-field-energy}
+\end{equation}
+点源使这个积分在核中心发散，所以式~\eqref{gl:london-field-energy} 目前是需要截断的表达式。先处理不同点之间的交叉项，再处理对角自能。
+
+\subsection{非对角交叉项的精确系数}
+
+设 $a_i\ne a_j$，用式~\eqref{gl:single-field} 中的单涡旋场，定义
+\begin{equation}
+ Q_{ij}:=\int_{\R^2}\left(B_iB_j+
+                     \lambda_{\rm L}^2\nabla B_i\cdot\nabla B_j\right)\dd^2x.
+\end{equation}
+这个交叉积分在两个核处可积：其中一场的梯度至多为 $1/r$，另一场在该核附近光滑。无穷远处的边界项因指数衰减而消失。分布积分分部给出
+\begin{align}
+ Q_{ij}
+ &=\int_{\R^2}B_i(1-\lambda_{\rm L}^2\Delta)B_j\,\dd^2x\\
+ &=\Phi_0 B_i(a_j)
+ =\frac{\Phi_0^2}{2\pi\lambda_{\rm L}^2}
+          K_0(|a_i-a_j|/\lambda_{\rm L}).
+ \label{gl:qij}
+\end{align}
+把 $B=\sum_i n_iB_i$ 代入二次型，非对角项出现两次，故物理的无序点对能为
+\begin{equation}
+ F_{\rm pair}
+ =C_{\rm L}\sum_{i<j}n_i n_j K_0(|a_i-a_j|/\lambda_{\rm L}),
+ \qquad C_{\rm L}:=\frac{\Phi_0^2}{2\pi\mu_0\lambda_{\rm L}^2}.
+ \label{gl:london-pair-coefficient}
+\end{equation}
+$C_{\rm L}$ 的单位是能量每长度。同号涡旋的交叉能为正且随距离下降，因而相互排斥；异号涡旋相互吸引。后续三角格子问题固定同号、单位绕数 $n_i=1$。允许任意正负电荷、任意绕数会改变优化问题。
+
+\subsection{挖去小圆盘：自能发散来自哪里}
+
+先只取一个单位涡旋并将中心移至原点。令 $\eta>0$ 是物理长度截断，$D_\eta=\R^2\setminus B_\eta(0)$。因为点源已被挖去，$B_1$ 在 $D_\eta$ 上满足齐次方程。Green 恒等式给出
+\begin{align}
+ 2\mu_0F_{\rm self}(\eta)
+ &=\int_{D_\eta}(B_1^2+\lambda_{\rm L}^2|\nabla B_1|^2)\dd^2x\\
+ &=\lambda_{\rm L}^2\int_{\partial D_\eta}
+                         B_1\partial_nB_1\,\dd s\\
+ &=2\pi\lambda_{\rm L}^2\eta B_1(\eta)(-B_1'(\eta)).
+ \label{gl:self-boundary}
+\end{align}
+这里内边界的外法向为 $-\mathbf e_r$；这个负号决定自能发散是正的。
+用 $K_0'=-K_1$，设 $z=\eta/\lambda_{\rm L}$，可得完整的核外表达式
+\begin{equation}
+ F_{\rm self}(\eta)
+ =\frac{\Phi_0^2}{4\pi\mu_0\lambda_{\rm L}^2}
+          zK_0(z)K_1(z).
+ \label{gl:self-exact}
+\end{equation}
+再用 $zK_1(z)\to1$ 和式~\eqref{gl:k0-asymptotic}，得
+\begin{equation}
+ F_{\rm self}(\eta)
+ =\frac{C_{\rm L}}2
+       \left[\log\frac{\lambda_{\rm L}}{\eta}
+                   +\log2-\gamma_{\rm E}\right]+o(1).
+ \label{gl:self-divergence}
+\end{equation}
+发散由 $|\nabla B_1|\sim\Phi_0/(2\pi\lambda_{\rm L}^2r)$ 引起：二维面积元 $2\pi r\dd r$ 把平方梯度的 $r^{-2}$ 变成 $\dd r/r$。磁场平方本身的 $\log^2 r$ 在原点可积。
+
+对于固定的 $N$ 个彼此分离的同号单位绕数核，同时挖去半径 $\eta$ 的圆盘，则
+\begin{align}
+ F_{\rm L}^{(\eta)}
+ &=N\frac{C_{\rm L}}2\log\frac{\lambda_{\rm L}}\eta
+  +N\frac{C_{\rm L}}2(\log2-\gamma_{\rm E})\\
+ &\quad+C_{\rm L}\sum_{i<j}K_0(|a_i-a_j|/\lambda_{\rm L})+o(1).
+ \label{gl:screened-renormalized}
+\end{align}
+极限 $\eta\downarrow0$ 在这里先于任何 $N\to\infty$；$o(1)$ 的控制使用最小核间距为正。因此，减去式~\eqref{gl:screened-renormalized} 中的首个发散项后，极限存在。这是屏蔽 London 点源模型中的一种自能扣除约定。若改用别的参考长度，有限部分会按每个涡旋改变一个常数，点位置间的能量差不变。
+
+真实 GL 模型不会让 $\eta$ 走到零后保留无限自能：在 $r\sim\xi_{\rm coh}$ 处，$|\psi|$ 下降，London 近似失效。匹配核内 GL 解与核外解，得到单位绕数涡旋的线能标度
+\begin{equation}
+ \epsilon_v=\frac{\Phi_0^2}{4\pi\mu_0\lambda_{\rm L}^2}
+           \left[\log\kappa_{\rm GL}+O(1)\right].
+ \label{gl:core-match}
+\end{equation}
+$O(1)$ 包括核内凝聚能损失和匹配常数，不能仅从 $K_0$ 的对数奇点确定。把 $\eta$ 直接替换为 $\xi_{\rm coh}$ 能给对数主项，不能据此宣称完整核能已被推导出来。
+
+这个有限常数也有明确的计算问题，而不是任意的修正项。取单位涡旋的径向变量
+\begin{equation}
+ \psi=\psi_0 f(s)e^{\mathrm i\theta},\qquad
+ (\mathbf A_{\rm em})_\theta=\frac{\hbar}{q_*r}a(s),
+ \qquad s=r/\xi_{\rm coh}.
+\end{equation}
+此处 $a(s)$ 是径向标量轮廓，不是后文无量纲磁矢势 $\mathbf a$。相对于均匀超导态，径向 GL 线能为
+\begin{equation}
+ F_v=\frac{C_{\rm L}}2\int_0^\infty
+ \left\{s(f')^2+\frac{f^2(1-a)^2}s
+       +\frac s2(1-f^2)^2+\frac{\kappa_{\rm GL}^2(a')^2}s\right\}\dd s.
+ \label{gl:radial-gl-energy}
+\end{equation}
+系数 $C_{\rm L}/2=\pi\hbar^2\psi_0^2/m_*$；各项依次是振幅梯度、相位流、凝聚能损失与磁场能。边界条件为
+$f(0)=a(0)=0$、$f(\infty)=a(\infty)=1$。对两个轮廓变分，得到
+\begin{align}
+ f''+\frac{f'}s-\frac{f(1-a)^2}{s^2}+f(1-f^2)&=0,\\
+ \kappa_{\rm GL}^2\left(a''-\frac{a'}s\right)+f^2(1-a)&=0.
+ \label{gl:radial-gl-ode}
+\end{align}
+这组方程可供后续直接数值求核能。强 II 型极限下，核尺度 $s=O(1)$ 内有 $a\simeq0$，首阶振幅 $f_0$ 满足
+\begin{equation}
+ f_0''+\frac{f_0'}s-\frac{f_0}{s^2}+f_0(1-f_0^2)=0,
+ \qquad f_0(0)=0,\quad f_0(\infty)=1.
+ \label{gl:core-profile}
+\end{equation}
+其大 $s$ 展开为 $f_0(s)=1-1/(2s^2)+O(s^{-4})$，因此可以定义收敛的有限部分
+\begin{equation}
+ c_{\rm core}:=\lim_{T\to\infty}
+ \left[\int_0^T\left\{s(f_0')^2+\frac{f_0^2}s
+             +\frac s2(1-f_0^2)^2\right\}\dd s-\log T\right].
+ \label{gl:core-constant}
+\end{equation}
+在原点，$f_0=O(s)$ 保证积分有限；在无穷远，唯一的 $1/s$ 主项正由 $\log T$ 扣除，其余项可积。
+
+为看清匹配长度如何消失，取 $\xi_{\rm coh}\ll R\ll\lambda_{\rm L}$。核内区域 $r<R$ 的首阶能量为
+\begin{equation}
+ F_{\rm in}(R)=\frac{C_{\rm L}}2
+             \left[\log\frac R{\xi_{\rm coh}}+c_{\rm core}+o(1)\right],
+\end{equation}
+而核外 London 解给出
+\begin{equation}
+ F_{\rm out}(R)=\frac{C_{\rm L}}2
+             \left[\log\frac{\lambda_{\rm L}}R
+                         +\log2-\gamma_{\rm E}+o(1)\right].
+\end{equation}
+在 $\kappa_{\rm GL}\to\infty$、$R/\xi_{\rm coh}\to\infty$、$R/\lambda_{\rm L}\to0$ 的匹配区间中，两式相加消去任意中间长度 $R$，形式渐近式为
+\begin{equation}
+ \epsilon_v=\frac{C_{\rm L}}2
+       \left[\log\kappa_{\rm GL}+c_{\rm core}
+                             +\log2-\gamma_{\rm E}+o(1)\right].
+ \label{gl:core-match-finite}
+\end{equation}
+这里展示的是径向孤立涡旋的匹配渐近展开。若要把 $o(1)$ 用于多涡旋定量稳定性，还须对轮廓近似及其随核间距的依赖给出统一误差界；本章并未把这一步当作已证明的多体估计。
+
+\subsection{固定外场、固定涡旋数与边界项}
+
+对孤立直涡旋，增加一个单位磁通带来的 Gibbs 磁功是 $-H_{\rm ext}\Phi_0$。在无退磁的体材料近似下，将它与式~\eqref{gl:core-match} 平衡，给出
+\begin{equation}
+ H_{c1}\simeq\frac{\Phi_0}{4\pi\mu_0\lambda_{\rm L}^2}
+                   [\log\kappa_{\rm GL}+O(1)].
+ \label{gl:hc1-physical}
+\end{equation}
+这是首个涡旋进入的能量估算；有限样品的几何和边界势垒需要另作分析。
+
+上临界场可从另一端理解。对正常态 $\psi=0$ 线性化式~\eqref{gl:first}，取均匀体磁场 $B>0$；横向算子 $\mathbf D^2/(2m_*)$ 的最低 Landau 能为 $\hbar q_*B/(2m_*)$。正常态出现超导不稳定性的阈值满足
+\begin{equation}
+ \frac{\hbar q_*B_{c2}}{2m_*}=|\alpha_{\rm GL}|,
+ \qquad B_{c2}=\frac{\Phi_0}{2\pi\xi_{\rm coh}^2}.
+ \label{gl:bc2}
+\end{equation}
+在这里的体模型中 $\mu_0H_{c2}\simeq B_{c2}$。这一推导针对体超导消失的阈值；表面超导可有不同阈值。在 $B\sim B_{c2}$ 时，$\rho_{\rm phys}\Phi_0\sim B$ 给出核间距与 $\xi_{\rm coh}$ 同阶，正是固定振幅 London 近似失效的区间。
+
+当 $N$ 已固定且核不重叠时，$N\epsilon_v$ 与均匀外场给出的总磁功在所述体模型中不随点位置变化。此时比较排列可以保留式~\eqref{gl:london-pair-coefficient}。若 $N$ 也待优化，必须把这些项放回去。有限样品还会有 Meissner 背景和边界 Green 函数的修正；它们通常不能用一项与位置无关的常数代替。无穷周期系统也不能直接把总能量当作有限数，应先取每点能或每面积能。
+
+\section{统一 SI、数学 GL 与密度一的点配置约定}
+\label{gl:dictionary}
+
+\subsection{SI 量到数学 GL 泛函的精确字典}
+
+为衔接数学文献，暂以 $r$ 表示物理横截面坐标，并令
+\begin{equation}
+ x=\frac r{\lambda_{\rm L}},\quad
+ u(x)=\frac{\psi(r)}{\psi_0},\quad
+ \mathbf a(x)=\frac{q_*\lambda_{\rm L}}\hbar\mathbf A_{\rm em}(r),
+ \quad\varepsilon=\frac{\xi_{\rm coh}}{\lambda_{\rm L}}.
+ \label{gl:nondimensional-map}
+\end{equation}
+于是
+\begin{equation}
+ h=\operatorname{curl}_x\mathbf a
+     =\frac{q_*\lambda_{\rm L}^2}\hbar B,
+ \qquad
+ h_{\rm ex}=\frac{q_*\lambda_{\rm L}^2}\hbar\mu_0H_{\rm ext}.
+\end{equation}
+减去均匀凝聚态常数和外场常数，以每单位长度能标
+$E_*:=\hbar^2\psi_0^2/m_*$ 归一化，可逐项得到
+\begin{equation}
+ \frac{\mathcal G}{E_*}
+ =G_\varepsilon(u,\mathbf a)
+ :=\frac12\int_{\Omega}
+  \left\{|(\nabla-\mathrm i\mathbf a)u|^2
+      +|h-h_{\rm ex}|^2
+      +\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd^2x.
+ \label{gl:math-functional}
+\end{equation}
+例如磁场项的系数是
+$\hbar^2/(2\mu_0q_*^2\lambda_{\rm L}^2)=E_*/2$；势能项的系数是
+$|\alpha_{\rm GL}|\psi_0^2\lambda_{\rm L}^2/2=E_*/(4\varepsilon^2)$。
+因此 $\varepsilon=\kappa_{\rm GL}^{-1}$ 的确成立，但前提是采用本节的长度和场强约定。式~\eqref{gl:math-functional} 是后续采用的 \cite{ss2012,serfaty2015} 型数学 GL 归一化；它的 $h$ 无量纲，不能再直接按 tesla 解释。
+由式~\eqref{gl:bc2}，同一约定下的上临界场尺度为 $h_{c2}=\varepsilon^{-2}$。
+
+\subsection{从物理密度到单位密度}
+
+回到物理横截面坐标 $r$，设同号单位涡旋的平均数密度为 $\rho_{\rm phys}$，单位 $\mathrm m^{-2}$。典型间距为 $\ell_\rho=\rho_{\rm phys}^{-1/2}$，而平均磁感应强度满足 $\bar B\simeq\rho_{\rm phys}\Phi_0$。令
+\begin{equation}
+ y=\sqrt{\rho_{\rm phys}}\,r,\qquad
+ C=\{y_i=\sqrt{\rho_{\rm phys}}\,a_i\},\qquad
+ L:=\lambda_{\rm L}\sqrt{\rho_{\rm phys}}.
+ \label{gl:unit-density}
+\end{equation}
+新配置 $C$ 的密度为 $1$，其无量纲 London 核为
+\begin{equation}
+ V_L(|y_i-y_j|)=K_0(|y_i-y_j|/L).
+\end{equation}
+在核不重叠的条件 $\xi_{\rm coh}\sqrt{\rho_{\rm phys}}\ll1$ 下，物理每涡旋的排列能与本讲义采用的有序点对能 $E_{V_L}$ 满足
+\begin{equation}
+ \frac{F_{\rm pair}}N
+ =\frac{C_{\rm L}}2\,\frac1N
+       \sum_{i\ne j}V_L(|y_i-y_j|)
+ \longrightarrow\frac{C_{\rm L}}2 E_{V_L}(C),
+ \label{gl:ordered-energy-map}
+\end{equation}
+在存在热力学极限时取通常极限；只有下极限时按后文的窗口定义读取。相应物理能量亏损也是数学有序点对亏损的 $C_{\rm L}/2$ 倍。
+式~\eqref{gl:math-functional} 的 $x=r/\lambda_{\rm L}$ 与式~\eqref{gl:unit-density} 的密度一坐标是两个不同缩放，关系为 $y=Lx$。后续在局部密度缓慢变化的 GL 样品中，还须选定观察点和该处密度，才能使用这个单位密度字典。
+
+\subsection{结构因子与实验强度的接口}
+
+对 $N$ 个物理中心，取 Fourier 约定 $e^{-\mathrm i\mathbf k\cdot r}$，有
+\begin{equation}
+ \widetilde B(\mathbf k)
+ =\frac{\Phi_0}{1+\lambda_{\rm L}^2|\mathbf k|^2}
+       \sum_{i=1}^N e^{-\mathrm i\mathbf k\cdot a_i}.
+ \label{gl:form-factor}
+\end{equation}
+所以理想 London 场的相干散射强度包含
+$\Phi_0^2(1+\lambda_{\rm L}^2|\mathbf k|^2)^{-2}$ 的形状因子，再乘点中心的结构因子。核修正、实验分辨率和样品几何均可进一步改变信号。若数学 Fourier 变换采用 $e^{-2\pi\mathrm i y\cdot\boldsymbol\xi}$，则
+\begin{equation}
+ \mathbf k=2\pi\sqrt{\rho_{\rm phys}}\,\boldsymbol\xi.
+ \label{gl:frequency-map}
+\end{equation}
+因此倒格子壳层的数学半径必须先乘 $2\pi\sqrt{\rho_{\rm phys}}$ 才能与以逆长度标定的散射波矢比较。局部取向不同的晶粒会贡献旋转后的 Bragg 点；径向平均给出壳层信息，并不自动要求二维探测器上的角向强度均匀。
+
+\subsection{本章推导的适用范围}
+
+本章的两体核来自局域体 London 模型、平行直涡旋、核外近似和固定平均密度。它允许 $\xi_{\rm coh}\ll\ell_\rho\ll\lambda_{\rm L}$ 的强 II 型多尺度区间，但不覆盖核大量重叠的 $H_{c2}$ 邻域。在薄膜厚度远小于 $\lambda_{\rm L}$ 且电磁场主要延伸到外部空间时，Pearl 长度及非局域电磁核必须重新导出。由 $K_0$ 得到的普适最优性和稳定性推论，也必须随模型核的改变重新检查。
+
+无屏蔽的二维 $-\log r$ 能量还需要均匀中和背景。不能直接在式~\eqref{gl:london-pair-coefficient} 中令 $\lambda_{\rm L}\to\infty$ 而忽略随系统大小增长的常数：自能、平均场能和热力学极限会同时参与。接下来的重整化推导正是为逐项处理这些问题而设置的。

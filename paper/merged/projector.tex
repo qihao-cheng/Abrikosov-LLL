@@ -1,0 +1,77 @@
+\subsection{The reproducing projection and a uniform cutoff estimate}
+
+The kernel and its absolute value are
+\begin{equation}\label{eq:kernel}
+ K(z,w)=e^{-\pi(|z|^2+|w|^2)/2+\pi z\bar w},\qquad
+ |K(z,w)|=e^{-\pi|z-w|^2/2}.
+\end{equation}
+Write $\Pi v(z)=\int_\C K(z,w)v(w)\,d^2w$ for bounded sections.
+This is an absolutely convergent integral; periodic LLL states are
+not being regarded as elements of $L^2(\C)$.
+
+\begin{proposition}[Reproduction and the torus projection]\label{prop:projector}
+If $H$ is entire and $|H(w)|\le C e^{\pi|w|^2/2+C_1|w|}$, then
+\begin{equation}\label{eq:reproduce}
+ \int_\C e^{-\pi|w|^2+\pi\zeta\bar w}H(w)\,d^2w=H(\zeta).
+\end{equation}
+On sections with any fixed compatible torus phases, $\Pi$ is the
+orthogonal projection onto $\LLL_{\Lambda,\tau}$.
+\end{proposition}
+\begin{proof}
+For $0<r<1$, $H(rw)$ belongs to the usual Gaussian Fock space.
+The reproducing identity there follows by expanding in the orthogonal
+monomials, whose squared norms for weight $e^{-\pi|w|^2}$ are $n!/\pi^n$.
+The integrands are dominated, uniformly in $r$, by
+$C e^{-\pi|w|^2/2+(C_1+\pi|\zeta|)|w|}$.
+Dominated convergence proves \eqref{eq:reproduce}. A torus LLL state
+has bounded modulus, so this identity gives $\Pi u=u$.
+
+If $u(z+\lambda)=s_\lambda(z)u(z)$ denotes the prescribed multiplier,
+folding over a cell gives
+\[
+ K_Q(z,w)=\sum_{\lambda\in\Lambda}K(z,w+\lambda)s_\lambda(w).
+\]
+The sum and its derivatives converge locally uniformly by Gaussian
+decay. Direct substitution into \eqref{eq:kernel} gives
+\[
+ K(z+\lambda,w+\lambda)
+ =s_\lambda(z)\overline{s_\lambda(w)}K(z,w),\qquad
+ s_{-\lambda}(z)=\overline{s_\lambda(z-\lambda)}.
+\]
+Consequently a summand in $K_Q(z,w)$ equals
+$\overline{K(w,z-\lambda)s_{-\lambda}(z)}$; reindexing proves
+$K_Q(z,w)=\overline{K_Q(w,z)}$.
+The folded operator is self-adjoint on cell $L^2$. Its range lies in
+the LLL with the original phases, by the kernel equation and covariance.
+Reproduction on that range completes the proof.
+\end{proof}
+
+\begin{lemma}[Uniform projection error]\label{lem:projection-error}
+For a smooth magnetic-periodic section $v$, on any integer-flux cell,
+\begin{equation}\label{eq:projection-error}
+ v(z)-\Pi v(z)=\frac1\pi\int_\C
+       \frac{K(z,w)}{z-w}(\DD v)(w)\,d^2w,
+ \qquad
+ \|v-\Pi v\|_{L^4(Q)}\le\sqrt2\|\DD v\|_{L^4(Q)}.
+\end{equation}
+The constant is independent of the lattice and boundary phases.
+\end{lemma}
+\begin{proof}
+The identities
+$\partial_{\bar w}(z-w)^{-1}=-\pi\delta_z$ and
+$\partial_{\bar w}K=(\pi z-\pi w/2)K$
+give the first formula by integration by parts: the point mass yields
+$v(z)$, and the remaining integrand is $-K(z,w)v(w)$.
+One may first insert a smooth cutoff on $B_{2M}$, equal to one on
+$B_M$. Its error tends to zero by Gaussian decay.
+Here $v$ and $\DD v$ are bounded in modulus, while
+$|\partial_{\bar w}v|\le C(1+|w|)$, so all limits are justified;
+the singularity $|z-w|^{-1}$ is locally integrable.
+Taking absolute values bounds the error by $H*|\DD v|$, where
+\[
+ H(x)=\frac{e^{-\pi|x|^2/2}}{\pi|x|},\qquad
+ \|H\|_1=2\int_0^\infty e^{-\pi r^2/2}\,dr=\sqrt2.
+\]
+Periodization preserves this integral on the torus. Young's inequality
+then gives the stated $L^4$ estimate with ordinary cell area measure.
+\end{proof}

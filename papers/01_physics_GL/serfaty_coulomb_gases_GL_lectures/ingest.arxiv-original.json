@@ -1,0 +1,15 @@
+{
+  "title": "Coulomb Gases and Ginzburg-Landau Vortices",
+  "authors": [
+    "Sylvia Serfaty"
+  ],
+  "year": "2014",
+  "source": "arxiv",
+  "arxiv": "1403.6860",
+  "arxiv_url": "https://arxiv.org/abs/1403.6860",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

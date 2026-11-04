@@ -1,0 +1,19 @@
+{
+  "title": "Local laws and rigidity for Coulomb gases at any temperature",
+  "authors": [
+    "Scott Armstrong",
+    "Sylvia Serfaty"
+  ],
+  "year": "2019",
+  "journal": "The Annals of Probability",
+  "publisher_url": "https://doi.org/10.1214/20-aop1445",
+  "source": "arxiv",
+  "arxiv": "1906.09848",
+  "arxiv_url": "https://arxiv.org/abs/1906.09848",
+  "doi": "10.1214/20-aop1445",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

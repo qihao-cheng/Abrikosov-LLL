@@ -1,0 +1,67 @@
+                                     A NOTE ON ENERGY MINIMIZATION                                              13
+
+                                         πα                                                 π
+By the change of variable x = e− 3 , this reduces to showing for all x ∈ (0, e− 3 ]
+                                                                                     
+                      22002 3 2                    2
+                                                                                110002
+            0 > 1 + 11000  x    − 1 − 2x2 = 22002
+                                              110002 x2
+                                                         x4
+                                                            + 2 · 11000
+                                                                  22002 x − 2 · 220022 .
+
+Note that the quartic function in brackets is strictly monotonically increasing on the interval
+       π
+(0, e− 3 ] ⊆ (0, 0.4), so that we can estimate as follows:
+                                     2                                       2
+        x4 + 2 · 22002
+                 11000
+                       x − 2 · 11000       4      11000             11000       4
+                               220022 ≤ 0.4 + 2 · 22002 · 0.4 − 2 · 220022 < 0.4 + 0.4 − 0.5 < 0.
+This proves the claim for α ≥ 1. Since all lattices of unit density in R2 are symplectic and as
+2-dimensional Gaussians are eigenfunctions of the symplectic Fourier transform (cf. [13, Sec. 2.2]),
+the case α < 1 follows by the symplectic Poisson summation formula. Combining the cases then
+gives the full result for all α > 0.                                                              
+
+                                                 References
+ [1] A. Baernstein II. A minimum problem for heat kernels of flat tori. In Extremal Riemann surfaces (San Fran-
+     cisco, CA, 1995), volume 201 of Contemporary Mathematics, page 227–243. American Mathematical Society,
+     Providence, RI, 1997.
+ [2] S. N. Bernstein. Sur les fonctions absolument monotones. Acta Mathematica, 52:1–66, 1928.
+ [3] J. M. Borwein and P. B. Borwein. A Cubic Counterpart of Jacobi’s Identity and the AGM. Transactions of
+     the American Mathematical Society, 332(2):691–701, 1991.
+ [4] L. Bétermin and M. Faulhuber. Maximal theta functions – Universal optimality of the hexagonal lattice for
+     Madelung-like lattice energies. Journal d’Analyse Mathématique, 149:307–341, 2023.
+ [5] L. Bétermin, M. Faulhuber, and S. Steinerberger. A variational principle for Gaussian lattice sums. arXiv
+     preprint, 2110.06008, 2021.
+ [6] L. Bétermin and M. Petrache. Dimension reduction techniques for the minimization of theta functions on
+     lattices. Journal of Mathematical Physics, 58:071902, 2017.
+ [7] H. Cohn and A. Kumar. Universally optimal distribution of points on spheres. Journal of the American
+     Mathematical Society, 20(1):99–148, 2007.
+ [8] H. Cohn, A. Kumar, S. D. Miller, D. Radchenko, and M. S. Viazovska. Universal optimality of E8 and Leech
+     lattices and interpolation formulas. Annals of Mathematics, 196(3):983–1082, 2022.
+ [9] H. Cohn, A. Kumar, and A. Schuermann. Ground states and formal duality relations in the Gaussian core
+     model. Physical Review E, 80:061116, 2009.
+[10] J. H. Conway and N. J. A. Sloane. Sphere Packings, Lattices and Groups, volume 290 of Grundlehren der
+     Mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]. Springer-Verlag, New
+     York, 3. edition, 1998.
+[11] R. Coulangeon and A. Schürmann. Energy minimization, periodic sets and spherical designs. International
+     Mathematics Research Notices, 4:829–848, 2012.
+[12] R. Coulangeon and A. Schürmann. Erratum: Energy Minimization, Periodic Sets, and Spherical Designs.
+     International Mathematics Research Notices, 4:3198–3200, 2022.
+[13] M. Faulhuber. A short note on the frame set of odd functions. Bulletin of the Australian Mathematical Society,
+     98:481–493, 2018.
+[14] M. Faulhuber, A. Gumber, and I. Shafkulovska. The AGM of Gauss, Ramanujan’s corresponding theory, and
+     spectral bounds of self-adjoint operators. arXiv preprint, 2022.
+[15] M. Faulhuber and S. Steinerberger. Optimal Gabor frame bounds for separable lattices and estimates for Jacobi
+     theta functions. Journal of Mathematical Analysis and Applications, 445(1):407–422, 2017.
+[16] A. J. E. M. Janssen. Some Weyl-Heisenberg frame bound calculations. Indagationes Mathematicae, 7(2):
+     165–183, 1996.
+[17] H. L. Montgomery. Minimal theta functions. Glasgow Mathematical Journal, 30:75–85, 1988.
+[18] E. Stein and R. Shakarchi. Complex Analysis. Princeton University Press, 2003.
+[19] E. T. Whittaker and G. N. Watson. A Course of Modern Analysis. Cambridge University Press, reprinted
+     edition, 1969.
+[20] D. V. Widder. The Laplace Transform. Princeton University Press, 1941.
+[21] Wolfram Research, Inc., Champaign, IL. Mathematica, Version 12–13, 2019–2021.
+

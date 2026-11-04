@@ -1,0 +1,61 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={从 Ginzburg--Landau 涡旋到三角格子的能量稳定性},pdfauthor={研究项目工作讲义}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\covol}{covol}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{assumption}[theorem]{假设}
+\newtheorem{example}[theorem]{例}
+\newtheorem{convention}[theorem]{约定}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+\renewcommand{\proofname}{证明}
+\title{从 Ginzburg--Landau 涡旋到三角格子的能量稳定性\\[0.4em]\large 模型、重整化、Fourier 方法与后续研究接口}
+\author{项目工作讲义}
+\date{2026 年 11 月 3 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本讲义面向熟悉 Maxwell 方程和基本量子场论、尚未学习超导 Ginzburg--Landau 理论的读者。目标是把超导序参量的场论、涡旋中心的有效点相互作用、二维 Coulomb 重整化能量、三角格子的 Gaussian 普适最优性和定量稳定性放进同一套记号中。正文推导 GL 变分方程、London 屏蔽核与能量系数，展开点源自能扣除、背景中和、周期 Green 函数和热核表示，再证明 Fourier 线性规划界及其能量亏损估计。对必须调用的深层论文结果，明确列出输入、适用范围和证明边界；对项目草稿中的几何与衍射结果，保留待独立审查的状态。最后给出供后续研究使用的依赖关系、任务清单和可检查的交付标准。
+\end{abstract}
+\tableofcontents
+\newpage
+\input{sections/00_scope_notation}
+\input{sections/01_gl_london}
+\input{sections/02_renormalized_bridge}
+\input{sections/03_fourier_stability}
+\input{sections/04_research_handoff}
+\begin{thebibliography}{99}
+\bibitem{ss2012} E. Sandier and S. Serfaty, \emph{From the Ginzburg--Landau model to vortex lattice problems}, Communications in Mathematical Physics \textbf{313} (2012), 635--743. \url{https://arxiv.org/abs/1011.4617}. 重点：重整化能量的定义、周期逼近和 GL 次阶极限。
+\bibitem{ps2019} M. Petrache and S. Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proceedings of the American Mathematical Society \textbf{148} (2020), 3047--3057. \url{https://arxiv.org/abs/1908.09714}. 重点：周期热核表示与普适最优性到重整化最小值的桥梁。
+\bibitem{ce2003} H. Cohn and N. Elkies, \emph{New upper bounds on sphere packings I}, Annals of Mathematics \textbf{157} (2003), 689--714. \url{https://arxiv.org/abs/math/0110009}.
+\bibitem{via2016} M. Viazovska, \emph{The sphere packing problem in dimension 8}, Annals of Mathematics \textbf{185} (2017), 991--1015. \url{https://arxiv.org/abs/1603.04246}.
+\bibitem{ckmrv2019} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Annals of Mathematics \textbf{196} (2022), 983--1082. \url{https://arxiv.org/abs/1902.05438}.
+\bibitem{brr2023} K. J. B\"or\"oczky, D. Radchenko and J. P. G. Ramos, \emph{A quantitative stability result for the sphere packing problem in dimensions 8 and 24}, \url{https://arxiv.org/abs/2303.07908}. 重点：以最优 Fourier 证书的非负松弛量控制距离和局部结构。
+\bibitem{atomic2026} OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, 26 September 2026, Problem 090 手稿。\href{https://github.com/openai/math/tree/4eaee87548250b2682affda7d05d947c05554bae/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026}{源仓库中冻结的手稿目录}。版本为 commit \texttt{4eaee8754825}。重点：Gaussian 辅助函数、全配置能量比较和有限证书。
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S10.32, Eq. 10.32.10, modified Bessel functions 的积分表示. \url{https://dlmf.nist.gov/10.32.E10}.
+\bibitem{aftalion2007} A. Aftalion and S. Serfaty, \emph{Lowest Landau level approach in superconductivity for the Abrikosov lattice close to $H_{c_2}$}, Selecta Mathematica \textbf{13} (2007), 183--202. 高场 LLL 问题的背景。
+\bibitem{serfaty2015} S. Serfaty, \emph{Coulomb Gases and Ginzburg--Landau Vortices}, Zurich Lectures in Advanced Mathematics, European Mathematical Society, 2015. \url{https://doi.org/10.4171/152}.
+\end{thebibliography}
+\end{document}

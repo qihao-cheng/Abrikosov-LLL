@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-11-04T08:01:24.086045+00:00",
+  "task": {
+    "file": "task.md",
+    "sha256": "55dacf4d340580a2fb7a1d7b0800dd3d22259f5ed1b4a1919cb467c8f95ba549",
+    "object": "Numerical zero displacement of a slowly modulated triangular LLL phase family",
+    "deliverables": [
+      "Runnable mpmath script",
+      "High-precision JSON root data",
+      "README with sign, range and evidence boundary"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Triangular unit-area F0 and magnetic-translation convention specified in task.md",
+      "eta=1/sqrt(2); m=8,16,32,64; theta=0,1/4,1/2,3/4",
+      "The infinite Fourier-Bessel sum is approximated by symmetric finite cutoffs",
+      "No claim of global zero-set matching or rigorous tail certification"
+    ],
+    "domain": "Complex roots near z0 in the holomorphic Bargmann representation",
+    "precision": {
+      "mode": "arbitrary",
+      "working_digits": 40,
+      "target_tolerance": "findroot tolerance 1e-30 at 40 digits; selected 60 digits at tolerance 1e-50; b cutoff20 compared with30"
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "Wolfram JacobiTheta/BesselJ/FindRoot numerical exploration"
+      ],
+      "existence_evidence": "General CAS route considered; no documentation query made because evaluator unavailable",
+      "local_availability": "unavailable",
+      "availability_evidence": "Current ALL_TOOLS discovery no Wolfram evaluator; backend inventory no local installation"
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "Sage complex arbitrary precision theta/root calculation"
+      ],
+      "existence_evidence": "General exact/numerical CAS alternative considered; not needed for this Python-native artifact",
+      "local_availability": "unavailable",
+      "availability_evidence": "backend inventory found no native sage; no other platform started"
+    },
+    "python": {
+      "candidate_implementations": [
+        "mpmath jtheta/besselj/findroot",
+        "Explicit theta Fourier series in mpmath"
+      ],
+      "existence_evidence": "Live import and Bessel evaluation passed; both theta formulas exercised by script",
+      "local_availability": "available",
+      "availability_evidence": "C:/Users/10404/anaconda3/python.exe; Python3.12.7 mpmath1.3.0; completed material run"
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "backend_version": "Python3.12.7; mpmath1.3.0",
+    "selection_reason": "Live-verified high-precision numerical exploration route; small analytic sum and requested reproducible directory",
+    "fallback_reason": "Wolfram MCP and local CAS unavailable; existing mpmath sufficient. Concrete fallback is explicit theta Fourier series in same verified library."
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "Local Windows PowerShell launching Anaconda Python",
+    "command_or_input": "C:/Users/10404/anaconda3/python.exe zero_shift.py",
+    "code_artifact": "zero_shift.py"
+  },
+  "artifacts": [
+    {
+      "path": "task.md",
+      "sha256": "55dacf4d340580a2fb7a1d7b0800dd3d22259f5ed1b4a1919cb467c8f95ba549",
+      "role": "task"
+    },
+    {
+      "path": "zero_shift.py",
+      "sha256": "692853fc2ed87181df570f9b1f5e5642cb915027a2ef14b4af0663185b396ae7",
+      "role": "code"
+    },
+    {
+      "path": "results.json",
+      "sha256": "7846cf36b300068c7d09b131fe95032a941c7f7af018cdcc4b7ee1595deba6bc",
+      "role": "result"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a7da0578b58ae8757c13ce0f655313f4933d5f9421897be44880dcfe1d9ce461",
+      "role": "documentation"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "All16 roots agree with shift=h phi-prime/(2pi)+O(m^-2). Quarter/three-quarter slices show m*shift magnitude tending to a*eta=0.75983568565; zero/half slices show m^2*shift magnitude tending near2.387. Given sign confirmed. No global matching theorem asserted.",
+    "result_artifact": "results.json"
+  },
+  "verification": {
+    "methods": [
+      "Base zero and two magnetic-translation invariants",
+      "Root residuals and derivatives for all16 primary roots",
+      "Four selected roots:40vs60 digits at fixed cutoff20",
+      "Four selected roots:cutoff20vs30 at60 digits",
+      "Direct theta Fourier series k=-12..12 compared with mpmath.jtheta at primary roots",
+      "Bessel phase sum and first moment compared with exact identities"
+    ],
+    "evidence_level": "numerical-evidence",
+    "residual_or_error": "Primary truncated-function residual<=2.39e-40; precision root difference<=5.11e-41; cutoff root difference<=3.68e-30; manual theta difference<=3.51e-41; base translation errors<=3.13e-61.",
+    "limitations": [
+      "No interval arithmetic or certified truncation bounds",
+      "Only16 prescribed local roots; no all-cell or all-parameter enumeration",
+      "Global zero assignment, rotations, translations and lattice matching not optimized",
+      "Energy deficits not recomputed; exponent obstruction requires separate analytic proof",
+      "Precision escalation and cutoff variation use same root algorithm and are not independent implementations"
+    ]
+  }
+}

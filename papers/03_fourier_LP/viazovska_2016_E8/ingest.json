@@ -1,0 +1,18 @@
+{
+  "title": "The sphere packing problem in dimension 8",
+  "authors": [
+    "Maryna Viazovska"
+  ],
+  "year": "2016",
+  "journal": "Annals of Mathematics",
+  "publisher_url": "https://doi.org/10.4007/annals.2017.185.3.7",
+  "source": "arxiv",
+  "arxiv": "1603.04246",
+  "arxiv_url": "https://arxiv.org/abs/1603.04246",
+  "doi": "10.4007/annals.2017.185.3.7",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

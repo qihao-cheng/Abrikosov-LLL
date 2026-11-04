@@ -1,0 +1,49 @@
+10                                    M. PETRACHE AND S. SERFATY
+
+
+[LS1] T. Leblé, S. Serfaty, Large Deviation Principle for Empirical Fields of Log and Riesz gases, Inventiones
+     Math. 210, No. 3, 645–757.
+[LLS] M. Lewin, E. Lieb, R. Seiringer, A floating Wigner crystal with no boundary charge fluctuations, to
+     appear in Phys. Rev. B.
+[LN] E. Lieb, H. Narnhofer, The thermodynamic limit for jellium, J. Stat. Phys. 12, No 4 (1975), 291–310.
+[Mont] H. L. Montgomery, Minimal Theta functions. Glasgow Math J. 30, (1988), No. 1, 75-85, (1988).
+[Ni] F. Nier, A propos des fonctions theta et des réseaux d?Abrikosov, Séminaire Equations aux dérivées
+     partielles (Polytechnique), (2006-2007), Talk no. 12.
+[OSP] B. Osgood, R. Phillips, P. Sarnak, Extremals of Determinants of Laplacians, J. Funct. Anal. 80 (1988),
+     148–211.
+[PRN] M. Petrache, S. Rota Nodari, Equidistribution of jellium energy for Coulomb and Riesz Interactions,
+     Constr. Approx. 47, (2018), 163-210.
+[PS] M. Petrache, S. Serfaty, Next Order Asymptotics and Renormalized Energy for Riesz Interactions, J.
+     Inst. Math. Jussieu 16 (2017) No. 3, 501–569.
+[Ra] C. Radin, The ground states for soft disks, J. Stat. Phys. 26 (1981), no. 2, 365–373.
+[Ran] R. A. Rankin, A minimum problem for the Epstein zeta function,. Proc. Glasgow Math. Assoc, 1 (1953),
+     149-158.
+[RoSt] L. Roncal, P. R. Stinga, Fractional Laplacian on the torus, Comm. Contemp. Math. 18.03 (2016),
+     1550033.
+[RNS] S. Rota Nodari, S. Serfaty, Renormalized energy equidistribution and local charge balance in 2D
+     Coulomb systems, Inter. Math. Res. Not. 11 (2015), 3035–3093.
+[RoSe] N. Rougerie, S. Serfaty, Higher Dimensional Coulomb Gases and Renormalized Energy Functionals,
+     Comm. Pure Appl. Math 69 (2016), 519–605.
+[SS1] E. Sandier, S. Serfaty, From the Ginzburg-Landau model to vortex lattice problems, Comm. Math. Phys.
+     313 (2012), 635–743.
+[SS2] E. Sandier, S. Serfaty, 2D Coulomb Gases and the Renormalized Energy, Annals of Proba, 43, no 4,
+     (2015), 2026–2083.
+[SaSt] P. Sarnak and A. Strömbergsson, Minima of Epstein’s zeta function and heights of flat tori, Invent.
+     Math. 165 (2006), no. 1, 115–151.
+[S1] S. Serfaty, Coulomb gases and Ginzburg-Landau vortices, Zurich Lectures in Advanced Mathematics, 70,
+     Eur. Math. Soc., 2015.
+[S2] S. Serfaty, Systems of points with Coulomb interactions, Proceedings International Congress of Mathe-
+     maticians, Rio de Janeiro, 2018.
+[Th] F. Theil, A proof of crystallization in two dimensions, Comm. Math. Phys. 262 (2006), no. 1, 209–236.
+[Via] M. Viazovska, The sphere packing problem in dimension 8, Ann. of Math. 185 (2) (2017), no. 3, 991–
+     1015.
+[Wi] E. P. Wigner, On the interaction of electrons in metals, Phys. Rev. 46, (1934), 1002–1011.
+
+   (M. Petrache) PUC Chile, Facultad de Matematicas, Av. Vicuna Mackenna 4860, 6904441, San-
+tiago, Chile
+   E-mail address: decostruttivismo@gmail.com
+
+  (S. Serfaty) Courant Institute of Mathematical Sciences, New York University, 251 Mercer
+St., New York, NY 10012
+  E-mail address: serfaty@cims.nyu.edu
+

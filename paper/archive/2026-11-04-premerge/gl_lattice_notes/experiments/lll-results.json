@@ -1,0 +1,141 @@
+{
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "seed": 20261103,
+  "triangular_supercells": [
+    {
+      "N": 1,
+      "weak": {
+        "value": 1.1595952669639278,
+        "min_fourier_mass": 1.0,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.1595952669639278,
+        "min_fourier_mass": 1.0,
+        "equality_residual": 0.0
+      },
+      "triangle": 1.1595952669639278
+    },
+    {
+      "N": 2,
+      "weak": {
+        "value": 1.159595266963928,
+        "min_fourier_mass": 0.0,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.159595266963928,
+        "min_fourier_mass": 0.0,
+        "equality_residual": 0.0
+      },
+      "triangle": 1.159595266963928
+    },
+    {
+      "N": 3,
+      "weak": {
+        "value": 1.1595952669639282,
+        "min_fourier_mass": -1.1102230246251565e-16,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.1595952669639282,
+        "min_fourier_mass": -1.1102230246251565e-16,
+        "equality_residual": 0.0
+      },
+      "triangle": 1.1595952669639282
+    },
+    {
+      "N": 4,
+      "weak": {
+        "value": 1.0532611147392033,
+        "min_fourier_mass": -0.5,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.1595952669639285,
+        "min_fourier_mass": -4.592425496802574e-17,
+        "equality_residual": 0.0
+      },
+      "triangle": 1.1595952669639285
+    },
+    {
+      "N": 5,
+      "weak": {
+        "value": 1.0532233222672014,
+        "min_fourier_mass": -0.4472135954999579,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.1595952669639287,
+        "min_fourier_mass": -1.3877787807814457e-16,
+        "equality_residual": 1.7763568394002505e-15
+      },
+      "triangle": 1.1595952669639287
+    },
+    {
+      "N": 8,
+      "weak": {
+        "value": 1.0531608653171525,
+        "min_fourier_mass": -0.5669417382415922,
+        "equality_residual": 0.0
+      },
+      "dual_positive": {
+        "value": 1.1595952669639285,
+        "min_fourier_mass": -3.5703414804562713e-16,
+        "equality_residual": 2.220446049250313e-16
+      },
+      "triangle": 1.1595952669639285
+    }
+  ],
+  "rectangular_pure_states": [
+    {
+      "N": 1,
+      "Weyl_beta": 1.2182656400412946,
+      "grid_48": 1.2182656400412948,
+      "grid_96": 1.2182656400412948,
+      "DFT_residual": 0.0,
+      "sum_q_residual": 0.0
+    },
+    {
+      "N": 2,
+      "Weyl_beta": 1.2559713569161872,
+      "grid_48": 1.2559713569161877,
+      "grid_96": 1.2559713569161877,
+      "DFT_residual": 1.1102230246251565e-16,
+      "sum_q_residual": 6.661338147750939e-16
+    },
+    {
+      "N": 3,
+      "Weyl_beta": 1.480119152517114,
+      "grid_48": 1.4801191525171145,
+      "grid_96": 1.4801191525171145,
+      "DFT_residual": 2.4407209027648022e-16,
+      "sum_q_residual": 8.881784197001252e-16
+    },
+    {
+      "N": 4,
+      "Weyl_beta": 1.7275586338242104,
+      "grid_48": 1.7275586338242106,
+      "grid_96": 1.7275586338242102,
+      "DFT_residual": 3.060201685278755e-16,
+      "sum_q_residual": 0.0
+    },
+    {
+      "N": 5,
+      "Weyl_beta": 1.5727752605155114,
+      "grid_48": 1.5727752605155112,
+      "grid_96": 1.572775260515511,
+      "DFT_residual": 4.446439748506844e-16,
+      "sum_q_residual": 0.0
+    },
+    {
+      "N": 8,
+      "Weyl_beta": 1.9083606458542066,
+      "grid_48": 1.908360645854207,
+      "grid_96": 1.908360645854207,
+      "DFT_residual": 8.88185195937854e-16,
+      "sum_q_residual": 8.881784197001252e-16
+    }
+  ]
+}

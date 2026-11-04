@@ -1,0 +1,63 @@
+                                             JOURNAL OF THE
+                                             AMERICAN MATHEMATICAL SOCIETY
+                                             Volume 20, Number 1, Pages 99–148
+                                             S 0894-0347(06)00546-7
+                                             Article electronically published on September 5, 2006
+
+
+
+
+                                                                UNIVERSALLY OPTIMAL DISTRIBUTION
+arXiv:math/0607446v2 [math.MG] 19 Oct 2006
+
+
+
+
+                                                                      OF POINTS ON SPHERES
+
+                                                                           HENRY COHN AND ABHINAV KUMAR
+
+
+
+
+                                                                                             Contents
+                                                1. Introduction                                                                           99
+                                                2. Background                                                                            109
+                                                2.1. Hermite interpolation                                                               109
+                                                2.2. Positive-definite kernels                                                           111
+                                                3. Orthogonal polynomials                                                                114
+                                                4. Linear programming bounds                                                             119
+                                                5. Choosing auxiliary functions                                                          121
+                                                6. Proof of the main theorem                                                             123
+                                                7. The 600-cell                                                                          126
+                                                7.1. Proof that h is positive definite                                                   127
+                                                7.2. Proof that h(t) ≤ a(t)                                                              128
+                                                7.3. Proof of uniqueness                                                                 128
+                                                8. Other compact two-point homogeneous spaces                                            129
+                                                9. The Euclidean case                                                                    135
+                                                Acknowledgements                                                                         145
+                                                Appendix A. Uniqueness of spherical codes                                                145
+                                                References                                                                               146
+
+
+
+                                                                                        1. Introduction
+                                                There are many beautiful and important configurations of points on the surface
+                                             of a sphere, ranging from familiar examples such as the vertices of an icosahedron
+                                             to more subtle cases such as the minimal vectors of the E8 or Leech lattices. Yudin,
+                                             Kolushov, and Andreev have shown in [Y, KY1, KY2, An1, An2] that certain con-
+                                             figurations, including the ones mentioned above, minimize specific sorts of energy.
+                                             In this paper, we prove that in fact they minimize a far broader class of energies
+                                             than was previously known; we call this property universal optimality (the precise
+                                             definition is given below). Our proofs apply to a number of other configurations,
+                                                Received by the editors November 1, 2004.
+                                                2000 Mathematics Subject Classification. Primary 52A40, 52C17; Secondary 41A05.
+                                                Key words and phrases. Potential energy minimization, spherical codes, spherical designs,
+                                             sphere packing.
+                                                The second author was supported by a summer internship in the Theory Group at Microsoft
+                                             Research and a Putnam Fellowship at Harvard University.
+
+                                                                                                          c 2006 American Mathematical Society
+
+                                                                                                     99
+

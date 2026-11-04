@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284" role="img">
+  <title>Gaussian energy excess and radial diffraction</title>
+  <desc>Six measured amplitudes at alpha=1. The RMS shift of the first shell follows a square-root law. The mass of a fixed satellite follows a linear law.</desc>
+  <rect width="1000" height="284" fill="#ffffff" />
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#213341">
+    <text x="71" y="25" font-size="21" text-anchor="end" font-weight="bold">A</text>
+    <text x="86" y="25" font-size="21" text-anchor="start" font-weight="bold">Strained lattice</text>
+    <line x1="108.6442953020134" y1="43" x2="108.6442953020134" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="108.6442953020134" y="237" font-size="17" text-anchor="middle">10⁻⁶</text>
+    <line x1="197.45861297539147" y1="43" x2="197.45861297539147" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="197.45861297539147" y="237" font-size="17" text-anchor="middle">10⁻⁵</text>
+    <line x1="286.2729306487696" y1="43" x2="286.2729306487696" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="286.2729306487696" y="237" font-size="17" text-anchor="middle">10⁻⁴</text>
+    <line x1="375.0872483221477" y1="43" x2="375.0872483221477" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="375.0872483221477" y="237" font-size="17" text-anchor="middle">10⁻³</text>
+    <line x1="463.90156599552574" y1="43" x2="463.90156599552574" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="463.90156599552574" y="237" font-size="17" text-anchor="middle">10⁻²</text>
+    <line x1="82" y1="187.0" x2="479" y2="187.0" stroke="#dbe2e6" stroke-width="1" />
+    <text x="74" y="192.0" font-size="17" text-anchor="end">10⁻³</text>
+    <line x1="82" y1="118.42857142857143" x2="479" y2="118.42857142857143" stroke="#dbe2e6" stroke-width="1" />
+    <text x="74" y="123.42857142857143" font-size="17" text-anchor="end">10⁻²</text>
+    <line x1="82" y1="49.85714285714286" x2="479" y2="49.85714285714286" stroke="#dbe2e6" stroke-width="1" />
+    <text x="74" y="54.85714285714286" font-size="17" text-anchor="end">10⁻¹</text>
+    <line x1="82" y1="43" x2="82" y2="211" stroke="#586d79" stroke-width="1.5" />
+    <line x1="82" y1="211" x2="479" y2="211" stroke="#586d79" stroke-width="1.5" />
+    <text x="29" y="127.0" font-size="17" text-anchor="middle" transform="rotate(-90 29 127.0)">First-shell RMS shift in s</text>
+    <text x="280.5" y="266" font-size="18" text-anchor="middle">Energy excess δ</text>
+    <line x1="95" y1="61" x2="128" y2="61" stroke="#687984" stroke-width="2.5" stroke-dasharray="7 5" />
+    <text x="136" y="67" font-size="16" text-anchor="start">slope ½</text>
+    <line x1="106.6882844549198" y1="194.4826232354544" x2="387.0033307616798" y2="86.27032324340973" stroke="#687984" stroke-width="2.5" stroke-dasharray="7 5" />
+    <polyline points="106.688,176.679 160.058,156.037 230.437,128.748 283.390,108.103 335.793,87.446 387.003,66.744" fill="none" stroke="#20617e" stroke-width="2.6" />
+    <circle cx="106.688" cy="176.679" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="160.058" cy="156.037" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="230.437" cy="128.748" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="283.390" cy="108.103" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="335.793" cy="87.446" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="387.003" cy="66.744" r="5.2" fill="#20617e" stroke="#ffffff" stroke-width="1.3" />
+    <text x="571" y="25" font-size="21" text-anchor="end" font-weight="bold">B</text>
+    <text x="586" y="25" font-size="21" text-anchor="start" font-weight="bold">Two-point basis</text>
+    <line x1="608.6442953020135" y1="43" x2="608.6442953020135" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="608.6442953020135" y="237" font-size="17" text-anchor="middle">10⁻⁶</text>
+    <line x1="697.4586129753915" y1="43" x2="697.4586129753915" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="697.4586129753915" y="237" font-size="17" text-anchor="middle">10⁻⁵</text>
+    <line x1="786.2729306487696" y1="43" x2="786.2729306487696" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="786.2729306487696" y="237" font-size="17" text-anchor="middle">10⁻⁴</text>
+    <line x1="875.0872483221476" y1="43" x2="875.0872483221476" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="875.0872483221476" y="237" font-size="17" text-anchor="middle">10⁻³</text>
+    <line x1="963.9015659955257" y1="43" x2="963.9015659955257" y2="211" stroke="#dbe2e6" stroke-width="1" />
+    <text x="963.9015659955257" y="237" font-size="17" text-anchor="middle">10⁻²</text>
+    <line x1="582" y1="193.7249357326478" x2="979" y2="193.7249357326478" stroke="#dbe2e6" stroke-width="1" />
+    <text x="574" y="198.7249357326478" font-size="17" text-anchor="end">10⁻⁵</text>
+    <line x1="582" y1="150.53727506426736" x2="979" y2="150.53727506426736" stroke="#dbe2e6" stroke-width="1" />
+    <text x="574" y="155.53727506426736" font-size="17" text-anchor="end">10⁻⁴</text>
+    <line x1="582" y1="107.34961439588689" x2="979" y2="107.34961439588689" stroke="#dbe2e6" stroke-width="1" />
+    <text x="574" y="112.34961439588689" font-size="17" text-anchor="end">10⁻³</text>
+    <line x1="582" y1="64.16195372750644" x2="979" y2="64.16195372750644" stroke="#dbe2e6" stroke-width="1" />
+    <text x="574" y="69.16195372750644" font-size="17" text-anchor="end">10⁻²</text>
+    <line x1="582" y1="43" x2="582" y2="211" stroke="#586d79" stroke-width="1.5" />
+    <line x1="582" y1="211" x2="979" y2="211" stroke="#586d79" stroke-width="1.5" />
+    <text x="529" y="127.0" font-size="17" text-anchor="middle" transform="rotate(-90 529 127.0)">Atom weight at s = ¼</text>
+    <text x="780.5" y="266" font-size="18" text-anchor="middle">Energy excess δ</text>
+    <line x1="595" y1="61" x2="628" y2="61" stroke="#687984" stroke-width="2.5" stroke-dasharray="7 5" />
+    <text x="636" y="67" font-size="16" text-anchor="start">slope 1</text>
+    <line x1="677.355506207763" y1="202.486409828201" x2="961.9240227964882" y2="64.10952586074004" stroke="#687984" stroke-width="2.5" stroke-dasharray="7 5" />
+    <polyline points="677.356,191.273 730.827,165.272 801.513,130.901 854.984,104.905 908.455,78.925 961.924,53.009" fill="none" stroke="#a34431" stroke-width="2.6" />
+    <circle cx="677.356" cy="191.273" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="730.827" cy="165.272" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="801.513" cy="130.901" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="854.984" cy="104.905" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="908.455" cy="78.925" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+    <circle cx="961.924" cy="53.009" r="5.2" fill="#a34431" stroke="#ffffff" stroke-width="1.3" />
+  </g>
+</svg>

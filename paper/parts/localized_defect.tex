@@ -1,0 +1,156 @@
+\section{A localized defect rules out a uniform maximum-zero modulus}
+\label{sec:localized-defect}
+
+There is a simpler obstruction for the maximum displacement of all
+zeros in a large cell. It uses a localized LLL perturbation and allows
+only a vanishing fraction of defects. It should therefore be separated
+from the distributed long-wave example.
+
+Let $Z(u)$ be the multiset of $N$ zeros on $\C/\Lambda$. For another
+multiset $Y$ of $N$ points define
+\[
+ d_\infty(Z(u),Y)=
+ \min_{\sigma\in S_N}\max_j
+ \dist_{\C/\Lambda}(z_j,y_{\sigma(j)}).
+\]
+Let $\mathcal T_\Lambda$ contain the zero sets of all translates of
+all area-one triangular lattices compatible with $\Lambda$; the
+translation is not restricted to the holonomy of $u$. Enlarging the
+comparison family this way strengthens a lower bound on the distance.
+
+\begin{proposition}[Localized zero defect]\label{prop:localized-defect}
+Assume (H). There are a fixed sufficiently small $\epsilon>0$ and
+states $u_m$ on $\Lambda_m=mA$, $m=2^k\to\infty$, such that, with
+$N=m^2$,
+\[
+ 0\le\beta(u_m)-\ThetaTri\le C_\epsilon/N,\qquad
+ d_\infty(Z(u_m),\mathcal T_{\Lambda_m})\ge c_\epsilon>0.
+\]
+In particular no modulus $\omega$, with $\omega(0)=0$ and
+$\omega(t)\to0$ as $t\downarrow0$, can control this maximum-zero
+distance uniformly in the flux.
+\end{proposition}
+\begin{proof}
+Choose a triangular state $u_0$, normalized by
+$\int_A|u_0|^2=1$, and let $z_0$ be one of its simple zeros.
+Use its induced phases on every $mA$. Denote the reproducing kernel
+of that torus by $K_m(z,w)$ and put $k_m(z)=K_m(z,z_0)$.
+The folded Fock-kernel formula in \cite{baseline} gives
+\begin{equation}\label{eq:defect-kernel}
+ K_m(z,w)=\sum_{\lambda\in mA}
+ e^{-\pi(|z|^2+|w+\lambda|^2)/2+\pi z\overline{w+\lambda}}
+ s_\lambda(w),\qquad |s_\lambda(w)|=1.
+\end{equation}
+Consequently, for $m\ge1$,
+\begin{equation}\label{eq:defect-kernel-bounds}
+ \|k_m\|_\infty\le C,\qquad
+ \int_{Q_m}|k_m|\le
+ \int_{\C}e^{-\pi|z-z_0|^2/2}\,dz=2,\qquad
+ \int_{Q_m}|k_m|^p\le2C^{p-1}\quad(p\ge1).
+\end{equation}
+The first bound follows from the fixed lower separation of $mA$;
+the second unfolds the Gaussian majorant.
+On every fixed neighborhood of $z_0$, the nonzero terms of the
+kernel sum, with any fixed number of local derivatives, are
+$O(e^{-cm^2})$. In particular
+$k_m(z_0)=1+O(e^{-cm^2})$.
+Reproduction and the zero at $z_0$ also give
+\begin{equation}\label{eq:defect-norm}
+ \langle u_0,k_m\rangle_{Q_m}=0,\qquad
+ \|k_m\|_2^2=K_m(z_0,z_0)=1+O(e^{-cm^2}).
+\end{equation}
+
+Set $u_m=u_0+\epsilon k_m$. Then
+$\int_{Q_m}|u_m|^2=N+\epsilon^2\|k_m\|_2^2$.
+Since $|u_0|$ is bounded and periodic and
+$\int_{Q_m}|u_0|^4=N\ThetaTri$, expanding the fourth power and
+using \eqref{eq:defect-kernel-bounds} gives
+\[
+ \int_{Q_m}|u_m|^4=N\ThetaTri+O_\epsilon(1).
+\]
+Thus $|\beta(u_m)-\ThetaTri|\le C_\epsilon/N$.
+Its nonnegativity follows from (H). This argument needs no
+assumption that the perturbation solves a nonlinear Euler equation.
+
+We next control all zeros. Choose disjoint disks of a fixed small
+radius $r_0$ about the zeros $z_0+\lambda$, $\lambda\in A$.
+In a magnetic gauge translated by $\lambda$, the unperturbed
+holomorphic factor on each disk is the same up to a scalar phase.
+Its modulus on the boundary has a common positive lower bound.
+Equations \eqref{eq:defect-kernel-bounds} and local holomorphic
+trivialization give a uniform upper bound for the perturbing factor.
+Explicitly, at a center $\zeta$ use
+\[
+ G_{v,\zeta}(w)=e^{\pi|w|^2/2}
+ e^{-i\pi\operatorname{Im}(w\bar\zeta)}v(\zeta+w).
+\]
+This is holomorphic and has modulus at most
+$e^{\pi r^2/2}\|v\|_\infty$ for $|w|\le r$, uniformly in the
+center. Cauchy estimates give the corresponding uniform derivative
+bounds on smaller disks.
+For fixed small enough $\epsilon$, Rouch\'e's theorem gives one
+zero in each disk. These are all $N$ zeros on the torus, and they
+have positions
+\[
+ z_{\lambda,m}=z_0+\lambda+d_{\lambda,m},\qquad
+ |d_{\lambda,m}|\le C\epsilon
+\]
+with constants independent of $m$.
+
+At the central zero, the local holomorphic implicit-function
+expansion and the kernel convergence give
+\begin{equation}\label{eq:defect-central}
+ d_{0,m}=-\frac{\epsilon}{\partial_z u_0(z_0)}
+           +O(\epsilon^2+\epsilon e^{-cm^2}).
+\end{equation}
+Here $\partial_z u_0(z_0)\ne0$; the local Gaussian factors cancel
+in the ratio. Derivatives in this fixed disk are uniformly bounded,
+which makes the remainder uniform in $m$.
+Fix $\epsilon$ small enough that, for all sufficiently large $m$,
+$|d_{0,m}|\ge c_1\epsilon$.
+
+For $\lambda_m=(m/2)a_1$, where $a_1$ is a primitive vector of $A$,
+the distance from $\lambda_m$ to $mA$ is at least a constant times
+$m$. On its zero disk, \eqref{eq:defect-kernel} is bounded by
+$Ce^{-cm^2}$. The same local zero estimate therefore gives
+\begin{equation}\label{eq:defect-far}
+ |d_{\lambda_m,m}|\le C\epsilon e^{-cm^2}.
+\end{equation}
+
+For completeness, on $m=2^k$ every compatible area-one triangular
+lattice has the same orientation as $A$, up to its lattice
+symmetries. Indeed, its reciprocal lattice is contained in
+$m^{-1}A^*$. Write such a reciprocal vector as $a^*(j)/m$ in
+triangular coordinates. Its integer squared-radius parameter
+forces $m^2\mid j_1^2-j_1j_2+j_2^2$. Reduction modulo $2$ and
+iteration force both coordinates to be divisible by $m$.
+The reciprocal lattice is therefore contained in $A^*$, and equal
+covolumes make it equal to $A^*$. Thus the comparison family is
+just the translated copies of $A$ on the torus.
+
+Let $\ell>0$ be the shortest vector length in $A$, and make
+$C\epsilon<\ell/20$. If a matching to $z_0+t+A$ has error
+$E<\ell/20$, comparison with any one zero shows
+$\dist(t,A)\le E+C\epsilon$. Replace $t$ by an equivalent vector
+modulo $A$ of norm at most $E+C\epsilon$. For every matched pair,
+choose its torus lift. The difference of the lattice indices is
+some $\nu\in A$, with
+\[
+ |\nu|\le E+|t|+|d_{\lambda,m}|<\ell.
+\]
+Hence $\nu=0$; every matching with this small error is the natural
+one after the common translation. The central and far zeros then
+give
+\[
+ 2E\ge|d_{0,m}-d_{\lambda_m,m}|\ge c_1\epsilon/2
+\]
+for large $m$. If $E\ge\ell/20$ the desired lower bound is
+immediate. Taking the infimum over all translations and matchings
+proves the proposition.
+\end{proof}
+
+This obstruction concerns a maximum over all vortices. It is
+compatible with convergence in the fraction of bad vortices,
+averaged local geometry, or windows chosen away from the defect.
+In particular it does not contradict the uniform radial overlap
+bound, whose observable is different.

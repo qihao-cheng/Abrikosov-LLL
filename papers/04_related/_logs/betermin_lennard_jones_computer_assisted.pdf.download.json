@@ -1,0 +1,21 @@
+{
+  "title": "Optimality of the triangular lattice for Lennard-Jones type lattice energies: a computer-assisted method",
+  "authors": [
+    "Laurent Bétermin"
+  ],
+  "year": "2021",
+  "journal": "Journal of Physics A: Mathematical and Theoretical",
+  "publisher_url": "https://doi.org/10.1088/1751-8121/acc21d",
+  "source": "arxiv",
+  "arxiv": "2104.09795",
+  "arxiv_url": "https://arxiv.org/abs/2104.09795",
+  "doi": "10.1088/1751-8121/acc21d",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\04_related\\[2021btermin] Optimality-of-the-triangular-lattice-for-Lennard-Jones-type-lattice-energies-a-computer-assisted-method",
+  "ok": true,
+  "status": "downloaded"
+}

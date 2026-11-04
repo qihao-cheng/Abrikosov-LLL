@@ -1,0 +1,62 @@
+                                                 The hexagonal lattice is universally locally optimal
+                                                                                             Thomas Leblé∗
+                                                                                             November 6, 2025
+
+
+
+                                                  We prove that the hexagonal lattice is a local minimizer, among all point configurations,
+                                                of the interaction energy per unit volume for pair potentials that are completely monotonic
+                                                functions of the square distance. This includes Gaussian interactions and power laws.
+arXiv:2511.03353v1 [math.MG] 5 Nov 2025
+
+
+
+
+                                                                Dedicated to Sylvia Serfaty on the occasion of her 50th birthday.
+
+
+                                          1. Introduction
+                                          When f : (0, +∞) → R is a function, and X ⊂ R2 is a locally finite collection of points, define the f -energy
+                                                                                           1                  X
+                                                                         Ef (X) := lim inf                               f (|x − y|),             (1.1)
+                                                                                    r→∞ |X ∩ Br |
+                                                                                                        x,y∈X∩Br ,x̸=y
+
+                                          where Br is the disk of center 0 and radius r, while |X ∩ Br | is the number of points in Br .
+                                                                                                                                        2
+                                            The goal of this paper is to prove that if f is of the form f : r 7→ e−παr , or f : r 7→ r−s , then the
+                                          hexagonal lattice A2 is a local minimizer of Ef among point configurations. Our result extends to all
+                                          completely monotonic functions of the square distance, see Section 1.2.
+                                            An important conjecture states that A2 is in fact the global minimizer of those energies at fixed density.
+                                          However, we are not aware of any local minimality result.
+
+                                          1.1. The hexagonal lattice
+                                          We denote by A2 the hexagonal lattice A2 := σZ + τ Z, seen as a collection of points in R2 , where:
+                                                                                               √                 s
+                                                                                                1    3                2
+                                                                 σ := r⋆ × (1, 0), τ := r⋆ ×      ,     , r⋆ := √ .
+                                                                                                2 2                    3
+
+                                          The quantity r⋆ is the minimal distance between lattice points. A fundamental domain H of A2 is given
+                                          by the Voronoi cell of the origin, i.e. the set of points which are closer to the origin than to any other
+                                          lattice point, see Figure 1. With our choice of r⋆ , the area of H (the “covolume”) is equal to 1.
+
+
+                                                                                                          τ
+                                                                                                   H
+                                                                                                          σ
+
+
+
+
+                                                     Figure 1: The hexagonal lattice A2 , its basis (σ, τ ), and the fundamental domain H.
+
+
+
+                                           ∗ Université de Paris-Cité, CNRS, MAP5 UMR 8145, F-75006 Paris, France thomas.leble@math.cnrs.fr
+
+
+
+
+                                                                                                    1
+

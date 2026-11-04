@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-11-03T19:34:09.0352606Z",
+  "task": {
+    "file": "README.md",
+    "sha256": "3cf3d5def9ba4aeb49e0160e055c68e6a0f0c677396efe553fc5cbbf2961c7cf",
+    "object": "Ordered/unordered logarithmic energy and spherical Voronoi degrees of eight explicitly relaxed point sets. Independent finite tetrahedron check of spherical Gaussian transforms at s=0 and s=1.",
+    "deliverables": [
+      "Rerunnable NumPy implementation",
+      "Eight coordinate fixtures",
+      "Degree and energy CSV",
+      "Paired figure and numerical verification"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Unit sphere in R³; Euclidean chord distances; local relaxation; simplicial supporting hull",
+      "All pair interactions included; stationarity tolerance RMS 2e-4"
+    ],
+    "domain": "N=128,500,1024,1600; starts 0,47",
+    "precision": {
+      "working_digits": 15,
+      "mode": "mixed",
+      "target_tolerance": "RMS physical tangent gradient <= 2e-4; independent energies agree to 1e-8 absolute; fourth-site plane gap > 1e-11 Tetrahedron log and Riesz checks use 72-digit Decimal work; residual targets 1e-60 and 1e-33."
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "NMinimize or FindMinimum on the sphere"
+      ],
+      "existence_evidence": "Standard constrained nonlinear optimization.",
+      "local_availability": "unavailable",
+      "availability_evidence": "No advertised Wolfram evaluator; Windows readiness scan found no Mathematica or Wolfram executable."
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "Numerical optimization with scientific backend"
+      ],
+      "existence_evidence": "Generic constrained numerical optimization.",
+      "local_availability": "unavailable",
+      "availability_evidence": "Windows inventory found no Sage executable or module."
+    },
+    "python": {
+      "candidate_implementations": [
+        "Normalized-coordinate L-BFGS and NumPy supporting hull facets"
+      ],
+      "existence_evidence": "Smoke-tested NumPy vector operations before material run; gradient/tetrahedron checks in program.",
+      "local_availability": "available",
+      "availability_evidence": "Bundled Python 3.12.14 with NumPy 2.3.5 executed every input."
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "selection_reason": "The requested rerunnable code is Python-native. NumPy handles dense pair energies and all-plane checks at these sizes; SciPy is not required.",
+    "fallback_reason": "Standard Windows Python lacks NumPy and SciPy. Bundled Python exposes NumPy. Fallback if needed would use a standard-library pair loop at smaller N or standalone compiled dense pair kernel.",
+    "backend_version": "CPython 3.12.14, NumPy 2.3.5; tetrahedron.py uses Windows CPython 3.13.1 Decimal."
+  },
+  "execution": {
+    "status": "complete",
+    "code_artifact": "run.py",
+    "command_or_input": "python run.py; python plot.py; python tetrahedron.py",
+    "interface": "Windows local Python CLI"
+  },
+  "artifacts": [
+    {
+      "path": "defects.svg",
+      "sha256": "2cde2750f412986f6c873d833296bd869e30e1cc07c4a583bc92d24c5a28382c",
+      "role": "result"
+    },
+    {
+      "path": "plot.py",
+      "sha256": "4ba554f3e1852c4e3e5cfbe82452f274c293e56cd3464636957f9f0ac51bb451",
+      "role": "code"
+    },
+    {
+      "path": "points-1024-0.txt",
+      "sha256": "6057a868c420ca437a99e7f3ccd4403a68f745a433f79815ebbf3fbd29b8e42b",
+      "role": "result"
+    },
+    {
+      "path": "points-1024-47.txt",
+      "sha256": "a29a7df6b50a13377dfef7cb647cd46cbe58292c32ca19147cb78f0be0226ade",
+      "role": "result"
+    },
+    {
+      "path": "points-128-0.txt",
+      "sha256": "2c98839387b0e5c51b9715275d6f8720342e29f736d99540c6e147a752a328f0",
+      "role": "result"
+    },
+    {
+      "path": "points-128-47.txt",
+      "sha256": "88ce7c2ca49263116db56237a397f6db5e6d926561d7ac45aa16c8fccc543cc6",
+      "role": "result"
+    },
+    {
+      "path": "points-1600-0.txt",
+      "sha256": "835775464dbf82774217ec614d34642fa29d6b9692259853153f0bb9073432b0",
+      "role": "result"
+    },
+    {
+      "path": "points-1600-47.txt",
+      "sha256": "90a1824c2ea95b3520b8c8daf9daa3f8ccc30977defd0cd553689cbe53dda6f4",
+      "role": "result"
+    },
+    {
+      "path": "points-500-0.txt",
+      "sha256": "ae11d07a33308e2c7bd9da08ce264e15b07231ae99f12995f3ee7478eb4b331b",
+      "role": "result"
+    },
+    {
+      "path": "points-500-47.txt",
+      "sha256": "19905280014cf4286a3a02c47a3d13cc802aa593ef33a951407ab6b88b053379",
+      "role": "result"
+    },
+    {
+      "path": "results.csv",
+      "sha256": "1004e3a7382454c3b71717c757c16daf5a100614ae7e226df59e0382cad15d94",
+      "role": "result"
+    },
+    {
+      "path": "run.py",
+      "sha256": "f23e089477b17fa2b8ebf1df7cbe74a0d632ce6c7941102a14563c100fd9ac19",
+      "role": "code"
+    },
+    {
+      "path": "tetrahedron.json",
+      "sha256": "3027802312460a4d80539169c993c7d19ed3206e10c7700fdb73f13cf5afd598",
+      "role": "result"
+    },
+    {
+      "path": "tetrahedron.py",
+      "sha256": "7a24036ae2d081ef739140753c7e96686b20e132850ea835f7c6bf9cb5275f61",
+      "role": "code"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "All eight trials converged. Nonhexagonal counts (seed 0 / 47) are 12/12, 28/40, 36/64, and 88/104 at N=128,500,1024,1600. At 1024 the lower-energy sample had 64 defects rather than 36. Integral-minus-direct residuals at N=4: log +2.38e-69, Riesz +7.21999305855e-35.",
+    "result_artifact": "results.csv"
+  },
+  "verification": {
+    "limitations": [
+      "No global optimality or Hessian check; finite sizes and two starts cannot establish a scaling exponent or an o(N) deficit.",
+      "Floating-point supporting plane gaps and energy checks are not interval certificates. Published best candidate comparison verified only at N=500."
+    ],
+    "evidence_level": "numerical-evidence",
+    "methods": [
+      "Exact regular tetrahedron energy and gradient; finite-difference derivative",
+      "Independent direct coordinate-difference sum for final energies",
+      "Strict facet support, F=2N−4, E=3N−6, two triangles meeting at every edge, Euler charge 12",
+      "All states retained; candidate energy compared with Lai et al. at N=500"
+    ],
+    "residual_or_error": "Largest RMS tangent gradient <2e−4, maximum individual gradient <6.14e−4, independent pair energy discrepancy <1e−8; smallest fourth-site plane clearance >1.08e−4. Tetrahedron integrals use a fixed log-alpha interval and refined quadrature; Riesz residual matches the omitted tails."
+  }
+}

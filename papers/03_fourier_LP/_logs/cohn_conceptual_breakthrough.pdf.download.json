@@ -1,0 +1,21 @@
+{
+  "title": "A conceptual breakthrough in sphere packing",
+  "authors": [
+    "Henry Cohn"
+  ],
+  "year": "2016",
+  "journal": "Notices of the American Mathematical Society",
+  "publisher_url": "https://doi.org/10.1090/noti1474",
+  "source": "arxiv",
+  "arxiv": "1611.01685",
+  "arxiv_url": "https://arxiv.org/abs/1611.01685",
+  "doi": "10.1090/noti1474",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\03_fourier_LP\\[2016cohn] A-conceptual-breakthrough-in-sphere-packing",
+  "ok": true,
+  "status": "downloaded"
+}

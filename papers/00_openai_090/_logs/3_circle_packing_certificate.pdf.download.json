@@ -1,0 +1,11 @@
+{
+  "source": "direct_url",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  },
+  "work_dir": "E:\\Projects\\functional_analysis\\papers\\00_openai_090\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\037f03c77275",
+  "ok": true,
+  "status": "downloaded"
+}

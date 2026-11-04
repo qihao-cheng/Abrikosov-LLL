@@ -1,0 +1,40 @@
+[HM] B. Helffer and A. Morame, Magnetic bottles in connection with superconductivity,
+   J. Funct. Anal. 185 (2001), no. 2, 604–680.
+
+[HP] B. Helffer and X. B. Pan, Upper critical field and location of surface nucleation
+    of superconductivity, Ann. Inst. H. Poincaré Anal. Non Linéaire, 20, (2003), no. 1,
+    145–181.
+
+[LP1] K. Lu and X. B. Pan, Gauge-invariant eigenvalue problems in R2 and R2+ , Trans.
+    AMS, 352, (2000), 1247-1276.
+
+[LP2] K. Lu and X. B. Pan, Eigenvalue problems of Ginzburg-Landau operator in bounded
+    domains, J. Math. Phys., 40, (1999), 2647-2670.
+
+[Ni] F. Nier, A propos des fonctions Theta et des réseaux d’Abrikosov, to appear in
+     Séminaire X-EDP 2006-2007.
+
+[NV] S. Nonnenmacher and A. Voros, Chaotic Eigenfunctions in Phase Space, J. Stat.
+    Phys. 92, (1998), 431-518.
+
+[P1] X. B. Pan, Surface superconductivity in applied magnetic fields above Hc2 , Comm.
+     Math. Phys., 228 (2), (2002), 327-370.
+
+[SST] D. Saint-James, G. Sarma and E. Thomas,Type-II Superconductivity, Pergamon
+    Press, Oxford, (1969).
+
+[SS1] E. Sandier and S. Serfaty, Vortices in the Magnetic Ginzburg-Landau model, Progress
+     in Nonlinear Differential Equations and Their Applications, Vol. 70, Birkhaüser,
+     (2007).
+
+[SS2] E. Sandier and S. Serfaty, The decrease of bulk-superconductivity close to the second
+     critical field in the Ginzburg-Landau model, SIAM J. Math. Anal, 34, (2003), No. 4,
+     939-956.
+
+[T] M. Tinkham, Introduction to Superconductivity, 2d edition, McGraw-Hill, (1996).
+
+
+
+
+                                            20
+

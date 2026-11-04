@@ -1,0 +1,20 @@
+{
+  "title": "Ground states and formal duality relations in the Gaussian core model",
+  "authors": [
+    "Henry Cohn",
+    "Abhinav Kumar",
+    "Achill Schuermann"
+  ],
+  "year": "2009",
+  "journal": "Physical Review E",
+  "publisher_url": "https://doi.org/10.1103/physreve.80.061116",
+  "source": "arxiv",
+  "arxiv": "0911.2169",
+  "arxiv_url": "https://arxiv.org/abs/0911.2169",
+  "doi": "10.1103/physreve.80.061116",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

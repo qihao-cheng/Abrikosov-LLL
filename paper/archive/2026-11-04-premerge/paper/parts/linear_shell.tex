@@ -1,0 +1,441 @@
+\section{Linear shell stability from the full interpolation inverse}
+\label{sec:linear-shell}
+
+The previous section uses only the Gaussian family (AF).
+The construction of that family contains a stronger operator statement:
+its full interpolation system has a bounded inverse on the summable
+coefficient space.  We isolate this additional input.  It yields a
+linear estimate for every compactly supported radial test, and hence
+a genuinely linear true-shell bound.  This input is not asserted to
+follow from (AF).
+
+\subsection{The additional interpolation input}
+
+Keep $h=17/50$, put $H=27/50$, $\kappa_0=\pi/36$, and define
+\[
+ P(s)=\prod_{a\in I}(2\sin\kappa_0(s-a))^2,\qquad
+ P(n+t)=Q_nt^2(1+D_nt+O(t^2))\quad(n\in\Nodes).
+\]
+Thus $Q_n>0$ and $Q_n,D_n$ are $36$-periodic.  The finite index set
+and the tail are
+\[
+ \mathcal I_f=\{1,3,4,7,9,12,13,16,19,21\},\qquad
+ \mathcal T=\Nodes\setminus\mathcal I_f.
+\]
+For real lists $u_i=((c_{i,n},d_{i,n}))_{n\in\mathcal I_f}$ and
+$w_i=((c_{i,n},d_{i,n}))_{n\in\mathcal T}\in\ell^1$, consider
+\begin{align}
+ V_i(s)={}&e^{-\pi Hs}P(s)
+ \sum_{n\in\mathcal I_f}
+ \left[c_{i,n}\kappa_0^2\csc^2\kappa_0(s-n)
+       +d_{i,n}\kappa_0\cot\kappa_0(s-n)\right]\notag\\
+ &+e^{-\pi hs}P(s)
+ \sum_{n\in\mathcal T}
+ \left[\frac{c_{i,n}}{(s-n)^2}+\frac{d_{i,n}}{s-n}\right].
+ \label{eq:AI-ansatz}
+\end{align}
+Apparent poles are removable.  Profiles and their physical radial
+functions $x\mapsto V_i(b|x|^2)$ are denoted by the same letter.
+Set $F_1=V_1+\widehat V_2$, $F_2=V_2+\widehat V_1$ and
+$J_i(s)=e^{\pi hs}F_i(s)$.
+
+\begin{hypothesis}[Atomic interpolation input (AI)]\label{hyp:AI}
+The ansatz \eqref{eq:AI-ansatz} has the following properties, with
+the coefficient $\ell^1$ norms.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Arbitrary summable lists define real radial Schwartz functions
+$F_i$, with $\widehat F_1=F_2$.  If $\|u_i\|_1\le a_L$ and
+$\|w_i\|_1\le a_T$ on each side, then
+\begin{equation}\label{eq:AI-curvature}
+ \frac12|J_i''(s)|\le1510a_L+26500a_T
+ \qquad(s\ge0,\ i=1,2).
+\end{equation}
+\item In the direct coefficient coordinates for the positive-node jets,
+the interpolation equations for finite and tail targets $r_i,s_i$ are
+\begin{align}
+ u_1&=Ru_2+\mathcal B w_2+r_1,&
+ u_2&=Ru_1+\mathcal B w_1+r_2,\notag\\
+ w_1&=\mathcal C u_2+\mathcal D w_2-\mathcal A u_1+s_1,&
+ w_2&=\mathcal C u_1+\mathcal D w_1-\mathcal A u_2+s_2.
+ \label{eq:AI-blocks}
+\end{align}
+Here $\mathcal A$ includes the direct repetitions of the finite
+trigonometric columns.  The fixed real operators satisfy
+\begin{gather}
+ \|(I-R)^{-1}\|\le17,\qquad \|(I+R)^{-1}\|\le5,\notag\\
+ \|\mathcal B\|\le340,\qquad
+ \|\mathcal D\|\le\gamma:=3\cdot10^{-8},\qquad
+ \|\mathcal C\|+\|\mathcal A\|\le\varepsilon:=3\cdot10^{-10}.
+ \label{eq:AI-bounds}
+\end{gather}
+\end{enumerate}
+\end{hypothesis}
+
+These are the spectral and operator bounds in
+\cite[Sections 3.1--3.2, 5.1--5.2 and Lemma 6.1]{atomic2026}.
+In particular, the source proves convergence in every Schwartz
+seminorm for arbitrary $\ell^1$ tail lists, without a weighted moment
+condition on their indices.  Its Schur inverse acts on the full
+$\ell^1$ Banach space.  The Gaussian form of its right-hand side is
+used subsequently for small coefficient bounds and signs, not for
+invertibility.
+
+In \eqref{eq:AI-ansatz} the columns fixed in the Gaussian construction
+have all been set to zero: $c_{i,0}=d_{i,0}=C_i=0$.
+They contribute only to the right-hand sides of
+\eqref{eq:AI-blocks}; this change leaves its operators unchanged.
+Their constant-column curvature terms are consequently absent from
+\eqref{eq:AI-curvature}.  We retain (AI) as an explicit additional
+external input rather than identifying it with the weaker family
+hypothesis (AF).
+
+\subsection{Interpolation of an arbitrary compact radial profile}
+
+A profile $\varphi\in C_c^\infty([0,\infty))$ means the restriction
+of a smooth function to the closed half-line, vanishing for all
+sufficiently large $s$.  It need not vanish at zero.
+Its physical function is
+$\Phi(x)=\varphi(b|x|^2)\in\Sch(\R^2)$.
+
+\begin{lemma}\label{lem:AI-interpolation}
+Assume (AI).  For every real profile $\varphi$ as above there is a
+real radial Schwartz Fourier pair $F_2=\widehat F_1$ satisfying
+\begin{equation}\label{eq:AI-target-jets}
+ F_1(n)=\varphi(n),\quad F_1'(n)=\varphi'(n),\qquad
+ F_2(n)=F_2'(n)=0\qquad(n\in\Nodes).
+\end{equation}
+The derivatives here are profile derivatives.  Moreover
+$J_i=e^{\pi hs}F_i$ has bounded second derivative on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+Let $v_n=H$ for $n\in\mathcal I_f$ and $v_n=h$ on $\mathcal T$.
+The direct local jet map, in physical profile coordinates, is
+\[
+ (c_n,d_n)\longmapsto
+ e^{-\pi v_n n}Q_n
+ \bigl(c_n,d_n+(D_n-\pi v_n)c_n\bigr).
+\]
+For side one, its required target is therefore
+\begin{equation}\label{eq:AI-target}
+ y_n=\frac{e^{\pi v_n n}}{Q_n}
+ \bigl(\varphi(n),
+       \varphi'(n)+(\pi v_n-D_n)\varphi(n)\bigr);
+\end{equation}
+side two has zero target.  The finite and tail restrictions $r,s$
+of $y$ have finite support.  In \eqref{eq:AI-blocks}, take
+$r_1=r$, $s_1=s$, and $r_2=s_2=0$.
+
+For $\sigma=\pm1$, form sums and differences $u_\sigma=u_1+\sigma u_2$
+and $w_\sigma=w_1+\sigma w_2$.  Let
+$L_\sigma=(I-\sigma R)^{-1}$ and $N_+=17$, $N_-=5$.
+Eliminating $u_\sigma$ gives
+\begin{align*}
+ &[I-\sigma\mathcal D
+ -(\sigma\mathcal C-\mathcal A)L_\sigma\sigma\mathcal B]w_\sigma\\
+ &\hspace{3em}=s+(\sigma\mathcal C-\mathcal A)L_\sigma r.
+\end{align*}
+The norm of the operator subtracted from the identity is at most
+$\gamma+340\varepsilon N_\sigma<1$.  A Neumann series gives a
+solution in the full $\ell^1$ space.  Recovering
+$u_\sigma=L_\sigma(r+\sigma\mathcal B w_\sigma)$ and taking
+half-sums and half-differences solves every positive-node equation.
+
+For an explicit bound, put $R_\varphi=\|r\|_1$,
+$S_\varphi=\|s\|_1$ and
+\[
+ W_\sigma=
+ \frac{S_\varphi+\varepsilon N_\sigma R_\varphi}
+ {1-\gamma-340\varepsilon N_\sigma},\qquad
+ U_\sigma=N_\sigma(R_\varphi+340W_\sigma).
+\]
+Then $\|u_i\|_1\le a_L=(U_++U_-)/2$ and
+$\|w_i\|_1\le a_T=(W_++W_-)/2$.
+Part (i) of (AI) supplies the Schwartz Fourier pair and the bound
+\begin{equation}\label{eq:AI-Kphi}
+ |J_i''|/2\le K_\varphi:=1510a_L+26500a_T.
+\end{equation}
+No condition was imposed at the origin, and no compatibility condition
+on its two values is needed.
+\end{proof}
+
+Let $a_0=0.00024/D_1$ be the coefficient in \eqref{eq:lower}.
+For the interpolant of Lemma~\ref{lem:AI-interpolation} set
+\[
+ G_\varphi(s)=e^{\pi hs}\varphi(s),\qquad
+ A_\varphi=\tfrac12\|G_\varphi''\|_\infty+K_\varphi,\qquad
+ C_\varphi=A_\varphi/a_0.
+\]
+Taylor's integral remainder from a nearest \emph{positive} node gives,
+for every $s\ge0$,
+\[
+ |G_\varphi-J_1|\le A_\varphi d_{\Nodes}(s)^2,\qquad
+ |J_2|\le K_\varphi d_{\Nodes}(s)^2.
+\]
+This also covers $s=0$, whose nearest node is $1$.
+Multiplying by $e^{-\pi hs}$ and using \eqref{eq:lower} yields
+\begin{equation}\label{eq:AI-domination}
+ |\Phi-F_1|\le C_\varphi(g_1-f_1),\qquad
+ |F_2|\le C_\varphi\widehat f_1
+ \quad\hbox{on }\R^2.
+\end{equation}
+The interpolant need not have either sign; only the two absolute
+bounds in \eqref{eq:AI-domination} are used.
+
+For each fixed $R<\infty$, these constants also give
+\begin{equation}\label{eq:radial-test-norm}
+ C_\varphi\le C_R\|\varphi\|_{C^2([0,\infty))}
+ \qquad\text{if }\supp\varphi\subset[0,R].
+\end{equation}
+Indeed, \eqref{eq:AI-target} has only finitely many nonzero entries,
+so $R_\varphi+S_\varphi\le C_R\|\varphi\|_{C^1}$.
+The bounds for $a_L,a_T$ are linear in these two norms, while
+$\|(e^{\pi hs}\varphi)''\|_\infty\le C_R\|\varphi\|_{C^2}$.
+
+\subsection{Linear radial quadrature and true shells}
+
+\begin{proposition}[Linear radial test estimate]\label{prop:radial-test}
+Assume (AF) and (AI).  Let $\mu$ and $\widehat\mu$ be positive
+tempered measures with
+$\mu(\{0\})=\widehat\mu(\{0\})=1$.  Put
+$\delta=\int g_1\,d\mu-\ThetaTri$.  For every real
+$\varphi\in C_c^\infty([0,\infty))$,
+\begin{equation}\label{eq:radial-test}
+ \left|\int\varphi(s(x))\,d\mu(x)
+       -\sum_{a\in A}\varphi(s(a))\right|
+ \le C_\varphi\delta.
+\end{equation}
+The constant is independent of $\mu$; the proof uses only the
+$\alpha=1$ sign, contact and lower-bound portions of (AF).
+\end{proposition}
+\begin{proof}
+All pairings are absolutely convergent: positive tempered measures
+integrate Schwartz functions absolutely.  Fourier pairing for the even
+function $F_1$ gives $\int F_1\,d\mu=\int F_2\,d\widehat\mu$.
+Separating both unit atoms,
+\begin{align*}
+ \int\Phi\,d\mu={}&\Phi(0)-F_1(0)+F_2(0)\\
+ &+\int_{x\ne0}(\Phi-F_1)\,d\mu
+  +\int_{\xi\ne0}F_2\,d\widehat\mu.
+\end{align*}
+Poisson summation on $A$, together with
+\eqref{eq:AI-target-jets}, gives
+\[
+ F_1(0)+\sum_{a\in A\setminus\{0\}}\Phi(a)=F_2(0).
+\]
+Thus the first line is exactly $\sum_{a\in A}\Phi(a)$.
+Apply \eqref{eq:AI-domination} to the second line and use the
+two nonnegative Gaussian slacks \eqref{eq:two-slacks}, whose
+derivation applies unchanged to this double-positive measure.
+\end{proof}
+
+\begin{theorem}[Uniform linear true-shell stability]\label{thm:linear-shell}
+Assume (AF) and (AI).  For every finite $S>0$ there is $C_S<\infty$
+such that every measure in Proposition~\ref{prop:radial-test} satisfies
+\begin{equation}\label{eq:linear-shell}
+ \int_{0<s(x)\le S}d_{\Eset}(s(x))^2\,d\mu(x)\le C_S\delta.
+\end{equation}
+The same bound holds for $\widehat\mu$, with the same excess.
+In particular it applies to every pure LLL torus state, uniformly
+in flux, cell shape and boundary phases.
+\end{theorem}
+\begin{proof}
+Choose $R>S+1$, with $R\notin\Eset$, and a nonnegative smooth cutoff
+$\chi$ equal to one on $[0,S]$ and supported in $[0,R)$.
+Define the finite polynomial and positive band constant
+\[
+ Q_S(s)=\prod_{\substack{e\in\Eset\\e<R}}(s-e)^2,\qquad
+ m_S=\min_{0\le s\le S}\frac{Q_S(s)}{d_{\Eset}(s)^2}>0.
+\]
+At a true shell in the band the quotient is extended by its strictly
+positive quadratic limit.  Elsewhere both factors are positive;
+compactness proves the asserted positive minimum.
+The nonnegative profile
+$\varphi_S=\chi Q_S/m_S$ is compactly supported, dominates
+$d_{\Eset}^2$ on $[0,S]$, and vanishes on every positive true shell.
+Consequently $\sum_{a\in A}\varphi_S(s(a))=\varphi_S(0)$.
+The unit origin atom and Proposition~\ref{prop:radial-test} imply
+\[
+ 0\le\int_{x\ne0}\varphi_S(s(x))\,d\mu(x)
+ \le C_{\varphi_S}\delta.
+\]
+This proves \eqref{eq:linear-shell}.  Applying the same argument to
+$\widehat\mu$ is legitimate because its Fourier transform is the
+reflection of $\mu$, and $g_1$ is even and Fourier self-dual.
+Hence its excess is also $\delta$.
+\end{proof}
+
+For a fixed annulus separated from $\Eset$ by at least $\eta$,
+\eqref{eq:linear-shell} bounds its mass by $C_S\delta/\eta^2$.
+In particular it gives linear control of a sufficiently narrow
+annulus about the false node $40$.  A smooth cutoff supported in
+$(39,43)$ gives the same conclusion directly from
+Proposition~\ref{prop:radial-test}.
+The radial joint moment for $\mu$ and $\widehat\mu$ is at most
+$2C_S\delta$.
+
+\begin{corollary}[Fixed shell intensities]\label{cor:shell-intensity}
+Under the hypotheses of Theorem~\ref{thm:linear-shell}, fix
+$e\in\Eset$ and a bounded interval $I\subset(0,\infty)$ containing
+$e$ in its interior, containing no other true shell, and with its
+two endpoints at positive distance from $\Eset$.
+Write $r_e=\#\{a\in A:s(a)=e\}$.  Then
+\begin{equation}\label{eq:shell-intensity}
+ \mu\{x:s(x)\in I\}=r_e+O_I(\delta).
+\end{equation}
+Either convention for including the endpoints is allowed.
+If $I$ lies within the nearest-shell interval of $e$, its normalized
+squared-radius RMS deviation satisfies
+\begin{equation}\label{eq:shell-rms}
+ \left(
+ \frac{\int_{s(x)\in I}|s(x)-e|^2\,d\mu(x)}
+ {\mu\{x:s(x)\in I\}}
+ \right)^{1/2}=O_I(\sqrt\delta)
+\end{equation}
+for sufficiently small $\delta$.
+\end{corollary}
+\begin{proof}
+Choose a nonnegative smooth profile $\psi$ supported inside $I$,
+bounded by one, and equal to one on a smaller neighborhood of $e$.
+It vanishes at zero and at all other true shells, so
+Proposition~\ref{prop:radial-test} gives
+$\int\psi(s(x))\,d\mu(x)=r_e+O_I(\delta)$.
+The portion of $I$ where $\psi\ne1$, including either endpoint,
+is separated from every true shell by a fixed positive distance.
+Its mass is $O_I(\delta)$ by \eqref{eq:linear-shell}.
+This proves \eqref{eq:shell-intensity}.  In the nearest-shell
+interval, $d_{\Eset}(s)=|s-e|$; the numerator in
+\eqref{eq:shell-rms} is $O_I(\delta)$, and its denominator is
+$r_e+O_I(\delta)$ with $r_e>0$.
+\end{proof}
+
+
+\subsection{Removing the false zeros of the certificate}
+
+The same interpolation inverse can sharpen the auxiliary function
+itself.  This is a consequence of (AF) and (AI), not another
+certificate hypothesis.
+
+\begin{proposition}[A sharp certificate with exactly the true zeros]
+\label{prop:true-zero-certificate}
+Assume (AF) and (AI).
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Let $\varphi\ge0$ be a compact smooth profile vanishing on
+$\Eset$.  There is a real radial anti-self-dual Schwartz function
+$V_\varphi$, with $V_\varphi(0)=0$, and a number
+$\lambda_\varphi>0$, such that $f^\varphi=f_1-\lambda_\varphi V_\varphi$
+is a sharp Gaussian certificate and
+\begin{align}
+ g_1-f^\varphi&\ge\tfrac12(g_1-f_1)+\lambda_\varphi\Phi,\notag\\
+ \widehat f^\varphi&\ge\tfrac12\widehat f_1+\lambda_\varphi\Phi.
+ \label{eq:band-sharpened}
+\end{align}
+Here $\Phi(x)=\varphi(s(x))$.
+\item There is a single real radial Schwartz certificate $f^\star$
+whose two slacks are nonnegative and whose zero sets are exactly
+\begin{equation}\label{eq:true-zero-set}
+ \{x:(g_1-f^\star)(x)=0\}
+ =\{x:\widehat f^\star(x)=0\}
+ =\{x:s(x)\in\Eset\}.
+\end{equation}
+Every such zero has order exactly two in the $s$ coordinate.
+The certificate is sharp:
+$1-f^\star(0)+\widehat f^\star(0)=\ThetaTri$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For part (i), let $F_1,F_2$ interpolate $\varphi$ as in
+Lemma~\ref{lem:AI-interpolation}, and put
+$V_\varphi=F_1-F_2$.  Fourier inversion and radial evenness give
+$\widehat V_\varphi=-V_\varphi$.  At every node,
+$V_\varphi(n)=\varphi(n)$.
+Poisson summation gives
+\[
+ V_\varphi(0)=F_1(0)-F_2(0)
+ =-\sum_{a\in A\setminus\{0\}}\Phi(a)=0.
+\]
+This conclusion does not require $\varphi(0)=0$.
+
+Let $w(s)=e^{-\pi hs}d_{\Nodes}(s)^2$.
+The two Taylor bounds preceding \eqref{eq:AI-domination} imply
+\[
+ V_\varphi\ge\Phi-L_\varphi w,\qquad
+ L_\varphi=A_\varphi+K_\varphi.
+\]
+For a nonzero profile choose $\lambda_\varphi>0$ with
+$\lambda_\varphi L_\varphi\le a_0/2$; the zero profile is trivial.
+Since both old slacks are at least $a_0w$, and subtracting
+$\lambda_\varphi V_\varphi$ from $f_1$ adds
+$\lambda_\varphi V_\varphi$ to \emph{both} slacks,
+\eqref{eq:band-sharpened} follows.  The true contacts and the
+origin normalization remain unchanged.
+
+For part (ii), enumerate the false nodes as
+$\Nodes\setminus\Eset=\{n_1,n_2,\ldots\}$.
+Choose $\varphi_j\ge0$ supported in
+$(n_j-1/4,n_j+1/4)$ with $\varphi_j(n_j)=1$.
+These profiles vanish on $\Eset$ and at zero.
+Let $V_j,L_j$ be as above.  Choose an increasing sequence
+$(p_m)_{m\ge1}$ of seminorms defining the Schwartz topology.
+Pick positive numbers $\lambda_j$ so small that
+\begin{equation}\label{eq:lambda-conditions}
+ \lambda_jL_j/a_0\le2^{-j-1},\qquad
+ \lambda_jp_m(V_j)\le2^{-j}\quad(1\le m\le j).
+\end{equation}
+For each fixed seminorm, its tail series is summable.  Hence
+$V=\sum_j\lambda_jV_j$ converges in $\Sch(\R^2)$, is radial and
+real, and satisfies $\widehat V=-V$ and $V(0)=0$.
+Set $f^\star=f_1-V$.
+
+For either old slack $S_i$, the finite partial sums satisfy
+\[
+ S_i+\sum_{j\le M}\lambda_jV_j
+ \ge
+ \left(1-\sum_{j\le M}\lambda_jL_j/a_0\right)S_i
+ +\sum_{j\le M}\lambda_j\Phi_j.
+\]
+Passing to the pointwise limit gives
+\begin{align}
+ g_1-f^\star&\ge\tfrac12(g_1-f_1)+\sum_j\lambda_j\Phi_j\ge0,
+ \notag\\
+ \widehat f^\star&\ge\tfrac12\widehat f_1+\sum_j\lambda_j\Phi_j\ge0.
+ \label{eq:global-sharpened}
+\end{align}
+The old lower bound is strictly positive off $\Nodes$.
+At the false node $n_j$, the added term is $\lambda_j>0$.
+At every true node all old slacks and all $V_j$ vanish.
+This proves \eqref{eq:true-zero-set}.
+
+Near a true node $e$, the retained half of the old lower bound is
+a positive multiple of $(s-e)^2$.  The new slacks are smooth,
+nonnegative and vanish at $e$, so their Taylor expansions have
+zero linear term and strictly positive quadratic coefficient.
+Finally, $V(0)=0$ and $\widehat V(0)=0$ preserve the original
+sharp normalization.
+\end{proof}
+
+Part (i), with the profile from Theorem~\ref{thm:linear-shell},
+is a fixed-band sharpened certificate.  Part (ii) is a simultaneous
+existence statement for all false nodes; the diagonal choices
+\eqref{eq:lambda-conditions} need not give useful numerical
+coefficients.  On every fixed compact $s$ interval, its two slacks
+have a positive lower bound by a constant times $d_{\Eset}(s)^2$:
+use the quadratic coefficient at each true node and positivity on
+the remaining compact set.  Thus it also recovers the linear shell
+estimate directly from the two-slack identity.
+
+\begin{remark}[Origins and scope]\label{rem:linear-origins}
+Neither measure need have an isolated origin or finite total mass.
+The two atoms of mass one are removed exactly, and all other tests
+are Schwartz.  The majorant above has $\varphi_S(0)>0$; this causes
+no error because the same origin contribution is subtracted on both
+sides.  If the two atom masses are $m_0,n_0$ instead, the constant
+becomes $m_0[\Phi(0)-F_1(0)]+n_0F_2(0)$, and the stated triangular
+quadrature formula does not follow.  Finite-window diffraction
+measures without a forward atom therefore require a separate
+limiting or origin-error argument.
+
+The linear estimate concerns radial overlap data.  It does not
+supply a common orientation, the phases of the overlaps, or
+flux-uniform control of a wave function or its zeros.
+\end{remark}
+

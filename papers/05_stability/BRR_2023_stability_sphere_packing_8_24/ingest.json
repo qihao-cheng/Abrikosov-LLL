@@ -1,0 +1,20 @@
+{
+  "title": "A quantitative stability result for the sphere packing problem in dimensions 8 and 24",
+  "authors": [
+    "Károly J. Böröczky",
+    "Danylo Radchenko",
+    "João P. G. Ramos"
+  ],
+  "year": "2023",
+  "journal": "Journal für die reine und angewandte Mathematik (Crelles Journal)",
+  "publisher_url": "https://doi.org/10.1515/crelle-2024-0002",
+  "source": "arxiv",
+  "arxiv": "2303.07908",
+  "arxiv_url": "https://arxiv.org/abs/2303.07908",
+  "doi": "10.1515/crelle-2024-0002",
+  "skill": {
+    "name": "ingest-literature",
+    "version": "0.1.0",
+    "path": "C:\\Users\\10404\\.agents\\skills\\ingest-literature"
+  }
+}

@@ -1,0 +1,600 @@
+\section{从有核涡旋到 Coulomb 重整化能量}
+\label{w:section}
+
+本节把三个容易混在一起的操作分开处理：第一，实际 GL 涡旋有一个小而有限的核，核能与核外场能必须匹配；第二，把涡旋理想化成点以后，场能有紫外对数发散，要减去一个明确的自能；第三，无限多个同号点还会产生红外问题，需要与均匀背景中和，再取单位面积的热力学极限。这里的重整化是一个可以直接写出截断与极限的经典场能定义；它不以熟悉量子场论中的重整化技术为前提。
+
+\subsection{无量纲 GL、平均场与微观尺度}
+\label{w:dimensionless}
+
+沿用上一节的物理单位，令物理位置为 $\mathbf r$，以磁穿透深度为长度单位，取
+\begin{equation}
+ x=\frac{\mathbf r}{\lambda_{\rm L}},\qquad
+ u=\frac{\psi}{\psi_0},\qquad
+ \mathbf a=\frac{q_*\lambda_{\rm L}}{\hbar}\mathbf A_{\rm em},\qquad
+ \varepsilon=\frac{\xi_{\rm coh}}{\lambda_{\rm L}}=\kappa_{\rm GL}^{-1}.
+ \label{w:units}
+\end{equation}
+对于平直涡旋，以 $\hbar^2\psi_0^2/m_*$ 为每单位涡旋长度的能量单位，固定外场的 Gibbs 能量在加去无关常数后成为
+\begin{equation}
+ G_\varepsilon(u,\mathbf a)=\frac12\int_\Omega
+ \left\{|\nabla_{\mathbf a}u|^2+|h-h_{\rm ex}|^2
+ +\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd x,
+ \qquad h=\operatorname{curl}\mathbf a,
+ \quad \nabla_{\mathbf a}=\nabla-\mathrm i\mathbf a.
+ \label{w:GL}
+\end{equation}
+这里 $h=q_*\lambda_{\rm L}^2B/\hbar$，而 $h_{\rm ex}=q_*\lambda_{\rm L}^2\mu_0H_{\rm ext}/\hbar$；$h$ 和 $h_{\rm ex}$ 均为无量纲量。数学文献常把矢势记为 $A$，本讲义使用 $\mathbf a$，以免与点阵混淆。$\varepsilon\to0$ 是强 II 型极限，并不等于让物理穿透深度单独趋于无穷。
+
+定义无量纲超流与涡量为
+\begin{equation}
+ j=\operatorname{Im}(\overline u\nabla_{\mathbf a}u),\qquad
+ \mu=\operatorname{curl}j+h.
+ \label{w:vorticity}
+\end{equation}
+若 $u=|u|e^{\mathrm i\varphi}$，则 $j=|u|^2(\nabla\varphi-\mathbf a)$。在核外 $|u|\simeq1$，绕数为 $d_i$ 的涡旋贡献 $2\pi d_i\delta_{a_i}$，故在适当弱拓扑下
+\begin{equation}
+ \mu\simeq 2\pi\sum_i d_i\delta_{a_i}.
+ \label{w:point-vorticity}
+\end{equation}
+这里的近似不是逐点等式。GL 的 Jacobian 估计把右侧的点测度与左侧的平滑核涡量联系起来；其成立需要能量上界。极小元的相关区间主要出现 $d_i=1$ 的正涡旋。
+
+第二条 GL 方程是 $j=-\nabla^\perp h$，其中 $\nabla^\perp=(-\partial_2,\partial_1)$。取旋度得到一个精确关系
+\begin{equation}
+ -\Delta h+h=\mu.
+ \label{w:screened-vorticity}
+\end{equation}
+用式~\eqref{w:point-vorticity} 替换涡量，才得到点源的 London 方程。
+
+在 $h_{\rm ex}=\ell|\log\varepsilon|$ 的区间，单个度数一涡旋的主要核能为 $\pi|\log\varepsilon|$。若写 $\bar h=h/h_{\rm ex}$，$\bar\mu=\mu/h_{\rm ex}$，则 $N\simeq (h_{\rm ex}/2\pi)\int\bar\mu$。核能除以 $h_{\rm ex}^2$ 的贡献因此为
+\begin{equation}
+ \frac{\pi N|\log\varepsilon|}{h_{\rm ex}^2}
+ \simeq\frac1{2\ell}\int_\Omega\bar\mu.
+ \label{w:core-meanfield}
+\end{equation}
+核外 $j\simeq-\nabla^\perp h$，所以剩下的磁场与动能给出 $\frac12\int(|\nabla\bar h|^2+|\bar h-1|^2)$。这解释了 Sandier--Serfaty 平均场问题中的两个系数：
+\begin{equation}
+ \min_{\bar h-1\in H_0^1(\Omega)}\left\{
+ \frac1{2\ell}\int_\Omega|{-\Delta\bar h+\bar h}|
+ +\frac12\int_\Omega\bigl(|\nabla\bar h|^2+|\bar h-1|^2\bigr)\right\}.
+ \label{w:meanfield}
+\end{equation}
+式中第一项应理解为测度的全变差。$H_0^1$ 表示具有平方可积一阶弱导数、且边界迹为零的函数空间。严格的平均场收敛是文献定理；上面的计算解释其结构，而不替代紧性与下界的证明。其极小元 $\bar h_\ell$ 满足
+\begin{equation}
+ -\Delta\bar h_\ell+\bar h_\ell
+ =m_\ell\mathbf1_{\omega_\ell},\qquad
+ m_\ell=1-\frac1{2\ell},
+ \label{w:meanfield-density}
+\end{equation}
+其中 $\omega_\ell$ 是一个由障碍问题决定的涡旋区域。这个阈值也有一个可以直接计算的定义。令无涡旋 Meissner 背景 $h_{\rm M}$ 满足
+\[
+ (-\Delta+1)h_{\rm M}=0\quad\hbox{于 }\Omega,\qquad
+ h_{\rm M}=1\quad\hbox{于 }\partial\Omega.
+\]
+平均场的障碍高度为 $1-1/(2\ell)$；当它不高于 $\min_\Omega h_{\rm M}$ 时，背景仍无需产生涡量。因此形状相关阈值是
+\[
+ \ell_\Omega=\frac1{2(1-\min_\Omega h_{\rm M})}.
+\]
+当 $\ell>\ell_\Omega$ 时，接触集 $\omega_\ell$ 非空。平均场只记录大尺度密度；具有相同平均密度的三角格子、方格子和许多不规则配置，在这个尺度上不能被区分。
+
+\subsection{GL 能量分裂中的自能扣除从哪里出现}
+\label{w:GL-splitting}
+
+为了在主阶以下保留排列信息，必须使用微观核半径
+\begin{equation}
+ \varepsilon'=\varepsilon\sqrt{h_{\rm ex}},
+ \qquad h_{\rm ex}\ll\varepsilon^{-2}\ \Longrightarrow\ \varepsilon'\to0.
+ \label{w:epsprime}
+\end{equation}
+$|\log\varepsilon'|=|\log\varepsilon|-\frac12\log h_{\rm ex}$。第二项乘上涡旋数以后，通常不能被归入 $o(N)$，因此不能在研究次阶能量时略去。
+
+先给一个可以直接展开验证的代数恒等式。取足够正则的实函数 $h_0$，满足 $h_0=h_{\rm ex}$ 于 $\partial\Omega$，并定义
+\begin{equation}
+ \mathbf a_1=\mathbf a-\nabla^\perp h_0,\quad
+ h_1=\operatorname{curl}\mathbf a_1,\quad
+ \mu_{\rm bg}=-\Delta h_0+h_0,\quad
+ \mu_1=\operatorname{curl}j(u,\mathbf a_1)+h_1.
+ \label{w:split-defs}
+\end{equation}
+则 $h-h_{\rm ex}=(h_1-\mu_{\rm bg})+(h_0-h_{\rm ex})$，且
+\begin{align}
+ |\nabla_{\mathbf a}u|^2
+ &=|\nabla_{\mathbf a_1}u|^2+|u|^2|\nabla h_0|^2
+ -2\nabla^\perp h_0\cdot j(u,\mathbf a_1),\\
+ -\int_\Omega\nabla^\perp h_0\cdot j(u,\mathbf a_1)
+ &=\int_\Omega(h_0-h_{\rm ex})\operatorname{curl}j(u,\mathbf a_1).
+ \label{w:cross-term}
+\end{align}
+第二行使用边界上 $h_0-h_{\rm ex}=0$，所以没有遗漏边界环流项。将两种平方都展开，得到
+\begin{align}
+ G_\varepsilon(u,\mathbf a)
+ ={}&\mathcal B[h_0]
+ +\frac12\int_\Omega\left\{|\nabla_{\mathbf a_1}u|^2
+ +|h_1-\mu_{\rm bg}|^2+\frac{(1-|u|^2)^2}{2\varepsilon^2}\right\}\dd x\notag\\
+ &+\int_\Omega(h_0-h_{\rm ex})\mu_1
+ -\frac12\int_\Omega(1-|u|^2)|\nabla h_0|^2\dd x,
+ \label{w:exact-splitting}\\
+ \mathcal B[h_0]
+ :={}&\frac12\int_\Omega\bigl(|\nabla h_0|^2+|h_0-h_{\rm ex}|^2\bigr)\dd x
+ -\int_\Omega(h_0-h_{\rm ex})\mu_{\rm bg}.
+ \label{w:background-functional}
+\end{align}
+这一步是精确代数，不是渐近等号。涉及 $\mu_{\rm bg},\mu_1$ 的积分可按函数与测度的配对解释。
+
+Sandier--Serfaty 的关键选择，是让 $h_0$ 解一个把 $|\log\varepsilon|$ 换成 $|\log\varepsilon'|$ 的精细平均场问题。设
+\begin{equation}
+ c_\varepsilon=\tfrac12|\log\varepsilon'|,\qquad
+ h_0\ge h_{\rm ex}-c_\varepsilon,
+ \qquad\zeta=h_{\rm ex}-h_0.
+ \label{w:obstacle-height}
+\end{equation}
+障碍问题使 $\mu_{\rm bg}$ 支撑在接触集 $\omega_0=\{h_0=h_{\rm ex}-c_\varepsilon\}$，并在该集上有 $\zeta=c_\varepsilon$。令 $N_0=(2\pi)^{-1}\int\mu_{\rm bg}$，则
+\begin{equation}
+ \mathcal B[h_0]
+ =\frac12\|h_0-h_{\rm ex}\|_{H^1(\Omega)}^2
+ +\pi N_0|\log\varepsilon'|.
+ \label{w:leading-background}
+\end{equation}
+与此同时，若涡旋位于接触集，式~\eqref{w:exact-splitting} 中的线性项近似为
+\begin{equation}
+ -\int_\Omega\zeta\mu_1\simeq
+ -2\pi c_\varepsilon N=-\pi N|\log\varepsilon'|.
+ \label{w:linear-self-subtraction}
+\end{equation}
+这正是从余项中减去每涡旋主要自能的来源。最后一项涉及 $1-|u|^2$，主要支撑在小核附近；证明它在所需精度下可忽略，需要能量估计，不能仅凭``核面积很小''断言。
+
+$N_0$ 一般不是整数。在远离第一临界场的最简区间，其整数化误差在所需次阶尺度下可以忽略；接近第一临界场、但涡旋数仍发散时，文献使用固定总涡量的障碍函数 $h_{\varepsilon,N}$，并比较 $N=\lfloor N_0\rfloor,\lceil N_0\rceil$。式~\eqref{w:exact-splitting} 对任意背景函数均成立，但式~\eqref{w:leading-background} 的简化须使用相应接触高度。不能把非整数 $N_0$ 无条件当作实际涡旋数。\cite[\S\,1.8, \S\,5]{ss2012}
+
+\subsection{为什么微观极限成为无屏蔽的 Coulomb 问题}
+\label{w:blowup}
+
+在涡旋区域内部取一点 $x_0$，放大到涡旋间距尺度：
+\begin{equation}
+ y=\sqrt{h_{\rm ex}}(x-x_0),\qquad
+ U_{\rm mic}(y)=h(x_0+y/\sqrt{h_{\rm ex}})-h_{\rm bg}(x_0+y/\sqrt{h_{\rm ex}}).
+ \label{w:micro-coordinates}
+\end{equation}
+这里 $h_{\rm bg}$ 是与平均涡量匹配的平滑背景。若暂把宏观密度在窗口内冻结为常数 $m$，由式~\eqref{w:screened-vorticity} 得到局部的模型方程
+\begin{equation}
+ \left(-\Delta_y+h_{\rm ex}^{-1}\right)U_{\rm mic}
+ \simeq 2\pi\sum_i\delta_{y_i}-m.
+ \label{w:screened-to-coulomb}
+\end{equation}
+推导时，$\Delta_x=h_{\rm ex}\Delta_y$，而二维点源满足 $\delta_{a_i}(x)=h_{\rm ex}\delta_{y_i}(y)$，两者相除后留下单位强度点源。屏蔽项的系数则变成 $h_{\rm ex}^{-1}$。在 $h_{\rm ex}\to\infty$ 时，它在固定微观窗口内消失，给出
+\begin{equation}
+ -\Delta U=2\pi\left(\sum_{p\in\mathcal C}\delta_p-\rho\right),
+ \qquad \rho=\frac{m}{2\pi}.
+ \label{w:poisson-rho}
+\end{equation}
+这里 $\rho$ 是当前 $y$ 坐标中的点密度；物理密度满足
+$\rho_{\rm phys}\lambda_{\rm L}^2\simeq h_{\rm ex}m/(2\pi)$。
+若再变换 $z=\sqrt\rho\,y$，就得到密度一的点配置。
+
+式~\eqref{w:screened-to-coulomb} 解释极限方程的来源，但严格定理还要控制变化的背景、核区、窗口边界与场的紧性。尤其不能先在整个无限平面令屏蔽长度趋于无穷、再任意交换热力学极限。以下先在点源模型内部把重整化能量完整定义出来，随后再陈述 GL 的严格传递定理。
+
+\subsection{一个点源的紫外发散：系数必须算出来}
+\label{w:uv}
+
+二维分布恒等式为
+\begin{equation}
+ -\Delta(-\log|x|)=2\pi\delta_0.
+ \label{w:fundamental}
+\end{equation}
+因此，式~\eqref{w:poisson-rho} 的任一解在孤立点 $p$ 附近具有形式
+\begin{equation}
+ U(x)=-\log|x-p|+u_p(x),
+ \label{w:local-regular}
+\end{equation}
+其中 $u_p$ 在 $p$ 附近平滑；均匀背景只是使 $\Delta u_p=2\pi\rho$，不会改变 $-\log r$ 的奇异系数。取 $0<\eta<r_0$，只计算奇异场的环带能量：
+\begin{align}
+ \frac12\int_{\eta<|x-p|<r_0}|\nabla(-\log|x-p|)|^2\dd x
+ &=\frac12\int_0^{2\pi}\int_\eta^{r_0}\frac1{r^2}r\dd r\dd\theta\notag\\
+ &=\pi\log\frac{r_0}{\eta}.
+ \label{w:single-log}
+\end{align}
+与平滑场的交叉项局部可积，所以每个度数一的点源恰好贡献 $\pi\log(1/\eta)$ 的发散。度数 $d$ 的奇异势为 $-d\log r$，系数相应为 $\pi d^2$，这也解释了大绕数涡旋在此区间倾向分裂的能量原因。
+
+\subsection{有限区域的完整积分分部与背景项}
+\label{w:finite-domain}
+
+设 $D\subset\R^2$ 是光滑有界区域，$p_1,\ldots,p_N$ 为内部互异点，且均远离边界。令 $U$ 满足
+\begin{equation}
+ -\Delta U=2\pi\sum_{i=1}^N\delta_{p_i}-2\pi\rho\quad\text{于 }D,
+ \qquad D_\eta=D\setminus\bigcup_i\overline{B(p_i,\eta)}.
+ \label{w:finite-poisson}
+\end{equation}
+在 $D_\eta$ 上有 $\Delta U=2\pi\rho$。$D_\eta$ 在小圆周上的外法向指向洞内，因此
+\begin{equation}
+ \partial_nU=\frac1\eta+O(1),\qquad
+ \int_{\partial B(p_i,\eta)}U\partial_nU\,\dd s
+ =2\pi\bigl(-\log\eta+u_{p_i}(p_i)\bigr)+o(1).
+ \label{w:hole-boundary}
+\end{equation}
+对场能使用 Green 公式，逐项得到
+\begin{align}
+ \frac12\int_{D_\eta}|\nabla U|^2\dd x
+ ={}&\frac12\int_{\partial D}U\partial_nU\,\dd s
+ +\pi N\log\frac1\eta
+ +\pi\sum_{i=1}^Nu_{p_i}(p_i)
+ -\pi\rho\int_DU\,\dd x+o(1).
+ \label{w:finite-green}
+\end{align}
+由此定义有限部分
+\begin{equation}
+ \mathcal F_D^{\rm ren}(U)
+ :=\lim_{\eta\downarrow0}\left\{
+ \frac12\int_{D_\eta}|\nabla U|^2\dd x+\pi N\log\eta\right\}
+ =\frac12\int_{\partial D}U\partial_nU
+ +\pi\sum_i u_{p_i}(p_i)-\pi\rho\int_DU.
+ \label{w:finite-renormalized}
+\end{equation}
+扣除项是 $+\pi N\log\eta$，因为 $\log\eta<0$；写成 $-\pi N\log(1/\eta)$ 完全等价。边界项和背景项都有明确来源，不能在任意边界条件下直接删除。给 $U$ 加常数不会改变左侧；右侧各项的常数变化也恰好相消。
+
+为了看清通常所说的粒子--粒子、粒子--背景、背景--背景三种作用，取零 Dirichlet 边界，并令
+\begin{equation}
+ -\Delta_xG_D(x,y)=\delta_y,\qquad G_D(\cdot,y)|_{\partial D}=0,
+ \qquad
+ R_D(x,y)=G_D(x,y)+\frac1{2\pi}\log|x-y|.
+ \label{w:dirichlet-green}
+\end{equation}
+则
+\begin{equation}
+ U(x)=2\pi\sum_iG_D(x,p_i)-2\pi\rho\int_DG_D(x,y)\dd y.
+ \label{w:finite-potential}
+\end{equation}
+代入式~\eqref{w:finite-renormalized}，利用 Green 核的对称性，得到
+\begin{align}
+ \mathcal F_D^{\rm ren}
+ ={}&2\pi^2\sum_{i\ne j}G_D(p_i,p_j)
+ +2\pi^2\sum_iR_D(p_i,p_i)\notag\\
+ &-4\pi^2\rho\sum_i\int_DG_D(p_i,y)\dd y
+ +2\pi^2\rho^2\iint_{D\times D}G_D(x,y)\dd x\dd y.
+ \label{w:particle-background}
+\end{align}
+第一项为有序点对和。在自由空间的对数核约定下，对应的无序对作用为
+\[
+ -2\pi\sum_{i<j}\log|p_i-p_j|.
+\]
+第二项是边界引起的正则自能。第三、四项分别是点与背景、背景与自身的相互作用。对有边界的样品，这些项决定粒子宏观位置；局部体相极限才把它们整理成近似均匀背景。
+
+\subsection{与实际 GL 涡旋核匹配：消掉的是人为截断}
+\label{w:core-matching}
+
+点源的 $\eta$ 是数学截断，不是物理核半径。实际 GL 涡旋在半径 $\varepsilon'$ 内通过 $|u|$ 降低来避免奇异性。先考虑无磁、尺度为一的度数一径向涡旋
+\begin{equation}
+ u_0(r,\theta)=f(r)e^{\mathrm i\theta},\qquad
+ f''+\frac{f'}r-\frac f{r^2}+f(1-f^2)=0,
+ \qquad f(0)=0,\quad f(\infty)=1.
+ \label{w:radial-vortex}
+\end{equation}
+其半径 $R$ 内的能量为
+\begin{equation}
+ E_0(R)=\pi\int_0^R\left\{(f')^2+\frac{f^2}{r^2}
+ +\frac{(1-f^2)^2}{2}\right\}r\dd r.
+ \label{w:radial-energy}
+\end{equation}
+由于 $f\to1$，唯一不可积的尾部来自 $\pi\int\dd r/r$。定义核常数
+\begin{equation}
+ \gamma_{\rm core}=\lim_{R\to\infty}\bigl(E_0(R)-\pi\log R\bigr).
+ \label{w:core-constant}
+\end{equation}
+它与物理章式~\eqref{gl:core-constant} 的常数满足 $\gamma_{\rm core}=\pi c_{\rm core}$。两种名称保留了原有能标的区别，不能把这两个数不加系数地互换。
+在微观坐标中，取匹配尺度 $\varepsilon'\ll\eta\ll1$。将径向核缩放为 $u_0((y-p)/\varepsilon')$，其能量为
+\begin{equation}
+ E_{\rm core}(\varepsilon',\eta)
+ =\pi\log\frac\eta{\varepsilon'}+\gamma_{\rm core}+o(1).
+ \label{w:core-cutoff}
+\end{equation}
+对于 $N$ 个分离涡旋，核外场能由式~\eqref{w:finite-green} 给出
+\begin{equation}
+ E_{\rm outer}(\eta)
+ =\pi N\log\frac1\eta+\mathcal F_D^{\rm ren}(U)+o(1).
+\end{equation}
+两部分相加，$\eta$ 恰好消失：
+\begin{equation}
+ E_{\rm core}+E_{\rm outer}
+ =\pi N\log\frac1{\varepsilon'}+N\gamma_{\rm core}
+ +\mathcal F_D^{\rm ren}(U)+o(1).
+ \label{w:matched-energy}
+\end{equation}
+这说明重整化后的有限部分确实是实际涡旋能量中、扣除普遍核自能以后仍依赖排列的那一项。在线性项~\eqref{w:linear-self-subtraction} 已扣除主要自能的余项里，留下的是 $N\gamma_{\rm core}+\mathcal F_D^{\rm ren}$。
+
+严格过程先在固定 $\eta$ 的核外区域做 $\varepsilon'\to0$ 的估计，再令 $\eta\to0$，或选择满足误差控制的对角序列。若核靠得太近、局部总度数变化，不能套用独立核的简单相加式；球构造与 Jacobian 估计负责处理这些情况。文献的 $\Gamma$-下界与恢复序列正是把这一匹配推广到大量涡旋、变化窗口与平均场背景。
+
+\subsection{均匀背景、红外问题与无限配置的定义}
+\label{w:infinite-definition}
+
+紫外扣除只处理每个点附近的发散。若没有背景，正点源在半径 $R$ 的区域内有总量 $\sim2\pi\rho R^2$。Gauss 定律要求边界通量也随面积增长；典型场强随 $R$ 增长，其单位面积能量无法保持有限。背景 $-2\pi\rho$ 消去平均电荷，使有限能量的体相成为可能。它不是另一个指数屏蔽势，不能与 London 方程里的质量项混为同一操作。
+
+在全平面取满足式~\eqref{w:poisson-rho} 的局部势 $U$，或等价取
+\begin{equation}
+ j=-\nabla^\perp U,\qquad
+ \operatorname{curl}j=2\pi\sum_{p\in\mathcal C}\delta_p-2\pi\rho,
+ \qquad \operatorname{div}j=0.
+ \label{w:admissible-current}
+\end{equation}
+对非负光滑紧支撑函数 $\chi$，定义
+\begin{equation}
+ W_\rho(j,\chi)=\lim_{\eta\downarrow0}\left\{
+ \frac12\int_{\R^2\setminus\cup_pB(p,\eta)}\chi|j|^2\dd x
+ +\pi\log\eta\sum_{p\in\mathcal C}\chi(p)\right\}.
+ \label{w:weighted-renormalization}
+\end{equation}
+局部有限性保证只有有限多个点落在 $\chi$ 的支撑中。为什么反项要用 $\chi(p)$？把 $\chi(x)$ 在 $p$ 附近展开，其常数项乘上式~\eqref{w:single-log} 的发散；余下 $\chi(x)-\chi(p)=O(|x-p|)$ 与 $1/|x-p|^2$ 在二维局部可积。
+
+若把带权 Green 公式也写出来，会出现
+\begin{equation}
+ W_\rho(j,\chi)
+ =\pi\sum_p\chi(p)u_p(p)-\pi\rho\int\chi U\dd x
+ -\frac12\int U\nabla\chi\cdot\nabla U\dd x.
+ \label{w:weighted-boundary}
+\end{equation}
+最后一项是平滑截断所保留的边界层贡献。它不能在所有配置上无条件丢弃。用硬特征函数 $\mathbf1_{B_R}$ 时，边界穿过一个点源就会产生跳变甚至发散；因此标准定义使用宽度为常数量级的平滑边界层。
+
+取 $0\le\chi_R\le1$，在 $B_{R-1}$ 上等于一，在 $B_R$ 外等于零，并有 $|\nabla\chi_R|\le C$。定义单位面积能量
+\begin{equation}
+ W_\rho(j)=\limsup_{R\to\infty}\frac{W_\rho(j,\chi_R)}{|B_R|}.
+ \label{w:W-infinite}
+\end{equation}
+极限顺序是先固定 $R$ 消去点源截断 $\eta$，再取 $R\to\infty$。一般场不必具有普通极限；圆盘、方形等不同取样形状对任意非极小场也可能不同。研究极小值与合适平移不变经验场时，有相应的形状无关结果。若要定义只依赖点配置的能量，应再在满足式~\eqref{w:admissible-current} 的场中取下确界；不能任意为固定配置添加一个常向量电流而声称能量不变。
+
+本讲义的 $W_\rho$ 带有 $\tfrac12$，并按面积归一化。Sandier--Serfaty 的 $\mathcal A_m$ 对应 $m=2\pi\rho$。Petrache--Serfaty 在后来的截断场定义中有另一套倍数、极限与场下确界约定；引用其最小值定理时应通过共同的周期 Green 公式核对，而不能只因符号都叫 $W$ 就直接拼接数值。
+
+\subsection{密度缩放及对数中的长度单位}
+\label{w:density-scaling}
+
+设密度一配置及其势为 $(\mathcal C_1,U_1)$。密度 $\rho$ 的对应配置和势为
+\begin{equation}
+ \mathcal C_\rho=\rho^{-1/2}\mathcal C_1,
+ \qquad U_\rho(x)=U_1(\sqrt\rho\,x).
+\end{equation}
+代入 Laplace 方程可验证它满足式~\eqref{w:poisson-rho}。令 $z=\sqrt\rho\,x$，梯度平方的因子 $\rho$ 与面积元的因子 $\rho^{-1}$ 抵消，但截断半径变为 $\eta\sqrt\rho$。对有限窗口有
+\begin{align}
+ \mathcal F_{D,\rho}^{\rm ren}
+ &=\mathcal F_{\sqrt\rho D,1}^{\rm ren}
+ -\frac\pi2 N_D\log\rho.
+\end{align}
+在无限场的带权定义中，应同时把截断函数变为 $\chi_R(x)=\chi^1_{\sqrt\rho R}(\sqrt\rho x)$，使两边的取样族严格相容。除以 $|D|$、取体相极限，并使用 $N_D/|D|\to\rho$，得到
+\begin{equation}
+ \boxed{\displaystyle
+ W_\rho=\rho W_1-\frac{\pi\rho}{2}\log\rho.}
+ \label{w:scaling-law}
+\end{equation}
+所以每点能量是 $W_\rho/\rho=W_1-\frac\pi2\log\rho$。对周期场和最小值，可使用相应的截断独立性；对完全任意非极小场，若另换一个固定宽度的边界层，仍须单独检查两套截断的差，不能无条件略去。比较同一密度的两个配置时，额外的对数项抵消；比较不同密度时则必须保留。
+
+对数势必须选定参考长度；把 $-\log r$ 改成 $-\log(r/r_*)$ 会改变与密度、背景或正则自能相关的常数。本节已经通过当前无量纲坐标和固定 Green 函数规范选定该常数。式~\eqref{w:scaling-law} 正是长度单位改变后产生的有限修正。
+
+\subsection{周期 Green 函数：有限部分的可计算公式}
+\label{w:periodic}
+
+取周期格子 $\Gamma$，平坦二维环面 $T=\R^2/\Gamma$，面积 $A_T$，以及互异点 $a_1,\ldots,a_N\in T$。周期可解性要求中和条件
+\begin{equation}
+ \rho A_T=N.
+ \label{w:neutral-torus}
+\end{equation}
+取零均值 Green 函数
+\begin{equation}
+ -\Delta G_T=\delta_0-\frac1{A_T},\qquad
+ \int_TG_T=0,
+ \qquad
+ R_T(0)=\lim_{x\to0}\left(G_T(x)+\frac1{2\pi}\log|x|\right).
+ \label{w:torus-green}
+\end{equation}
+势 $U=2\pi\sum_iG_T(\cdot-a_i)$ 具有零均值，满足点源与背景的方程。环面没有外边界，且 $\int_TU=0$，所以式~\eqref{w:finite-renormalized} 简化为 $\mathcal F_T^{\rm ren}=\pi\sum_i u_i(a_i)$。逐个分离奇异项即得
+\begin{equation}
+ \boxed{\displaystyle
+ W_T(a_1,\ldots,a_N)=\frac{2\pi^2}{A_T}
+ \left\{\sum_{i\ne j}G_T(a_i-a_j)+NR_T(0)\right\}.}
+ \label{w:periodic-W}
+\end{equation}
+这是单位面积能量，有序对 $i\ne j$ 每一对计两次。正则自能 $R_T(0)$ 依赖周期形状和大小；比较固定环面上相同 $N$ 的点配置时才是共同常数。若直接求和 $-\log|a_i-a_j|$ 而删去它，所得数值通常不是周期 $W_T$。
+
+若允许周期流场有非零平均值，分解 $j=j_0+c$，零均值部分与常向量正交，单位面积能量多出 $|c|^2/2$。因此在固定点源的周期场中，式~\eqref{w:periodic-W} 对应唯一的零均值最小场。
+
+\subsection{热核、零模扣除与 Ewald 表示}
+\label{w:heat-kernel}
+
+定义平面与环面热核
+\begin{equation}
+ p_t(x)=\frac1{4\pi t}e^{-|x|^2/(4t)},\qquad
+ p_t^T(x)=\sum_{v\in\Gamma}p_t(x-v).
+ \label{w:heat-kernels}
+\end{equation}
+Poisson 求和给出同一个核的 Fourier 表示
+\begin{equation}
+ p_t^T(x)=\frac1{A_T}\sum_{w\in\Gamma^*}
+ e^{-4\pi^2t|w|^2}e^{2\pi\mathrm i w\cdot x},
+ \qquad\Gamma^*=\{w:w\cdot v\in\Z\text{ 对所有 }v\in\Gamma\}.
+ \label{w:heat-poisson}
+\end{equation}
+因为 $-\partial_tp_t^T=-\Delta p_t^T$，积分得到
+\begin{equation}
+ \boxed{\displaystyle
+ G_T(x)=\int_0^\infty\left(p_t^T(x)-\frac1{A_T}\right)\dd t,
+ \qquad x\notin\Gamma.}
+ \label{w:heat-green}
+\end{equation}
+确切地说，右边满足零均值，并且
+$-\Delta\int_0^\infty(p_t^T-A_T^{-1})\dd t
+=-[p_t^T]_{0}^{\infty}=\delta_0-A_T^{-1}$。
+当 $t\to\infty$，非零 Fourier 模式指数衰减；减去 $1/A_T$ 正是消去不衰减的零模。这是背景中和在热核表示中的体现。当 $t\to0$ 且 $x\notin\Gamma$，热核指数小，故积分也收敛。在 $x=0$，则有 $p_t^T(0)\sim(4\pi t)^{-1}$，同一个紫外对数发散再次出现。
+
+任取 $t_0>0$，对小时间使用实空间表示、大时间使用 Fourier 表示，可写成
+\begin{align}
+ G_T(x)={}&\sum_{v\in\Gamma}\int_0^{t_0}
+ \frac{e^{-|x-v|^2/(4t)}}{4\pi t}\dd t-\frac{t_0}{A_T}\notag\\
+ &+\frac1{A_T}\sum_{w\in\Gamma^*\setminus\{0\}}
+ \frac{e^{-4\pi^2t_0|w|^2}}{4\pi^2|w|^2}
+ e^{2\pi\mathrm i w\cdot x}.
+ \label{w:ewald}
+\end{align}
+这就是一个 Ewald 型拆分。$t_0$ 是任意计算参数，不是物理参数；两项之和不依赖 $t_0$。实空间的远格点和倒空间的高频都被指数压低，所以该式适合数值计算。$x\to0$ 时只需从 $v=0$ 项中扣去 $-(2\pi)^{-1}\log|x|$，即可计算 $R_T(0)$。
+
+还可以精确比较热时间截断与挖洞截断。令
+\begin{equation}
+ G_T^{(\tau)}(x)=\int_\tau^\infty(p_t^T(x)-A_T^{-1})\dd t.
+\end{equation}
+由 $E_1(s)=\int_s^\infty e^{-v}\dd v/v=-\gamma_{\rm E}-\log s+o(1)$，有
+\begin{equation}
+ \int_0^{t_0}\frac{e^{-|x|^2/(4t)}}{4\pi t}\dd t
+ =\frac1{4\pi}E_1\left(\frac{|x|^2}{4t_0}\right)
+ =-\frac{\log|x|}{2\pi}+\frac{\log(4t_0)-\gamma_{\rm E}}{4\pi}+o(1).
+\end{equation}
+因此
+\begin{equation}
+ G_T^{(\tau)}(0)=\frac1{4\pi}\log\frac1\tau
+ +R_T(0)+\frac{\gamma_{\rm E}-\log4}{4\pi}+o(1).
+ \label{w:heat-vs-hole}
+\end{equation}
+其中 $\gamma_{\rm E}$ 是 Euler 常数，与核常数 $\gamma_{\rm core}$ 无关。定义
+\begin{equation}
+ Q_\tau(C)=\frac{2\pi^2}{A_T}\sum_{i,j=1}^NG_T^{(\tau)}(a_i-a_j).
+\end{equation}
+代入式~\eqref{w:heat-vs-hole} 后，挖洞定义与热核定义之间的完整关系为
+\begin{equation}
+ W_T(C)=\lim_{\tau\downarrow0}\left[
+ Q_\tau(C)+\frac{\pi\rho}{2}\log\tau\right]
+ +\frac{\pi\rho}{2}(\log4-\gamma_{\rm E}).
+ \label{w:two-regulators}
+\end{equation}
+不同正则化方案会给有限常数带来可计算的修正；在固定密度的能量差里，这些常数全部抵消。仅检查两种截断都具有对数发散，而不核对有限常数，并不足以认定两者数值相同。
+
+\subsection{Gaussian 普适最优性怎样传到周期重整化能量}
+\label{w:gaussian-to-W}
+
+下面把 Petrache--Serfaty 桥梁在二维对数情形展开。先令密度为一，取 $\Gamma=n\Lambda_\triangle$，则 $A_T=N=n^2$。比较任意含 $N$ 个互异点的 $\Gamma$-周期配置 $C$，与同一环面上的三角格子配置 $C_\triangle$。
+
+对每个 $t>0$，定义平面热核的每点有序对能量
+\begin{equation}
+ e_t(C)=\frac1N\sum_{i,j=1}^N\sum_{v\in\Gamma}'
+ p_t(a_i-a_j+v).
+ \label{w:heat-pair-energy}
+\end{equation}
+撇号只删除 $i=j,v=0$，保留同一点的非零周期像。由于
+\begin{equation}
+ p_t(x)=\frac1{4\pi t}k_{1/(4\pi t)}(x),
+ \qquad k_\alpha(x)=e^{-\pi\alpha|x|^2},
+ \label{w:gaussian-heat-normalization}
+\end{equation}
+二维 Gaussian 普适最优性意味着 $e_t(C)\ge e_t(C_\triangle)$，对所有 $t>0$ 均成立。
+
+在热核双和中补回被删除的对角项，得到
+\begin{equation}
+ \sum_{i,j}p_t^T(a_i-a_j)=\frac{N}{4\pi t}+Ne_t(C).
+ \label{w:restore-self}
+\end{equation}
+背景双和为 $N^2/A_T=N$，所以
+\begin{equation}
+ Q_\tau(C)=2\pi^2\int_\tau^\infty
+ \left[\frac1{4\pi t}+e_t(C)-1\right]\dd t.
+ \label{w:heat-energy-total}
+\end{equation}
+式中三个部分必须整体积分：例如 $1/t$ 在大时间单独不可积，但与 $e_t-1$ 的尾部恰好抵消。比较同一密度、同一环面上的两个配置，则自项和背景项逐点相消：
+\begin{equation}
+ Q_\tau(C)-Q_\tau(C_\triangle)
+ =2\pi^2\int_\tau^\infty\bigl[e_t(C)-e_t(C_\triangle)\bigr]\dd t\ge0.
+ \label{w:heat-comparison}
+\end{equation}
+两配置互异点的最短周期距离均为正，小时间的差因此指数衰减；大时间的差由共同环面上的非零 Fourier 模式控制，也指数衰减。令 $\tau\downarrow0$，式~\eqref{w:two-regulators} 中所有共同有限修正抵消，得到精确恒等式
+\begin{align}
+ W_T(C)-W_T(C_\triangle)
+ &=2\pi^2\int_0^\infty\bigl[e_t(C)-e_t(C_\triangle)\bigr]\dd t\notag\\
+ &=\frac\pi2\int_0^\infty
+ \bigl[E_\alpha(C)-E_\alpha(\Lambda_\triangle)\bigr]\frac{\dd\alpha}{\alpha}
+ \ge0.
+ \label{w:W-gap-integral}
+\end{align}
+第二行用 $\alpha=1/(4\pi t)$，其中 $E_\alpha$ 为每点有序 Gaussian 对能量。该式同时展示三件事：使用所有宽度的 Gaussian 的原因；背景与自能不能漏掉的原因；固定周期能量差中，重整化常数为何不会破坏最优性比较。
+
+\begin{remark}
+式~\eqref{w:W-gap-integral} 的积分比较是在周期模型中完成，不能把一般非周期配置各自的 $\liminf_R$ 直接放进积分号并宣布等号。要处理一般无限配置，需要额外的周期近似定理。把 $-\log r$ 写为
+\[
+ -\log r=\frac12\int_0^\infty\frac{e^{-tr^2}-e^{-t}}t\dd t
+\]
+虽能提示 Gaussian 结构，但第二项是有符号的常数扣除；无限点对求和后，不能用普通非负 Tonelli 定理处理这一表达式。热核加背景的构造解决了这个问题。
+\end{remark}
+
+\subsection{从周期最小值到全平面最小值：需要调用的深层定理}
+\label{w:screening-theorem}
+
+\begin{theorem}[周期近似与普适最优性的推论，引用的背景结果]
+在二维对数 Coulomb 情形，采用相容的中和、场下确界和热力学归一化后，对任意密度一参考格子 $\Lambda$，存在周期趋大的极小化序列，使
+\begin{equation}
+ \min W_1=\lim_{n\to\infty}\min_{\substack{C\text{ 在 }n\Lambda\\\text{ 上周期}}}W_{\R^2/(n\Lambda)}(C).
+ \label{w:periodic-approximation}
+\end{equation}
+因而，若三角格子对每个 Gaussian 在所有密度一配置中能量最小，则它也达到全平面重整化 Coulomb 能量的最小值。
+\end{theorem}
+
+式~\eqref{w:periodic-approximation} 是 Sandier--Serfaty 的屏蔽构造及其后续工作所提供的背景定理；Petrache--Serfaty 将其与热核比较组合为普适最优性到结晶最小值的桥梁。\cite[\S\,1.2--1.3, Theorem 2]{ps2019} 本讲义证明了前一小节的比较步骤，未重证屏蔽构造的全部几何技术。
+
+屏蔽构造在这里的作用可以明确描述。取一个大窗口，将其内部的场与点保留；在宽度远小于窗口边长的边界层中调整少量点和电场，使边界法向通量满足可拼接的条件；再周期复制该窗口。若边界层代价为 $o(R^2)$，则复制后每面积能量与原窗口渐近相同。下界方向中，周期场本身是全平面的可接受场。两种方向组合得到最小值的近似。证明困难恰在寻找好边界、处理局部电荷过量，以及控制新增点的能量；不能仅以``边界比体积小''代替这些估计。
+
+取 $\Lambda=\Lambda_\triangle$，前一小节说明每个 $n$ 的周期最小值由三角格子达到；它作为全平面周期场的 $W$ 不随超胞大小改变。式~\eqref{w:periodic-approximation} 遂推出
+\begin{equation}
+ \min W_1=W_1(\Lambda_\triangle).
+ \label{w:triangular-W-minimum}
+\end{equation}
+这是最小值的结论。有限个点的局部修改可能不改变单位面积能量，所以它不等价于``每一个极小配置逐点等于同一个完整格子''，也不含接近极小值时的显式接近速率。
+
+\subsection{GL 的严格极限结论与尚未得到的定量传递}
+\label{w:SS-theorem}
+
+这里给出足以定位本项目的 Sandier--Serfaty 结论，区分已经引用的严格定理与前面用于解释的局部模型推导。设 $\Omega$ 光滑、有界、凸，$\varepsilon\to0$，并先取最简区间
+\begin{equation}
+ h_{\rm ex}=\ell|\log\varepsilon|,
+ \qquad \ell>\ell_\Omega.
+ \label{w:simple-regime}
+\end{equation}
+对 GL 极小元 $(u_\varepsilon,\mathbf a_\varepsilon)$，在 $x\in\omega_\ell$ 处观察放大电流
+\begin{equation}
+ \widetilde j_{\varepsilon,x}(y)
+ =\frac1{\sqrt{h_{\rm ex}}}
+ j(u_\varepsilon,\mathbf a_\varepsilon)
+ \left(x+\frac y{\sqrt{h_{\rm ex}}}\right).
+ \label{w:blown-up-current}
+\end{equation}
+在 $\omega_\ell$ 中均匀随机选中心，所得局部场的经验分布有收敛子列，极限是平移不变的概率测度 $P$。对任意 $1<p<2$，可在 $L^p_{\rm loc}$ 拓扑下表述这一收敛。$p<2$ 正是允许 $1/r$ 点源场局部可积的范围。定理断言 $P$-几乎每个场都在背景强度 $m_\ell$ 的可接受类中使 $W$ 最小。\cite[Theorem 4]{ss2012}
+
+源文献使用 $\operatorname{curl}j=2\pi\sum\delta-m_\ell$；本讲义的对应密度是 $\rho_{\rm mic}=m_\ell/(2\pi)$。先用式~\eqref{w:scaling-law} 换成密度一，再应用式~\eqref{w:triangular-W-minimum}。这样得到 GL 局部微观极限与三角格子最小能量的严格联系；并不自动选择整个样品中的一个共同晶体取向。
+
+文献的完整 Theorem 5 还覆盖更广的涡旋数发散区间：
+\begin{equation}
+ \log|\log\varepsilon|\ll
+ h_{\rm ex}-\ell_\Omega|\log\varepsilon|,
+ \qquad h_{\rm ex}\ll\varepsilon^{-2},
+ \qquad \frac{h_{\rm ex}}{|\log\varepsilon|}\to\ell\in[\ell_\Omega,\infty].
+ \label{w:full-regime}
+\end{equation}
+采用精细背景能 $G_\varepsilon^N$、相应整数 $N$ 和接触集后，其下界具有形式
+\begin{equation}
+ G_\varepsilon(u_\varepsilon,\mathbf a_\varepsilon)
+ \ge G_\varepsilon^N+
+ N\left[\frac{2\pi}{m_\ell}\int W_{m_\ell/(2\pi)}(j)\dd P(j)
+ +\gamma_{\rm core}+o(1)\right].
+ \label{w:SS-next-order}
+\end{equation}
+源定理对允许的近极小序列、场方程的预处理和几何条件有精确假设，并给出匹配上界；式~\eqref{w:SS-next-order} 保留其关键归一化。因 $N\simeq h_{\rm ex}m_\ell|\omega_\ell|/(2\pi)$，$N(2\pi/m_\ell)W$ 与 $h_{\rm ex}|\omega_\ell|W$ 一致。
+
+这里的 $o(1)$ 是沿适用渐近序列消失的误差，定理本身没有给出足以直接代入本项目稳定性常数的显式统一速率。若将来希望证明有限 $\varepsilon$ 下的衍射稳定性，需要建立类似
+\begin{equation}
+ \overline{\delta_W}\le C\,
+ \frac{G_\varepsilon-\min G_\varepsilon}{N}
+ +r_\varepsilon,
+ \qquad r_\varepsilon\to0
+ \label{w:future-quantitative-bridge}
+\end{equation}
+的明确估计，并同时控制从 GL 涡量到点位置、从局部场到所选衍射测试函数的误差。这里 $\overline{\delta_W}$ 应是合适局部经验场中的平均亏损，而非擅自给有限样品赋予一个全平面 $W$。式~\eqref{w:future-quantitative-bridge} 是后续工作目标，不是已有结论。
+
+\subsection{\texorpdfstring{$H_{c2}$}{Hc2} 附近为何需要另一个问题}
+\label{w:LLL}
+
+上面的条件 $h_{\rm ex}\ll\varepsilon^{-2}$ 保证 $\varepsilon'\to0$，使涡旋核比间距小。若 $h_{\rm ex}$ 接近 $H_{c2}=\varepsilon^{-2}$，这一尺度分离消失，序参量本身趋小，线性磁 Laplace 算子的最低 Landau 能级成为自然自由度。
+
+在该近似中，把 $u$ 限制在最低能级子空间，二次项决定振幅出现的阈值，而四次项通过类似
+\begin{equation}
+ \beta_{\rm A}(u)=
+ \frac{|T|\int_T|u|^4\dd x}{\left(\int_T|u|^2\dd x\right)^2}
+ \label{w:Abrikosov-parameter}
+\end{equation}
+的 Abrikosov 参数选择图样。在周期格子类中，这又与 theta 函数和三角格子有关；但一般最低能级波函数的 $\int|u|^4$ 并未在本讲义中化成适合上述 Gaussian 两体定理的点对势。因此本节的 GL--$W$--普适最优性桥梁，不能当作所有高场 Abrikosov 问题的统一解答。\cite{aftalion2007,ps2019}
+
