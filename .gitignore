@@ -1,20 +1,32 @@
-# Generated local reading site. Markdown sources stay in the repo.
-.quartz/
+# The author's checkout also holds a private review copy, working notes,
+# third-party reading material, and builds. The repository tracks the
+# manuscript for circulation, its supporting material, and its dated sources.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/paper/
+!/provenance/
+!/supplement/
 
-# Scratch downloads
-tmp/
+/paper/*
+!/paper/main_v2_share.tex
+!/paper/main_v2_share.pdf
+!/paper/reading-notes/
+/paper/reading-notes/*
+!/paper/reading-notes/lowest-landau-level-states.tex
+!/paper/reading-notes/lowest-landau-level-states.pdf
+/paper/main_v2.tex
+/paper/main_v2.pdf
+/paper/_build/
 
-# Separate clone of https://github.com/openai/math (own remote and history).
-# Extracted preprints remain under papers/00_openai_090/.
-papers/00_openai_090/formal-source-4eaee875/
-
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# LaTeX / Typst compile intermediates
+.lake/
+*.olean
+*.ilean
 *.aux
 *.bbl
 *.bcf
@@ -24,24 +36,10 @@ venv/
 *.lof
 *.log
 *.lot
-*.nav
 *.out
 *.run.xml
-*.snm
 *.synctex.gz
 *.toc
 *.xdv
-**/.build/
-
-# Lecture-note compile directories. Deliverable PDFs sit next to the sources.
-# Do not ignore papers/**/build/: those folders hold manuscript sources.
-gl_lattice_notes/build/
-gl_lattice_notes/english/build/
-
-# OS / editor
 .DS_Store
 Thumbs.db
-desktop.ini
-*.swp
-.idea/
-.vscode/

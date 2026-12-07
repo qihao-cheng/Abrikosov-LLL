@@ -1,0 +1,3 @@
+# Checks of the periodic overlap formula
+
+With Python, NumPy and SciPy installed, run `python lll_lp.py` in this directory. It compares Landau-gauge quadrature on rectangular tori to the Weyl formula, and compares linear programs with and without positivity of the dual weights for $N=1,2,3,4,5,8$. The randomly sampled pure states use seed 20261103. The original environment was CPython 3.12.7, NumPy 1.26.4 and SciPy 1.13.1. The [saved output](lll-results.json) is a floating-point check of the normalization. The analytic inequality and the two origin atoms are derived in the [mathematical note](../periodic-gaussian-bound.md).

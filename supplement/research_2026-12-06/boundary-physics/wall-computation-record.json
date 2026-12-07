@@ -1,0 +1,24 @@
+{
+  "model": "Crystalline rotating BEC, one LLL flux per unit area, g=n=1, mu=Theta, logistic wall height 2mu at y=0",
+  "execution": "NERSC Perlmutter login nodes, interactive SSH, one CPU thread, no scheduler",
+  "environment": {"python": "3.12.9", "numpy": "2.3.2", "scipy": "1.17.1", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "commands": [
+    {"command": "python -u wall-solver.py --output wall-data.json", "expected_new_configurations": 60},
+    {"command": "python -u wall-solver.py --walls 0 .5 1.5 --widths 10 --periods 3 4 --output wall-data.json", "expected_new_configurations": 12, "combined_runtime_seconds": 39.474},
+    {"command": "python -u wall-challenge.py --baseline wall-data.json --output wall-challenge.json", "runtime_seconds": 65.167, "configurations": 6, "starts": 70},
+    {"command": "python -u wall-crossing.py", "runtime_seconds": 3.937, "saved_states": 42},
+    {"command": "python -u wall-crossing.py --width 22 --output wall-crossing-depth22.json", "runtime_seconds": 2.009, "saved_states": 16},
+    {"command": "python -B wall-crossing-check.py", "runtime_seconds": 2.782, "saved_states": 16, "local_verification": {"python": "3.12.7", "numpy": "1.26.4", "scipy": "1.13.1", "threads": 1}}
+  ],
+  "random_seeds": {
+    "baseline_registry_starts": [1000, 1037, 1074],
+    "warm_starts": [1887, 1999],
+    "symmetry_breaking": [20261206, 6985],
+    "strong_random_challenge": [190922, 527101, 68709],
+    "directional_gradient_sanity": [35, 17],
+    "continuation": "deterministic, seeded by the archived sharp-wall and adjacent roots"
+  },
+  "base_optimizer": "SciPy L-BFGS-B, analytic coefficient and registry gradients, up to 650 iterations",
+  "challenge_optimizer": "Up to 1200 iterations per initial state and 2600 more for three selected runs above the gradient threshold",
+  "archive": "wall-data.json retains 496 start outcomes plus best coefficients. Additional files retain explicit wetting competitors, reconstructed roots and both sides of the branch crossing."
+}

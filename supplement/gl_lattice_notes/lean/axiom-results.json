@@ -1,0 +1,1138 @@
+{
+  "source_log_sha256": "05b7c78f213fb32485304614fc45de23a3ea077d67d2ed6f38e7823f6e591b33",
+  "probe": "AuditAxioms.lean",
+  "status": "complete declaration output coverage",
+  "all_outputs_cover_expected": 124,
+  "outputs": {
+    "OAI.AtomicTriangular.sharp_gaussian_minorants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.realFourier_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.largeGaussianPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.reciprocalGaussianPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.sharp_gaussian_minorants_atomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.sharp_gaussian_minorants_with_construction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.gaussianZ_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualParameter_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairSchwartz_radialJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.normalizingDen_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualSchwartz_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualSchwartz_fourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.gaussian_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualSchwartz_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualSchwartz_node": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.negativeJet_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actual_interpolation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_exceptional_deleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_deleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.nearCell_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_cell_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_positive_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_negative_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.gaussian_ordinary_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_positive_deleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_ordinary_deleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.exceptional_adjusted_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.exceptional_rational_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.gaussian_deleted_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.gaussian_deleted_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.near_error_arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.deleted_accuracy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.finiteTaylor_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.deletedSecond_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualJ0_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.farK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualJ0_deleted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.far_signs_of_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.middle_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.later_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.global_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.realP_local_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.realP_far_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.realP_middle_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.rawConstantCurvature_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.transformedP_curvature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualJ_decompose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualJ0_curvature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.curvatureConstant0_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairJ_curvature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Schur.neumann_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Schur.neumann_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Schur.solution_equations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Boperator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Coperator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Doperator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Lplus_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Lminus_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Lplus_left_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Lminus_left_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.AC_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.AC_all_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.splitOperator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.splitQ_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.correctionTail_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.correctionTail_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.correctionFinite_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.coefficientInput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.extendFiniteError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.extendFiniteError_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualTrigonometric_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.correctionFinite_plus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.correctionFinite_minus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualTail_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.actualFiniteError_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.CallOperator_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.AallOperator_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputJJet_row_direct_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.finiteRow_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputJJet_row_transformed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputJJet_tail_direct_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputJJet_tail_transformed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairJJet_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.negativeJet_re": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Q_node_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputSchwartz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.inputSchwartz_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairSchwartz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairSchwartz_radial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairSchwartz_fourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairJJet_iterated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.pairJ_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_0_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_1_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_2_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_3_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_4_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_5_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_6_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_0_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_0_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_1_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_1_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_2_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_3_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_4_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_5_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_6_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_locations": {
+    "OAI.AtomicTriangular.sharp_gaussian_minorants": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/GaussianPair.lean",
+      "line": 115
+    },
+    "OAI.AtomicTriangular.realFourier_gaussian": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/GaussianPair.lean",
+      "line": 22
+    },
+    "OAI.AtomicTriangular.largeGaussianPair": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/GaussianPair.lean",
+      "line": 61
+    },
+    "OAI.AtomicTriangular.reciprocalGaussianPair": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/GaussianPair.lean",
+      "line": 73
+    },
+    "OAI.AtomicTriangular.sharp_gaussian_minorants_atomic": {
+      "path": "lean/OAI/Analysis/Triangular/Main.lean",
+      "line": 75
+    },
+    "OAI.AtomicTriangular.sharp_gaussian_minorants_with_construction": {
+      "path": "lean/OAI/Analysis/Triangular/GaussianMinorants.lean",
+      "line": 73
+    },
+    "OAI.AtomicTriangular.Construction.gaussianZ_bounds": {
+      "path": "lean/OAI/Analysis/Triangular/Certificate/ParamActual.lean",
+      "line": 52
+    },
+    "OAI.AtomicTriangular.Construction.actualParameter_mem": {
+      "path": "lean/OAI/Analysis/Triangular/Certificate/ParamActual.lean",
+      "line": 100
+    },
+    "OAI.AtomicTriangular.Construction.pairSchwartz_radialJ": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 27
+    },
+    "OAI.AtomicTriangular.Construction.normalizingDen_pos": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 34
+    },
+    "OAI.AtomicTriangular.Construction.actualSchwartz_apply": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 38
+    },
+    "OAI.AtomicTriangular.Construction.actualSchwartz_fourier": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 58
+    },
+    "OAI.AtomicTriangular.Construction.gaussian_normalization": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 62
+    },
+    "OAI.AtomicTriangular.Construction.actualSchwartz_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 75
+    },
+    "OAI.AtomicTriangular.Construction.actualSchwartz_node": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Normalization.lean",
+      "line": 82
+    },
+    "OAI.AtomicTriangular.Construction.negativeJet_injective": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInterpolation.lean",
+      "line": 23
+    },
+    "OAI.AtomicTriangular.Construction.actual_interpolation": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInterpolation.lean",
+      "line": 71
+    },
+    "OAI.AtomicTriangular.Construction.near_exceptional_deleted": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/NearSigns.lean",
+      "line": 20
+    },
+    "OAI.AtomicTriangular.Construction.near_deleted": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/NearSigns.lean",
+      "line": 31
+    },
+    "OAI.AtomicTriangular.Construction.nearCell_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/NearSigns.lean",
+      "line": 39
+    },
+    "OAI.AtomicTriangular.Construction.near_cell_cover": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/NearSigns.lean",
+      "line": 47
+    },
+    "OAI.AtomicTriangular.Construction.near_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/NearSigns.lean",
+      "line": 118
+    },
+    "OAI.AtomicTriangular.Construction.near_positive_polynomial": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/OrdinaryComparison.lean",
+      "line": 25
+    },
+    "OAI.AtomicTriangular.Construction.near_negative_polynomial": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/OrdinaryComparison.lean",
+      "line": 71
+    },
+    "OAI.AtomicTriangular.Construction.gaussian_ordinary_lower": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/OrdinaryComparison.lean",
+      "line": 120
+    },
+    "OAI.AtomicTriangular.Construction.near_positive_deleted": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/OrdinaryComparison.lean",
+      "line": 147
+    },
+    "OAI.AtomicTriangular.Construction.near_ordinary_deleted": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/OrdinaryComparison.lean",
+      "line": 153
+    },
+    "OAI.AtomicTriangular.Construction.exceptional_adjusted_nonneg": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalComparison.lean",
+      "line": 35
+    },
+    "OAI.AtomicTriangular.Construction.exceptional_rational_comparison": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalComparison.lean",
+      "line": 78
+    },
+    "OAI.AtomicTriangular.Construction.gaussian_deleted_right": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/GaussianDeleted.lean",
+      "line": 81
+    },
+    "OAI.AtomicTriangular.Construction.gaussian_deleted_nonneg": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/GaussianDeleted.lean",
+      "line": 25
+    },
+    "OAI.AtomicTriangular.Construction.near_error_arithmetic": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/DeletedAccuracy.lean",
+      "line": 41
+    },
+    "OAI.AtomicTriangular.Construction.deleted_accuracy": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/DeletedAccuracy.lean",
+      "line": 45
+    },
+    "OAI.AtomicTriangular.Construction.finiteTaylor_error": {
+      "path": "lean/OAI/Analysis/Triangular/Taylor/FiniteTaylorError.lean",
+      "line": 50
+    },
+    "OAI.AtomicTriangular.Construction.deletedSecond_identity": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 11
+    },
+    "OAI.AtomicTriangular.Construction.actualJ0_jets": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 18
+    },
+    "OAI.AtomicTriangular.Construction.farK": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 30
+    },
+    "OAI.AtomicTriangular.Construction.actualJ0_deleted": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 32
+    },
+    "OAI.AtomicTriangular.Construction.far_signs_of_barrier": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 45
+    },
+    "OAI.AtomicTriangular.Construction.middle_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 66
+    },
+    "OAI.AtomicTriangular.Construction.later_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 82
+    },
+    "OAI.AtomicTriangular.Construction.global_signs": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/FarSigns.lean",
+      "line": 92
+    },
+    "OAI.AtomicTriangular.Construction.realP_local_strict": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/SineGlobal.lean",
+      "line": 11
+    },
+    "OAI.AtomicTriangular.Construction.realP_far_lower": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/SineGlobal.lean",
+      "line": 25
+    },
+    "OAI.AtomicTriangular.Construction.realP_middle_lower": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/SineGlobal.lean",
+      "line": 67
+    },
+    "OAI.AtomicTriangular.Construction.rawConstantCurvature_antitone": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FarCurvature.lean",
+      "line": 41
+    },
+    "OAI.AtomicTriangular.Construction.transformedP_curvature": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FarCurvature.lean",
+      "line": 48
+    },
+    "OAI.AtomicTriangular.Construction.actualJ_decompose": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FarCurvature.lean",
+      "line": 82
+    },
+    "OAI.AtomicTriangular.Construction.actualJ0_curvature": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FarCurvature.lean",
+      "line": 93
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.curvatureConstant0_bound": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/CurvatureSums.lean",
+      "line": 106
+    },
+    "OAI.AtomicTriangular.Construction.pairJ_curvature": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/CurvatureEnvelope.lean",
+      "line": 75
+    },
+    "OAI.AtomicTriangular.Schur.neumann_equation": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Schur.lean",
+      "line": 12
+    },
+    "OAI.AtomicTriangular.Schur.neumann_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Schur.lean",
+      "line": 18
+    },
+    "OAI.AtomicTriangular.Schur.solution_equations": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/Schur.lean",
+      "line": 45
+    },
+    "OAI.AtomicTriangular.Construction.Boperator_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 26
+    },
+    "OAI.AtomicTriangular.Construction.Coperator_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 35
+    },
+    "OAI.AtomicTriangular.Construction.Doperator_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 44
+    },
+    "OAI.AtomicTriangular.Construction.Lplus_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 70
+    },
+    "OAI.AtomicTriangular.Construction.Lminus_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 72
+    },
+    "OAI.AtomicTriangular.Construction.Lplus_left_inverse": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 74
+    },
+    "OAI.AtomicTriangular.Construction.Lminus_left_inverse": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/BlockOperators.lean",
+      "line": 77
+    },
+    "OAI.AtomicTriangular.Construction.AC_bound": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/RepetitionOperators.lean",
+      "line": 38
+    },
+    "OAI.AtomicTriangular.Construction.AC_all_bound": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/RepetitionOperators.lean",
+      "line": 44
+    },
+    "OAI.AtomicTriangular.Construction.splitOperator_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ConcreteSchur.lean",
+      "line": 40
+    },
+    "OAI.AtomicTriangular.Construction.splitQ_lt": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ConcreteSchur.lean",
+      "line": 39
+    },
+    "OAI.AtomicTriangular.Construction.correctionTail_equation": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ConcreteSchur.lean",
+      "line": 60
+    },
+    "OAI.AtomicTriangular.Construction.correctionTail_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ConcreteSchur.lean",
+      "line": 64
+    },
+    "OAI.AtomicTriangular.Construction.correctionFinite_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ConcreteSchur.lean",
+      "line": 83
+    },
+    "OAI.AtomicTriangular.Construction.coefficientInput": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 23
+    },
+    "OAI.AtomicTriangular.Construction.extendFiniteError": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 31
+    },
+    "OAI.AtomicTriangular.Construction.extendFiniteError_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 34
+    },
+    "OAI.AtomicTriangular.Construction.actualTrigonometric_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 49
+    },
+    "OAI.AtomicTriangular.Construction.correctionFinite_plus": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 58
+    },
+    "OAI.AtomicTriangular.Construction.correctionFinite_minus": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualInput.lean",
+      "line": 63
+    },
+    "OAI.AtomicTriangular.Construction.actualTail_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualCorrection.lean",
+      "line": 116
+    },
+    "OAI.AtomicTriangular.Construction.actualFiniteError_norm": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualCorrection.lean",
+      "line": 125
+    },
+    "OAI.AtomicTriangular.Construction.CallOperator_extend": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualTail.lean",
+      "line": 34
+    },
+    "OAI.AtomicTriangular.Construction.AallOperator_extend": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/ActualTail.lean",
+      "line": 46
+    },
+    "OAI.AtomicTriangular.Construction.inputJJet_row_direct_negative": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FiniteProjection.lean",
+      "line": 42
+    },
+    "OAI.AtomicTriangular.Construction.finiteRow_sum": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FiniteAssembly.lean",
+      "line": 10
+    },
+    "OAI.AtomicTriangular.Construction.inputJJet_row_transformed": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/FiniteAssembly.lean",
+      "line": 60
+    },
+    "OAI.AtomicTriangular.Construction.inputJJet_tail_direct_negative": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/TailCoordinates.lean",
+      "line": 71
+    },
+    "OAI.AtomicTriangular.Construction.inputJJet_tail_transformed": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/TailInterpolation.lean",
+      "line": 11
+    },
+    "OAI.AtomicTriangular.Construction.pairJJet_negative": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/TailInterpolation.lean",
+      "line": 28
+    },
+    "OAI.AtomicTriangular.Construction.negativeJet_re": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/DirectCoordinates.lean",
+      "line": 10
+    },
+    "OAI.AtomicTriangular.Construction.Q_node_ne": {
+      "path": "lean/OAI/Analysis/Triangular/Construction/DirectCoordinates.lean",
+      "line": 53
+    },
+    "OAI.AtomicTriangular.Construction.inputSchwartz": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/Regularity.lean",
+      "line": 166
+    },
+    "OAI.AtomicTriangular.Construction.inputSchwartz_apply": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/Regularity.lean",
+      "line": 172
+    },
+    "OAI.AtomicTriangular.Construction.pairSchwartz": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/FourierPair.lean",
+      "line": 61
+    },
+    "OAI.AtomicTriangular.Construction.pairSchwartz_radial": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/FourierPair.lean",
+      "line": 87
+    },
+    "OAI.AtomicTriangular.Construction.pairSchwartz_fourier": {
+      "path": "lean/OAI/Analysis/Triangular/Schwartz/FourierPair.lean",
+      "line": 91
+    },
+    "OAI.AtomicTriangular.Construction.pairJJet_iterated": {
+      "path": "lean/OAI/Analysis/Triangular/Taylor/WaveFunction.lean",
+      "line": 65
+    },
+    "OAI.AtomicTriangular.Construction.pairJ_contDiff": {
+      "path": "lean/OAI/Analysis/Triangular/Taylor/WaveFunction.lean",
+      "line": 72
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_0_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs00.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_1_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs01.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_1_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs01.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_2_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs02.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_2_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs02.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_3_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs03.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_3_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs03.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_4_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs04.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_4_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs04.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_5_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs05.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_5_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs05.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_6_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs06.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_0_6_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs06.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_0_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs10.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_0_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs10.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_1_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs11.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_1_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs11.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_2_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs12.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_2_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs12.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_3_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs13.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_3_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs13.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_4_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs14.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_4_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs14.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_5_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs15.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_5_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs15.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_6_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs16.lean",
+      "line": 273
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.ordinary_sign_1_6_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/Signs16.lean",
+      "line": 541
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_0": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalSign0.lean",
+      "line": 578
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_1": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalSign1.lean",
+      "line": 578
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_2": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalSign2.lean",
+      "line": 578
+    },
+    "OAI.AtomicTriangular.FiniteCertificate.exceptional_sign_3": {
+      "path": "lean/OAI/Analysis/Triangular/Signs/ExceptionalSign3.lean",
+      "line": 578
+    }
+  },
+  "missing_declarations": [],
+  "counts_by_axiom_set": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 124
+    }
+  ],
+  "sorryAx_declarations": []
+}

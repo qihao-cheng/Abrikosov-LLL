@@ -1,0 +1,9 @@
+*.md text eol=lf
+*.py text eol=lf
+*.lean text eol=lf
+*.json text eol=lf
+*.tex text eol=lf
+*.toml text eol=lf
+lean/lake-manifest.json -text
+# The computation record hashes the archived bytes of this output.
+boundary-physics/density-readout.json -text

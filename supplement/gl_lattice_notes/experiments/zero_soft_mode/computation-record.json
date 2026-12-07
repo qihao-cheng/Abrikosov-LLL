@@ -1,0 +1,44 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Zeros along a phase variation",
+    "file": "README.md",
+    "sha256": "dc08eda5a18e151cd6e414302787a0ecdcc73dcc5f37277f187af18c8229d4f4",
+    "deliverables": [
+      "results.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "zero_shift.py",
+    "command_or_input": "python zero_shift.py",
+    "original_record_date_utc": "2026-11-04T08:01:24.086045+00:00",
+    "software": "Python3.12.7; mpmath1.3.0",
+    "seed": null,
+    "output_timings": {
+      "results.json": {
+        "total_seconds": 24.640141700045206
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "results.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "dc08eda5a18e151cd6e414302787a0ecdcc73dcc5f37277f187af18c8229d4f4"
+    },
+    {
+      "role": "result",
+      "path": "results.json",
+      "sha256": "7eb1c95d5fd98cb2694160f1a06048e25f005685b37b23e2cc0845165c71311d"
+    },
+    {
+      "role": "code",
+      "path": "zero_shift.py",
+      "sha256": "692853fc2ed87181df570f9b1f5e5642cb915027a2ef14b4af0663185b396ae7"
+    }
+  ]
+}

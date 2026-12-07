@@ -1,0 +1,97 @@
+{
+  "command": "python measure_moments.py",
+  "seconds": 0.09708599999976286,
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "python": "3.12.7",
+  "seed": null,
+  "J_A": -0.9202893061051425,
+  "ordered_log_coefficient": -0.05560530494339233,
+  "theta_sum_cutoff": 12,
+  "data": [
+    {
+      "n": 128,
+      "seed": 0,
+      "moment": 0.029535046329664118,
+      "ordered_short_pairs": 426,
+      "trial_J_minus_JA": 0.010088146904979611
+    },
+    {
+      "n": 128,
+      "seed": 47,
+      "moment": 0.030122244476337084,
+      "ordered_short_pairs": 454,
+      "trial_J_minus_JA": 0.010338830027289747
+    },
+    {
+      "n": 500,
+      "seed": 0,
+      "moment": 0.023560397586564297,
+      "ordered_short_pairs": 1710,
+      "trial_J_minus_JA": 0.006891783513423677
+    },
+    {
+      "n": 500,
+      "seed": 47,
+      "moment": 0.022750465473906047,
+      "ordered_short_pairs": 1618,
+      "trial_J_minus_JA": 0.006950950770788333
+    },
+    {
+      "n": 1024,
+      "seed": 0,
+      "moment": 0.025579279741008647,
+      "ordered_short_pairs": 3458,
+      "trial_J_minus_JA": 0.006750804011912637
+    },
+    {
+      "n": 1024,
+      "seed": 47,
+      "moment": 0.017845788082040945,
+      "ordered_short_pairs": 3312,
+      "trial_J_minus_JA": 0.0052703349539886535
+    },
+    {
+      "n": 1600,
+      "seed": 0,
+      "moment": 0.015283117668477047,
+      "ordered_short_pairs": 5178,
+      "trial_J_minus_JA": 0.004535176928887497
+    },
+    {
+      "n": 1600,
+      "seed": 47,
+      "moment": 0.017085568980610515,
+      "ordered_short_pairs": 5014,
+      "trial_J_minus_JA": 0.005013934513893092
+    },
+    {
+      "n": 2500,
+      "seed": 0,
+      "moment": 0.01600094508835534,
+      "ordered_short_pairs": 7580,
+      "trial_J_minus_JA": 0.004372737962517137
+    },
+    {
+      "n": 2500,
+      "seed": 47,
+      "moment": 0.013734585498798952,
+      "ordered_short_pairs": 7952,
+      "trial_J_minus_JA": 0.0039707872813077305
+    },
+    {
+      "n": 4096,
+      "seed": 0,
+      "moment": 0.012684717474279702,
+      "ordered_short_pairs": 12766,
+      "trial_J_minus_JA": 0.003529800862729582
+    },
+    {
+      "n": 4096,
+      "seed": 47,
+      "moment": 0.013305864257193193,
+      "ordered_short_pairs": 12722,
+      "trial_J_minus_JA": 0.00379498176248938
+    }
+  ]
+}

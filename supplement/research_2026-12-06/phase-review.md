@@ -1,0 +1,29 @@
+# AI red-team review of the phase results
+
+**Scope.** This is an AI mathematical review of [the phase supplement](phase.md). It includes a separate cross-check by the integrating agent, which considered the winding estimate, the strict fourth-order projective-distance correction, and the choice of Bloch branch. It has no status as an independent non-GPT review.
+
+| Possible failure | Check or boundary |
+|---|---|
+| The Fourier row expansion has both signs; the fourth-order form need not be positive termwise. | Equation (4) follows by differentiating the already proven *full* energy comparison. All replacements in the remainder bound use absolute Gaussian weights. No positivity of an individual signed term is needed. |
+| A slowly varying sequence of ratios can have high winding. | The product of the ratios equals one. Subtracting the mean of a common short-arc lift removes an exact character. The lift of the remaining phase closes on the finite cycle. |
+| The neighborhood needed to identify the nearest triangular ray can collapse with \(m\). | It is used only for the upper bound with \(m\) fixed and amplitude tending to zero. The global lower bound compares to one known character; allowing every other orientation can only decrease the distance. |
+| A uniform additive remainder could swamp the estimate when \(d\to0\). | Near any putative improvement the \(L^2\) and sup bounds on second differences both contain \(d\). The error is \(Cd^4m^{-7}\); the projective chord improvement is bounded below by \(c\lambda_md^4\). Strictness survives arbitrarily small positive \(d\). |
+| The local Hessian may have a factor of two or a complex phase in the mixed block. | The coefficient used is the Taylor coefficient, i.e. one half of the real Hessian. On the \(a_2\) symmetry axis the Gaussian sum \(C(t)\) is real. Its positive value near zero and \(c_{-t}=-\bar c_t\) select the smaller eigenvalue. |
+| A shear prediction obtained by differencing the \(O(m^{-2})\) zero-position remainder may err at leading order. | For \(C^3\) phases the remainder has derivative \(O(m^{-2})\) in the **slow** coordinate \(x=r/m\). Its row difference is \(O(m^{-3})\), proved by differentiating the actual simple-root equation. Only the position statement uses merely \(C^2\). |
+| A comparison translation, rotated orientation, zero near the cut of a fundamental cell, or multiple zero could defeat sharpness. | Quotient distances are computed with lifts; the local Rouché disks are disjoint modulo \(mA\) and exhaust the multiplicity count. On powers of two the norm-form argument excludes any other orientation. A best translation is \(O(m^{-1})\) modulo \(A\), giving the unique pointwise nearest matching and hence the variance formula. |
+| Changing holonomy or mean density can rescale the constant. | The family and all comparison fields move together under magnetic translation. \(c_{\rm ph}\) uses ordinary unit \(L^2(Q_m)\) normalization. The contact-energy interpretation rescales both fields to the same mean particle density and uses \(g\bar n^2/2\) times \(\beta\). |
+| A homogeneous shear and a modulated phase might give different engineering-strain conventions. | For \(S_\gamma(x,y)=(x+\gamma y,y)\), expanding \(\Theta(S_\gamma A)\) gives coefficient \(\pi^2 M_4/4-\pi M_2/2\), where \(M_j=\sum_{a\in A}|a|^j e^{-\pi|a|^2}\). Sixfold symmetry gives the orbit averages \(x^2y^2=|a|^4/8,\ y^2=|a|^2/2\); Poisson summation gives \(2\pi M_2=\Theta_\triangle\). The resulting coefficient is exactly \(\kappa_\triangle/(4\pi^2)\). Multiplication by \(g\bar n^2/2\) recovers (10), including its factor of two. |
+
+**Numerical sign and scale check.** For \(\phi(x)=0.5\cos(2\pi x)\), direct summation of the manuscript's \(W_r\) and a discrete Fourier transform give the following values. These checks are separate from the proof. The maximum absolute difference between the independently computed \(H(1/m)\) and \(L_-(a_2/m)\) was less than \(10^{-15}\). [Reproducible code](phase-computation/check_phase.py) · [Full outputs](phase-computation/results.json) · [Computation record](phase-computation/computation-record.json)
+
+| \(m\) | \(m^4\delta\) | \(m^4 H(1/m)\) |
+|---:|---:|---:|
+| 8 | 1.406725 | 11.314035 |
+| 16 | 1.527453 | 12.224019 |
+| 32 | 1.557654 | 12.461517 |
+| 64 | 1.565189 | 12.521533 |
+| Proved limit, evaluated numerically | 1.567700 | 12.541596 |
+
+**Generality.** Even arbitrarily low global energy excess on a general torus need not control a phase list: a general pure state has several occupied rows and varying amplitudes. Neither the common phase-ratio lift nor the scalar Hessian multiplier applies to such states. This is the precise point blocking the lower bound for \(c_{\rm all}\) by this route. Similarly, without the phase restriction, the zero-matching threshold would require a substitute for the uniform local Fourier approximation to one translated primitive profile. The proof gives the sufficient threshold \(m\ge10^6\) for equality of the restricted global constant with the Hessian slope. The individual estimates use \(448^4/12<4\cdot10^9\), \(c_M=2^{-19}\), and \(\lambda_m\ge m^{-4}/5\); substitution gives a strict margin at that threshold. The optimal threshold remains undetermined.
+
+**Physical reference check.** The primary-source search on 2026-12-06 used the queries “vortex lattice lowest Landau level thermal fluctuations softness Sinova Hanna MacDonald Tkachenko mode phase Baym vortex lattice elasticity rapidly rotating condensates shear” and “0.1191 shear lowest Landau level vortex lattice elastic energy C2 Baym Pethick Gifford”. Sonin's equations (13)–(14) use the engineering-shear convention of (10); Baym includes the independent hydrodynamic ingredients needed for a frequency. The comparison identifies a physical normalization. [Sonin](https://arxiv.org/pdf/cond-mat/0411641#page=3) · [Baym](https://arxiv.org/abs/cond-mat/0308342)

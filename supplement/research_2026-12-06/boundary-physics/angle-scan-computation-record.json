@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "host": "NERSC Perlmutter login node",
+  "scheduler_jobs": 0,
+  "simultaneous_optimization_processes": 1,
+  "environment": {"OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","MPLBACKEND":"Agg"},
+  "versions": {"python":"3.12.9","numpy":"2.3.2","scipy":"1.17.1"},
+  "commands_in_order": [
+    "python angle-scan.py --stage primary",
+    "python angle-scan.py --stage expanded",
+    "python angle-scan.py --stage third",
+    "python angle-scan.py --stage stress",
+    "python angle-scan-audit.py",
+    "python angle-scan-continuation.py",
+    "python angle-scan-audit.py --continuation",
+    "python angle-scan-figure.py --endpoints wall-data.json",
+    "python angle-scan-observable.py"
+  ],
+  "host_command_prefix": "nice -n 10",
+  "local_postprocessing": "The small finite Fourier sum in angle-scan-observable.py was run locally. Its execution environment and elapsed time are in angle-scan-observable.json.",
+  "initial_random_seeds": [101,132,177,201,223],
+  "continuation_random_seeds": [19413,47811],
+  "elapsed_seconds": {"initial_retained_cells":52.40,"continued_retained_cells":69.98,"independent_realspace_initial":0.72,"independent_realspace_continued":1.20},
+  "time_convention": "Sum of elapsed times recorded for the retained cells. Excludes SSH transfers, superseded retries, plotting and endpoint calculations.",
+  "wall_solver_sha256": "8dbd7ca7e5a4100e57d645cb8f970a2809b8057e8dfcb030fe9c1707bbe1410d",
+  "initial_wrapper_sha256": "a9ae72a9c69c5548c841244f5619ba928453b33a31a5a14a0821b56255c9377f",
+  "wrapper_after_adding_stress_grid_sha256": "789408f1e50e0f46ae2d6cc378c8aecf43bc788b20a080d3948ee894f4c91e2d",
+  "continuation_after_adding_polishing_sha256": "ac6d8c9951d0e0dfa877a74d9dbd8d3fea8bfec8cb421f8f046443914b5213ac",
+  "data": ["angle-scan-data.json","angle-scan-continuation.json","angle-scan-realspace.json","angle-scan-reconstruction-check.json","angle-scan-observable.json"],
+  "status": "Numerical evidence. Finite normal buffer, prescribed tangential period and far crystal, unconstrained complex active coefficients; no certified global minimum."
+}

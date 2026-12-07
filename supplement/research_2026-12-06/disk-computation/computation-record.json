@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-06T19:44:12.579599+00:00",
+  "task": {
+    "file": "README.md",
+    "sha256": "3aea0394538358641b3b72665f78691c7d4101abde644639dffe6521b32dd966",
+    "object": "Area-one triangular crystal gradient under a circular LLL observation window",
+    "deliverables": [
+      "Trial bound for every disk radius",
+      "Certified infinite-sum enclosures for S, Q_err, and the asymptotic trial constant"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Uniform magnetic field of 2π in area-one coordinates",
+      "Free entire LLL trial fields and circular window",
+      "One-flux primitive triangular form factor"
+    ],
+    "domain": "Integer arithmetic; complex magnetic plane; positive radius",
+    "precision": {
+      "mode": "interval",
+      "working_digits": 308,
+      "target_tolerance": "1e-12 on the surface response, with explicit mathematical tails"
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "Integer enclosure arithmetic in Wolfram Language"
+      ],
+      "existence_evidence": "Integer sums and interval methods",
+      "local_availability": "unavailable",
+      "availability_evidence": "Local backend inventory found no callable installation."
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "RealIntervalField"
+      ],
+      "existence_evidence": "Interval arithmetic over the real numbers",
+      "local_availability": "unavailable",
+      "availability_evidence": "Local backend inventory found no native Sage executable."
+    },
+    "python": {
+      "candidate_implementations": [
+        "Pure integer dyadic intervals; Fraction and isqrt"
+      ],
+      "existence_evidence": "verify.py implements every interval operation and the two truncation tails.",
+      "local_availability": "available",
+      "availability_evidence": "Python 3.13.1 ran the calculation and independent convolution."
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "backend_version": "CPython 3.13.1",
+    "selection_reason": "Exact large integers and fractions suffice with elementary analytic error estimates.",
+    "fallback_reason": "not-required"
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "PowerShell / local Python",
+    "command_or_input": "python verify.py --output result.json",
+    "code_artifact": "verify.py",
+    "wall_time_seconds": 3.577982,
+    "random_seeds": []
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "verify.py",
+      "sha256": "ff279a6519c6a197603eaaece64ad2429599df0703ee47383de439404d87ad38"
+    },
+    {
+      "role": "result",
+      "path": "result.json",
+      "sha256": "0322580b4a00ae94c56b50ce5505acb33680cd7d86f69fc250e19daf1b203f3a"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "0.001024389074 <= S <= 0.001024389075. The first-shell phase estimate and the quartic gain give a one-sided asymptotic coefficient bound exceeding 0.000254381473. Finite-radius enclosures are given at 5, 10 and 20.",
+    "result_artifact": "result.json"
+  },
+  "verification": {
+    "methods": [
+      "Outward-rounded exact dyadic endpoints, with analytic bounds for the omitted lattice and Landau-level tails.",
+      "Independent density Fourier convolution for the squared source norm, compared at full interval precision.",
+      "Strict integer endpoint inequalities check the lower bound and the 99.6% sixth-level share."
+    ],
+    "evidence_level": "proof-certificate",
+    "residual_or_error": "1024-bit integer interval evaluation, omitted lattice error per amplitude < 1e-60, squared-level tail <=676*(3/4)^121.",
+    "limitations": [
+      "The enclosed response is a one-direction trial observable. The existence and exact value of the optimal disk surface coefficient are open."
+    ]
+  },
+  "public_metadata": "SHA-256 artifact digests describe the public files. Recorded calculations and exit statuses retain their original dates."
+}

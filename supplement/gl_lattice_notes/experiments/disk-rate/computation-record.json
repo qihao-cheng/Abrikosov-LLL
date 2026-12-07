@@ -1,0 +1,427 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Free polynomial competitors in disks",
+    "file": "README.md",
+    "sha256": "c9bf88cdd84122eb2ee81c8810a7f7d7918e734d73040f477cbd233305f9e7f0",
+    "deliverables": [
+      "summary.csv"
+    ]
+  },
+  "execution": {
+    "code_artifact": "disk_opt.py",
+    "command_or_input": "python disk_opt.py --radii 2 3 4 5 6 8 10 12 16 --maxiter 640\npython disk_opt.py --radii 20 24 --maxiter 450\npython disk_opt.py --radii 32 40 --maxiter 320\npython disk_opt.py --radii 48 --maxiter 240\npython disk_opt.py --radii 64 --maxiter 160 --starts triangle translated\npython disk_opt.py --radii 3 6 10 16 --margin 9 --maxiter 1100 --starts triangle translated\npython check_large.py\npython summarize.py",
+    "original_record_date_utc": "2026-11-18T19:59:04.097575+00:00",
+    "software": "{'python': '3.12.7', 'numpy': '1.26.4', 'scipy': '1.13.1', 'numba': '0.60.0'}",
+    "seed": 20261118,
+    "per_radius_wall_seconds": [
+      {
+        "R": 2.0,
+        "margin": 5.0,
+        "seconds": 0.08938820000003034
+      },
+      {
+        "R": 3.0,
+        "margin": 5.0,
+        "seconds": 0.4230611000002682
+      },
+      {
+        "R": 4.0,
+        "margin": 5.0,
+        "seconds": 0.3880407999995441
+      },
+      {
+        "R": 5.0,
+        "margin": 5.0,
+        "seconds": 0.6042377000003398
+      },
+      {
+        "R": 6.0,
+        "margin": 5.0,
+        "seconds": 0.904279299999871
+      },
+      {
+        "R": 8.0,
+        "margin": 5.0,
+        "seconds": 1.3203303000000233
+      },
+      {
+        "R": 10.0,
+        "margin": 5.0,
+        "seconds": 2.975612000000183
+      },
+      {
+        "R": 12.0,
+        "margin": 5.0,
+        "seconds": 4.764396800000213
+      },
+      {
+        "R": 16.0,
+        "margin": 5.0,
+        "seconds": 12.70168190000004
+      },
+      {
+        "R": 20.0,
+        "margin": 5.0,
+        "seconds": 15.931141200000638
+      },
+      {
+        "R": 24.0,
+        "margin": 5.0,
+        "seconds": 24.183593499999915
+      },
+      {
+        "R": 32.0,
+        "margin": 5.0,
+        "seconds": 42.305705800000396
+      },
+      {
+        "R": 40.0,
+        "margin": 5.0,
+        "seconds": 71.73098639999989
+      },
+      {
+        "R": 48.0,
+        "margin": 5.0,
+        "seconds": 101.41570910000064
+      },
+      {
+        "R": 64.0,
+        "margin": 5.0,
+        "seconds": 118.48147269999936
+      },
+      {
+        "R": 3.0,
+        "margin": 9.0,
+        "seconds": 0.5421355999997104
+      },
+      {
+        "R": 6.0,
+        "margin": 9.0,
+        "seconds": 0.7650469000000157
+      },
+      {
+        "R": 10.0,
+        "margin": 9.0,
+        "seconds": 2.733699699999306
+      },
+      {
+        "R": 16.0,
+        "margin": 9.0,
+        "seconds": 10.39819129999978
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "numba": "0.60.0"
+    },
+    "seed_rule": "20261118+int(100*R)+int(10*margin)",
+    "output_timings": {
+      "result-R10-m5.json": {
+        "seconds": 2.975612000000183
+      },
+      "result-R10-m9.json": {
+        "seconds": 2.733699699999306
+      },
+      "result-R12-m5.json": {
+        "seconds": 4.764396800000213
+      },
+      "result-R16-m5.json": {
+        "seconds": 12.70168190000004
+      },
+      "result-R16-m9.json": {
+        "seconds": 10.39819129999978
+      },
+      "result-R2-m5.json": {
+        "seconds": 0.08938820000003034
+      },
+      "result-R20-m5.json": {
+        "seconds": 15.931141200000638
+      },
+      "result-R24-m5.json": {
+        "seconds": 24.183593499999915
+      },
+      "result-R3-m5.json": {
+        "seconds": 0.4230611000002682
+      },
+      "result-R3-m9.json": {
+        "seconds": 0.5421355999997104
+      },
+      "result-R32-m5.json": {
+        "seconds": 42.305705800000396
+      },
+      "result-R4-m5.json": {
+        "seconds": 0.3880407999995441
+      },
+      "result-R40-m5.json": {
+        "seconds": 71.73098639999989
+      },
+      "result-R48-m5.json": {
+        "seconds": 101.41570910000064
+      },
+      "result-R5-m5.json": {
+        "seconds": 0.6042377000003398
+      },
+      "result-R6-m5.json": {
+        "seconds": 0.904279299999871
+      },
+      "result-R6-m9.json": {
+        "seconds": 0.7650469000000157
+      },
+      "result-R64-m5.json": {
+        "seconds": 118.48147269999936
+      },
+      "result-R8-m5.json": {
+        "seconds": 1.3203303000000233
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "summary.csv",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "result",
+      "path": "best-R10-m5.npy",
+      "sha256": "b091bbc355735ec61d4bc5e06c840340511164316a92a642886cbce19a7283d0"
+    },
+    {
+      "role": "result",
+      "path": "best-R10-m9.npy",
+      "sha256": "8063a7d3b338e622425e99f750eef52c4dbe8c6f8412c7f20873ed83fe17f298"
+    },
+    {
+      "role": "result",
+      "path": "best-R12-m5.npy",
+      "sha256": "05b42bd0bc6d3c6f1d43e1cbf53e9030b8802f432332503a9a622cca03fa46b9"
+    },
+    {
+      "role": "result",
+      "path": "best-R16-m5.npy",
+      "sha256": "2f0d1a8a69d0e771d0663efddf96c7bdb587c62b16c40cae5e29b6774c0cf4f4"
+    },
+    {
+      "role": "result",
+      "path": "best-R16-m9.npy",
+      "sha256": "ac131f5c5c000b698cba5fb5dbf0e8bf6187df5840535c5f69e4ab4606f23123"
+    },
+    {
+      "role": "result",
+      "path": "best-R2-m5.npy",
+      "sha256": "b2d7bbba857cae88652defcb2cb2ce2855c479c6e149cc22e3314439b5828ce8"
+    },
+    {
+      "role": "result",
+      "path": "best-R20-m5.npy",
+      "sha256": "5d86e341792ec899f6cf6ec555ae9904d3fcac051d155eae851393d2ccfbe76a"
+    },
+    {
+      "role": "result",
+      "path": "best-R24-m5.npy",
+      "sha256": "0ab2b397a3b73f51089333270568472beec475e47e2d6002a90efd2b29c8d5a5"
+    },
+    {
+      "role": "result",
+      "path": "best-R3-m5.npy",
+      "sha256": "4e926e25ac5356e7745e2861a248afea64ee37f448aa99a39b6aef2a40be38d0"
+    },
+    {
+      "role": "result",
+      "path": "best-R3-m9.npy",
+      "sha256": "529f9d5a49e684d4e1ee344c46fec3497360395f4d3914a8982537aa1f2b0cad"
+    },
+    {
+      "role": "result",
+      "path": "best-R32-m5.npy",
+      "sha256": "d768a7b1bd72e5980f8b6b0d49ab27aeb245e16d5773e19209d984177f16e721"
+    },
+    {
+      "role": "result",
+      "path": "best-R4-m5.npy",
+      "sha256": "50d6e34b5f59512b279d74a896f3a6b0b2cff102d5642d794f858a43fe159cb5"
+    },
+    {
+      "role": "result",
+      "path": "best-R40-m5.npy",
+      "sha256": "4020d63db702fc9acebe92e9d5216a7a969da014f07cf7015a8195da4a609eb6"
+    },
+    {
+      "role": "result",
+      "path": "best-R48-m5.npy",
+      "sha256": "5bb4ea09c93c6a8330c36ea46df0cb17aee992c985c2d5d9e455b4037825caf1"
+    },
+    {
+      "role": "result",
+      "path": "best-R5-m5.npy",
+      "sha256": "3fc7f499d3cf842cdc78ec574b32fab197668cf0d5e830fd0b608e69b26fc732"
+    },
+    {
+      "role": "result",
+      "path": "best-R6-m5.npy",
+      "sha256": "0d69d2c0cf71cda29c049aacd8ae7eeadf8bbaff506659958870baa06b609e87"
+    },
+    {
+      "role": "result",
+      "path": "best-R6-m9.npy",
+      "sha256": "a76803a3b460fadf7d6493327fe79e654f7b84f1654964f784915168497f2919"
+    },
+    {
+      "role": "result",
+      "path": "best-R64-m5.npy",
+      "sha256": "c49df3cdcf787cf1bb67a0e2764d97579ccc960546f2d049a54708823ef21867"
+    },
+    {
+      "role": "result",
+      "path": "best-R8-m5.npy",
+      "sha256": "6c6a3b1747a5bea5ab02eba66e26db27e0aa47e6562fd102c468f06d058cd147"
+    },
+    {
+      "role": "code",
+      "path": "check_large.py",
+      "sha256": "2887003c06cbae4004336739399f8bba517f68cc45415eb529841c85a8a41d45"
+    },
+    {
+      "role": "result",
+      "path": "checks.json",
+      "sha256": "7e1f40225ace286f61264adefe456f160a75f85e14215dabdb3e3819a5c8c04e"
+    },
+    {
+      "role": "result",
+      "path": "disk-rate.pdf",
+      "sha256": "93a7a83da7f0915db8c26466807ad3a6cbcf1a17cda745fc46025cde6c234c28"
+    },
+    {
+      "role": "code",
+      "path": "disk_opt.py",
+      "sha256": "bf84b8724f9b3472b69e4711a5443f19f17f23afdd52d297023340cee608bc45"
+    },
+    {
+      "role": "result",
+      "path": "fits.json",
+      "sha256": "a1660c341006d17b07a4cf24f683de14ea7a15eb358d27d726dcec586adafb8c"
+    },
+    {
+      "role": "result",
+      "path": "large-checks.json",
+      "sha256": "d981e0811c3d059bf312fc6c2528bb3e910c2fa328e4193af7589cfa52e0d363"
+    },
+    {
+      "role": "code",
+      "path": "plot_disk.py",
+      "sha256": "e12084430ba0623cb95b0a02cf16bb2ca163a85c102f193ec76c438a8221fbc8"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "c9bf88cdd84122eb2ee81c8810a7f7d7918e734d73040f477cbd233305f9e7f0"
+    },
+    {
+      "role": "result",
+      "path": "result-R10-m5.json",
+      "sha256": "313f80b8549c71791239399c64023be429441afe9a1c30ebfe46b2a780b9c373"
+    },
+    {
+      "role": "result",
+      "path": "result-R10-m9.json",
+      "sha256": "3c1e0d0b6a4ba38374b2b737ed6cb18c5f78275a53d8fda6e332ef547d16952b"
+    },
+    {
+      "role": "result",
+      "path": "result-R12-m5.json",
+      "sha256": "057fe5250dffd83cda9feeb54a2d2ca497918c3e6b6258fae9e5884420fd0f88"
+    },
+    {
+      "role": "result",
+      "path": "result-R16-m5.json",
+      "sha256": "cfb213070eebbfd1527cbbafe5fd76389c7e722e4f094ac650610abc9540eae5"
+    },
+    {
+      "role": "result",
+      "path": "result-R16-m9.json",
+      "sha256": "a6919a8e893941e7e9b8adc4f357f6f34a6195561028d54a611d3fbcc8db59f4"
+    },
+    {
+      "role": "result",
+      "path": "result-R2-m5.json",
+      "sha256": "af833de6b7d2109ec0e557c10bbe697c5a48d110dc449fb8d0cf204501d9c425"
+    },
+    {
+      "role": "result",
+      "path": "result-R20-m5.json",
+      "sha256": "6b15918a5300795758f930083b7ee0e9ae438f1278ff2f5f73f2aee3700064cf"
+    },
+    {
+      "role": "result",
+      "path": "result-R24-m5.json",
+      "sha256": "35f4ef4338692c96ed8ac441e04456e05660d1b0a3970be12c24e6db04d2b5f3"
+    },
+    {
+      "role": "result",
+      "path": "result-R3-m5.json",
+      "sha256": "2a6d7b27fb85144d98a67a6a66d1d5c3d0d32ec221b2342fd78d0ff61f52062d"
+    },
+    {
+      "role": "result",
+      "path": "result-R3-m9.json",
+      "sha256": "dae6c36fb9159ad95444570f1019fb1589cbe9c1de501bc7f2e53fd065870c0b"
+    },
+    {
+      "role": "result",
+      "path": "result-R32-m5.json",
+      "sha256": "0aee316bdeb916e620bfcbd715177d30e266a28e9e0e83c9d7a62c9c0da4c8ca"
+    },
+    {
+      "role": "result",
+      "path": "result-R4-m5.json",
+      "sha256": "99d51bbe34979a3bbc4e01800631021c0504b171ea19214a336cc9b13d8ac5d9"
+    },
+    {
+      "role": "result",
+      "path": "result-R40-m5.json",
+      "sha256": "23df68cc537119c5d3cdf2bd2d8df2249909e47beec64a617072284149f2fd89"
+    },
+    {
+      "role": "result",
+      "path": "result-R48-m5.json",
+      "sha256": "9cf9cfd037bc0cb273299c5bcdb455b740060cc0ff43fde06bafbaa8dd382aaf"
+    },
+    {
+      "role": "result",
+      "path": "result-R5-m5.json",
+      "sha256": "2ba174cbebb049919a53652026f147dffd5d192cf556d6bbee44dc4e0877b165"
+    },
+    {
+      "role": "result",
+      "path": "result-R6-m5.json",
+      "sha256": "3d54ee8007526ab861dbb7776654d5bfe5671626e835ddac5ca8602a665051ae"
+    },
+    {
+      "role": "result",
+      "path": "result-R6-m9.json",
+      "sha256": "6876b79a5356db20d2cb682dbe756c5f008ba127e64bbcaf0746e8c315ef7f38"
+    },
+    {
+      "role": "result",
+      "path": "result-R64-m5.json",
+      "sha256": "5a14ff3ce463d84f4785c365f76238bc5159e25ec3f580584ceed07c51a71fa6"
+    },
+    {
+      "role": "result",
+      "path": "result-R8-m5.json",
+      "sha256": "cc2e77fedf247b2a5251df3ccb9e3cc9b150b29a4bef71d8b4cea3134132bbd3"
+    },
+    {
+      "role": "code",
+      "path": "summarize.py",
+      "sha256": "b2a5529659ce37fa930c8590685c065a45959afe3725003a375c0a4ac3e2bee6"
+    },
+    {
+      "role": "result",
+      "path": "summary.csv",
+      "sha256": "519b83b972d32b339f53a1ec126f3d1ab497304fd17068377e003297fc4c076f"
+    }
+  ]
+}

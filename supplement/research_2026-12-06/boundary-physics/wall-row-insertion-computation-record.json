@@ -1,0 +1,35 @@
+{
+  "platform": "NERSC login node, no scheduler, single BLAS thread",
+  "commands": [
+    {
+      "command": "python wall-row-insertion.py --output wall-row-insertion.json",
+      "filename": "wall-row-insertion.json",
+      "sha256": "fb12efacdd762bfff07ce7a124da9f6a56393958b60b3c8bc7b014b5702fcdb3",
+      "runs": 20,
+      "host": "NERSC login node",
+      "python": "3.12.9",
+      "numpy": "2.3.2",
+      "scipy": "1.17.1",
+      "runtime_seconds": 24.55045275692828,
+      "random_seed": null
+    },
+    {
+      "command": "python wall-row-insertion.py --output wall-row-continuation.json --continue-layers",
+      "filename": "wall-row-continuation.json",
+      "sha256": "0b592c96cca1b5a3ebb05a5011e960c1191bce44337586b2d4299a6772bcb2d4",
+      "runs": 9,
+      "host": "NERSC login node",
+      "python": "3.12.9",
+      "numpy": "2.3.2",
+      "scipy": "1.17.1",
+      "runtime_seconds": 8.508097235986497,
+      "random_seed": null
+    }
+  ],
+  "dependencies_sha256": {
+    "wall-row-insertion.py": "8f01b7e12a9822edcb52e229f142dc4bd001541069a04c6d0719cb393582a250",
+    "wall-solver.py": "95a8f03d7e84b67239ad0633d1aacbb6fe4049a21b71302f8448c615fe150a18",
+    "wall-incommensurate-branches.json": "818d22081a97c403186c2573114c88797f9a4ff8e0c3e6df127202103013bdbe"
+  },
+  "public_metadata": "Portable commands use the original solver directly. Hashes refer to files distributed here."
+}

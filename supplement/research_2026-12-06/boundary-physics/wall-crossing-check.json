@@ -1,0 +1,284 @@
+{
+  "method": "independent FFT tangential integral and piecewise 12-point Gaussian real-space integral",
+  "python": "3.12.7",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "branches": [
+    {
+      "H": 14,
+      "w": 0,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.08237302813119395,
+          "grand_energy_solver": 0.08237302813119268,
+          "difference": 1.2628786905111156e-15,
+          "normal_force": 0.5797977227016603,
+          "pressure_error": 8.92196962976044e-08,
+          "d_sigma_dw": null,
+          "density_at_turning_line": 0.2500000384701882,
+          "M": 1,
+          "registry": 0.9614449135799733,
+          "panel_refinement_energy": 5.134781488891349e-16,
+          "panel_refinement_pressure": 0.0
+        },
+        {
+          "grand_energy_realspace": 0.08036129699194182,
+          "grand_energy_solver": 0.0803612969919405,
+          "difference": 1.3183898417423734e-15,
+          "normal_force": 0.5797976660274684,
+          "pressure_error": 3.25455044025702e-08,
+          "d_sigma_dw": null,
+          "density_at_turning_line": 0.25000001403313094,
+          "M": 4,
+          "registry": 0.9691222401317405,
+          "panel_refinement_energy": 6.38378239159465e-16,
+          "panel_refinement_pressure": 0.0
+        }
+      ],
+      "gap_realspace": -0.0020117311392521264,
+      "gap_slope": null
+    },
+    {
+      "H": 14,
+      "w": 0.09,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.1262594375907211,
+          "grand_energy_solver": 0.1262594375873729,
+          "difference": 3.348210597664547e-12,
+          "normal_force": 0.5797976359883631,
+          "pressure_error": 2.506399088275657e-09,
+          "d_sigma_dw": 0.875210331630395,
+          "density_at_turning_line": 0.1819531620444242,
+          "M": 1,
+          "registry": 0.04677988382424274,
+          "panel_refinement_energy": 7.216449660063518e-16,
+          "panel_refinement_pressure": 0.0
+        },
+        {
+          "grand_energy_realspace": 0.12599770037377298,
+          "grand_energy_solver": 0.12599770037173325,
+          "difference": 2.0397294964169532e-12,
+          "normal_force": 0.5797976375625906,
+          "pressure_error": 4.080626614388905e-09,
+          "d_sigma_dw": 0.9144359346144134,
+          "density_at_turning_line": 0.17649643755745842,
+          "M": 4,
+          "registry": 0.05860669377099749,
+          "panel_refinement_energy": 7.216449660063518e-16,
+          "panel_refinement_pressure": -1.1102230246251565e-16
+        }
+      ],
+      "gap_realspace": -0.000261737216948138,
+      "gap_slope": 0.03922560298401845
+    },
+    {
+      "H": 14,
+      "w": 0.09999999999999999,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.13528726559517318,
+          "grand_energy_solver": 0.13528726559361048,
+          "difference": 1.562694418311139e-12,
+          "normal_force": 0.5797976321769078,
+          "pressure_error": -1.3050561742389277e-09,
+          "d_sigma_dw": 0.9288450692465063,
+          "density_at_turning_line": 0.1714105351518502,
+          "M": 1,
+          "registry": 0.06247985611272886,
+          "panel_refinement_energy": 8.326672684688674e-16,
+          "panel_refinement_pressure": 0.0
+        },
+        {
+          "grand_energy_realspace": 0.13543852625777947,
+          "grand_energy_solver": 0.13543852625440866,
+          "difference": 3.370803636215669e-12,
+          "normal_force": 0.5797976326848127,
+          "pressure_error": -7.971513449334111e-10,
+          "d_sigma_dw": 0.9721893196523714,
+          "density_at_turning_line": 0.16467540944869563,
+          "M": 4,
+          "registry": 0.07533118934971682,
+          "panel_refinement_energy": 6.661338147750939e-16,
+          "panel_refinement_pressure": -1.1102230246251565e-16
+        }
+      ],
+      "gap_realspace": 0.00015126066260628956,
+      "gap_slope": 0.04334425040586509
+    },
+    {
+      "H": 14,
+      "w": 0.09645142555367124,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.13202279814680062,
+          "grand_energy_solver": 0.13202279814585366,
+          "difference": 9.469647288540273e-13,
+          "normal_force": 0.5797976410386395,
+          "pressure_error": 7.556675507558452e-09,
+          "d_sigma_dw": 0.9108454436493477,
+          "density_at_turning_line": 0.1751108910800696,
+          "M": 1,
+          "registry": 0.05686158141160472,
+          "panel_refinement_energy": 6.938893903907228e-16,
+          "panel_refinement_pressure": -1.1102230246251565e-16
+        },
+        {
+          "grand_energy_realspace": 0.132022798145814,
+          "grand_energy_solver": 0.1320227981476078,
+          "difference": -1.793815096462481e-12,
+          "normal_force": 0.5797976752597563,
+          "pressure_error": 4.177779233671686e-08,
+          "d_sigma_dw": 0.9527488016074266,
+          "density_at_turning_line": 0.16884406764089704,
+          "M": 4,
+          "registry": 0.06933710446067784,
+          "panel_refinement_energy": 7.216449660063518e-16,
+          "panel_refinement_pressure": 0.0
+        }
+      ],
+      "gap_realspace": -9.86627446408761e-13,
+      "gap_slope": 0.04190335795807887
+    },
+    {
+      "H": 22.0,
+      "w": 0.0,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.0823730261558468,
+          "grand_energy_solver": 0.08237302615584492,
+          "difference": 1.8735013540549517e-15,
+          "normal_force": 0.5797976338785806,
+          "pressure_error": 3.9661662842860324e-10,
+          "d_sigma_dw": null,
+          "density_at_turning_line": 0.2500000001710151,
+          "M": 1,
+          "registry": 0.9614449393376777,
+          "panel_refinement_energy": 8.604228440844963e-16,
+          "panel_refinement_pressure": 0.0
+        },
+        {
+          "grand_energy_realspace": 0.08036119634860547,
+          "grand_energy_solver": 0.08036119634860464,
+          "difference": 8.326672684688674e-16,
+          "normal_force": 0.5797976126964447,
+          "pressure_error": -2.078551930573269e-08,
+          "d_sigma_dw": null,
+          "density_at_turning_line": 0.24999999103759737,
+          "M": 4,
+          "registry": 0.9691222777942181,
+          "panel_refinement_energy": 9.575673587391975e-16,
+          "panel_refinement_pressure": 0.0
+        }
+      ],
+      "gap_realspace": -0.002011829807241322,
+      "gap_slope": null
+    },
+    {
+      "H": 22.0,
+      "w": 0.09,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.12625943462507608,
+          "grand_energy_solver": 0.12625943462172773,
+          "difference": 3.3483493755426252e-12,
+          "normal_force": 0.5797976345524897,
+          "pressure_error": 1.0705256681120545e-09,
+          "d_sigma_dw": 0.8752103374298544,
+          "density_at_turning_line": 0.1819531603702851,
+          "M": 1,
+          "registry": 0.04677988978159583,
+          "panel_refinement_energy": 1.27675647831893e-15,
+          "panel_refinement_pressure": 1.1102230246251565e-16
+        },
+        {
+          "grand_energy_realspace": 0.12599751863302316,
+          "grand_energy_solver": 0.12599751863098407,
+          "difference": 2.0390911181777938e-12,
+          "normal_force": 0.579797642433002,
+          "pressure_error": 8.951038021898228e-09,
+          "d_sigma_dw": 0.9144359611392042,
+          "density_at_turning_line": 0.1764964361271227,
+          "M": 4,
+          "registry": 0.05860669862052943,
+          "panel_refinement_energy": 1.4710455076283324e-15,
+          "panel_refinement_pressure": 0.0
+        }
+      ],
+      "gap_realspace": -0.0002619159920529135,
+      "gap_slope": 0.03922562370934979
+    },
+    {
+      "H": 22.0,
+      "w": 0.1,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.1352872627698703,
+          "grand_energy_solver": 0.13528726276830738,
+          "difference": 1.5629164629160641e-12,
+          "normal_force": 0.5797976324088995,
+          "pressure_error": -1.0730645261247673e-09,
+          "d_sigma_dw": 0.9288450707653594,
+          "density_at_turning_line": 0.1714105347898123,
+          "M": 1,
+          "registry": 0.06247986350872057,
+          "panel_refinement_energy": 1.4988010832439613e-15,
+          "panel_refinement_pressure": 1.1102230246251565e-16
+        },
+        {
+          "grand_energy_realspace": 0.13543834497438967,
+          "grand_energy_solver": 0.13543834497102064,
+          "difference": 3.3690272793762688e-12,
+          "normal_force": 0.5797976744632796,
+          "pressure_error": 4.098131556329321e-08,
+          "d_sigma_dw": 0.9721893720258172,
+          "density_at_turning_line": 0.1646754245123181,
+          "M": 4,
+          "registry": 0.07533117398189347,
+          "panel_refinement_energy": 1.4432899320127035e-15,
+          "panel_refinement_pressure": -1.1102230246251565e-16
+        }
+      ],
+      "gap_realspace": 0.0001510822045193705,
+      "gap_slope": 0.04334430126045785
+    },
+    {
+      "H": 22.0,
+      "w": 0.0964556870654665,
+      "runs": [
+        {
+          "grand_energy_realspace": 0.13202667689702974,
+          "grand_energy_solver": 0.13202667689608882,
+          "difference": 9.409140133698202e-13,
+          "normal_force": 0.5797976408303697,
+          "pressure_error": 7.34840566174455e-09,
+          "d_sigma_dw": 0.9108677467490653,
+          "density_at_turning_line": 0.1751064143246311,
+          "M": 1,
+          "registry": 0.05686831285175609,
+          "panel_refinement_energy": 1.2212453270876722e-15,
+          "panel_refinement_pressure": 0.0
+        },
+        {
+          "grand_energy_realspace": 0.1320266768959919,
+          "grand_energy_solver": 0.13202667689779518,
+          "difference": -1.8032797477474105e-12,
+          "normal_force": 0.5797976754906923,
+          "pressure_error": 4.20087282737569e-08,
+          "d_sigma_dw": 0.9527728506886072,
+          "density_at_turning_line": 0.16883903797210548,
+          "M": 4,
+          "registry": 0.06934427311510422,
+          "panel_refinement_energy": 1.4155343563970746e-15,
+          "panel_refinement_pressure": 0.0
+        }
+      ],
+      "gap_realspace": -1.0378364834195963e-12,
+      "gap_slope": 0.04190510393954183
+    }
+  ],
+  "elapsed_seconds": 2.7819999999919673,
+  "max_abs_energy_mismatch": 3.370803636215669e-12,
+  "max_abs_pressure_residual": 8.92196962976044e-08,
+  "max_abs_refinement_change": 1.4988010832439613e-15
+}

@@ -1,0 +1,484 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[breakable]{tcolorbox}
+\usepackage[hidelinks,pdftitle={Lowest Landau Level States}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\begin{document}
+
+{\LARGE\bfseries Lowest Landau Level States\par}
+\vspace{0.45em}
+
+Equation (3.3) of the Abrikosov manuscript writes a lowest-Landau-level
+field as $u(z)=e^{-\pi|z|^2/2}F(z)$, where $z=x+iy$ and $F$ is entire.
+The magnetic kinetic energy selects a ground eigenspace. In the
+symmetric gauge, removing its Gaussian factor turns the ground-state
+equation into the Cauchy--Riemann equation. This representation leads
+to the Abrikosov variational problem near the upper critical field.
+
+\section{Superconductivity near the upper critical field}
+
+In Ginzburg--Landau theory, the complex field $u$ is the superconducting
+order parameter. Its squared modulus $|u|^2$ measures the local
+superconducting density, and an isolated zero around which the phase
+winds is a vortex center. In a type-II superconductor just below the
+upper critical field $H_{c2}$, bulk superconductivity emerges with
+small amplitude. Abrikosov used the linearized equation near this
+threshold and the leading nonlinear correction to study periodic
+vortex states \cite[Sec.~1]{abrikosov}.
+
+To see how the two orders enter, freeze the magnetic field at a constant
+$B>0$ perpendicular to the plane. In scaled units, a model energy on a
+magnetic torus with period cell $Q$ is
+\begin{equation}\label{eq:model}
+ \mathcal E(u)=\int_Q
+ \left(|(-i\nabla-\mathbf A)u|^2-\alpha|u|^2+\frac{g}{2}|u|^4\right)\,d^2z,
+ \qquad g>0,\quad \alpha>0 .
+\end{equation}
+Here $\mathbf A$ is a vector potential with $\operatorname{curl}\mathbf A=B$,
+and $\alpha$ is the coefficient of the negative quadratic term.
+The quadratic energy measures which modes can lower the energy from
+the normal state $u=0$. The lowest magnetic eigenvalue in the units of
+\eqref{eq:model} is $B$, and the next level is $3B$. Thus $B=\alpha$
+is the bulk linear threshold of this model. When
+$0<\alpha-B\ll 2B$, the quadratic energy is negative on the lowest
+level, while the higher levels still carry a positive quadratic cost.
+This is the reason for retaining the lowest Landau level (LLL) at
+leading order. The frozen-field model illustrates the mechanism.
+Aftalion and Serfaty justify a reduction from the full
+Ginzburg--Landau energy to a torus LLL problem in their regime near
+$H_{c2}$ \cite{aftalion-serfaty}.
+
+All LLL states of the same mass have the same quadratic energy. The
+quartic term then distinguishes their spatial profiles. Optimizing
+the amplitude of each profile reduces the remaining problem to
+minimizing the Abrikosov ratio.
+
+\begin{tcolorbox}[
+ breakable,
+ title={Remark. The near-critical calculation},
+ title after break={Remark. The near-critical calculation (continued)},
+ fonttitle=\bfseries,
+ coltitle=black,
+ colbacktitle=black!8,
+ colback=black!2,
+ colframe=black!38,
+ boxrule=0.5pt,
+ arc=1pt,
+ left=7pt,right=7pt,top=5pt,bottom=5pt
+]
+\textbf{1. Expansion about the normal state.}
+The potential term in \eqref{eq:model} is obtained by expanding
+\[
+ \frac g2\left(|u|^2-\frac{\alpha}{g}\right)^2
+ =\frac g2|u|^4-\alpha|u|^2+\frac{\alpha^2}{2g}
+\]
+and removing the constant, so that $\mathcal E(0)=0$.
+Write $H_B=(-i\nabla-\mathbf A)^2$. For an eigenmode $H_Bv=\lambda v$,
+integration by parts gives
+$\int_Q|(-i\nabla-\mathbf A)v|^2\,d^2z=\lambda\int_Q|v|^2\,d^2z$.
+For $t\ge0$, substitution therefore yields
+\[
+ \mathcal E(tv)=t^2(\lambda-\alpha)\int_Q|v|^2\,d^2z
+                  +\frac g2t^4\int_Q|v|^4\,d^2z .
+\]
+The sign of $\lambda-\alpha$ determines whether a sufficiently small
+amplitude in that mode lowers the energy.
+
+\textbf{2. The magnetic spectrum and the threshold.}
+On the plane, choose the Landau gauge $\mathbf A=(0,Bx)$. Then
+$H_B=-\partial_x^2+(-i\partial_y-Bx)^2$. In a Fourier mode
+$u(x,y)=e^{iky}\phi(x)$, we have $-i\partial_yu=ku$, so
+\[
+ H_Bu=e^{iky}\big[-\phi''(x)+(k-Bx)^2\phi(x)\big].
+\]
+Put $s=\sqrt{B}(x-k/B)$. Then $\partial_x=\sqrt B\,\partial_s$
+and $k-Bx=-\sqrt B\,s$. The one-dimensional operator is therefore
+$B(-\partial_s^2+s^2)$. Its harmonic-oscillator eigenvalues are
+$(2n+1)B$ for $n=0,1,\ldots$. The frequency $k$ shifts the center
+$k/B$ while the energy stays fixed.
+
+For the torus gap, use the oscillator operator $a$ defined in Section~2.
+Covariant derivatives preserve the magnetic boundary condition. From
+$H_B=B(2a^*a+1)$ and $[a,a^*]=1$ we get
+\[
+ [H_B,a]=2B[a^*,a]a=-2Ba,\qquad
+ [H_B,a^*]=2Ba^*[a,a^*]=2Ba^*.
+\]
+For an eigenmode with $\lambda>B$, taking the inner product of
+$(H_B-B)v=2Ba^*av$ with $v$ gives
+$2B\|av\|_2^2=(\lambda-B)\|v\|_2^2>0$. The first commutator then gives
+$H_B(av)=(\lambda-2B)av$. The lower bound $H_B\ge B$ forces
+$\lambda\ge3B$.
+Applying $a^*$ to a nonzero ground state gives a state at $3B$,
+since $\|a^*v\|_2^2=\|av\|_2^2+\|v\|_2^2$.
+
+For $B\ge\alpha$, the bound $H_B\ge B$ gives
+$\mathcal E(u)\ge (B-\alpha)\|u\|_2^2+\tfrac g2\int_Q|u|^4\,d^2z$,
+so $u=0$ minimizes the energy. At $B=\alpha$ the lowest quadratic
+coefficient vanishes. Just below that threshold, set
+$\varepsilon=\alpha-B$ and assume $0<\varepsilon<2B$.
+The first two coefficients are
+\[
+ B-\alpha=-\varepsilon<0,\qquad 3B-\alpha=2B-\varepsilon>0.
+\]
+Thus only the lowest level can initiate a decrease of the energy through
+the quadratic term.
+
+\textbf{3. Amplitude optimization on the LLL.}
+Take a profile $v$ in the LLL and normalize it so that
+$\langle |v|^2\rangle_Q=1$, where
+$\langle f\rangle_Q=|Q|^{-1}\int_Qf\,d^2z$.
+Then $\int_Q|v|^2\,d^2z=|Q|$ and
+$\int_Q|v|^4\,d^2z=|Q|\beta_Q(v)$, where
+$\beta_Q(v)=\langle |v|^4\rangle_Q$. For an unnormalized nonzero
+profile $w$, taking $v=w/\sqrt{\langle |w|^2\rangle_Q}$ gives
+$\beta_Q(v)=\langle |w|^4\rangle_Q/\langle |w|^2\rangle_Q^2$.
+Substituting $\lambda=B$ in the mode energy and completing the
+square in $t^2$ gives
+\begin{align*}
+ \frac{\mathcal E(tv)}{|Q|}
+ &=-\varepsilon t^2+\frac g2\beta_Q(v)t^4\\
+ &=\frac{g\beta_Q(v)}{2}
+   \left(t^2-\frac{\varepsilon}{g\beta_Q(v)}\right)^2
+   -\frac{\varepsilon^2}{2g\beta_Q(v)} .
+\end{align*}
+The first term can vanish at a nonnegative $t^2$, so
+\[
+ t_{\mathrm{opt}}^2=\frac{\varepsilon}{g\beta_Q(v)},\qquad
+ \min_{t\ge0}\frac{\mathcal E(tv)}{|Q|}
+   =-\frac{\varepsilon^2}{2g\beta_Q(v)} .
+\]
+By Cauchy--Schwarz, $\beta_Q(v)=\langle|v|^4\rangle_Q
+\ge\langle|v|^2\rangle_Q^2=1$. Hence
+$t_{\mathrm{opt}}\le\sqrt{\varepsilon/g}$ as the threshold is approached.
+For fixed $\varepsilon>0$, a smaller $\beta_Q(v)$ makes the minimized
+energy more negative. This gives the variational problem for the profile.
+\end{tcolorbox}
+
+\section{Landau levels and the ground-state equation}
+
+Let $P_x=-i\partial_x-A_x$ and $P_y=-i\partial_y-A_y$ denote the two
+covariant momentum operators. The magnetic kinetic operator is
+$H_B=P_x^2+P_y^2$ in the convention of \eqref{eq:model}. We compute
+\begin{align*}
+ [P_x,P_y]&=i(\partial_x A_y-\partial_y A_x)=iB,\\
+ (P_x-iP_y)(P_x+iP_y)&=H_B+i[P_x,P_y]=H_B-B.
+\end{align*}
+On smooth compactly supported functions, $P_x$ and $P_y$ are formally
+self-adjoint. For magnetic-periodic fields, the boundary terms on
+opposite edges cancel in the same integration by parts. In either
+setting, $P_x-iP_y$ is the formal adjoint of $P_x+iP_y$ and
+\[
+ \langle u,H_Bu\rangle
+  =B\|u\|_2^2+\|(P_x+iP_y)u\|_2^2.
+\]
+Thus a state in the lowest eigenspace satisfies $(P_x+iP_y)u=0$.
+In oscillator notation, $a=(P_x+iP_y)/\sqrt{2B}$ satisfies
+$[a,a^*]=1$, and $H_B=B(2a^*a+1)$. The equation $au=0$ is the
+annihilation-operator equation for the ground level.
+
+\section{The Gaussian factor and the entire function}
+
+For the holomorphic representation, choose the symmetric gauge
+$\mathbf A=(-By/2,Bx/2)$. With
+$\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$, the first-order
+operator takes the form
+\[
+ P_x+iP_y=-2i\mathcal D_B,\qquad
+ \mathcal D_B=\partial_{\bar z}+\frac B4 z.
+\]
+Since $\partial_{\bar z}|z|^2=z$, the product rule gives
+\[
+ \partial_{\bar z}\!\left(e^{B|z|^2/4}u(z)\right)
+   =e^{B|z|^2/4}\mathcal D_Bu(z).
+\]
+Consequently, $\mathcal D_Bu=0$ makes
+$F=e^{B|z|^2/4}u$ holomorphic. On the whole plane $F$ is entire, meaning
+holomorphic on all of $\mathbb C$. Conversely, every such $F$ produces
+a solution of $\mathcal D_Bu=0$. At the manuscript's normalization
+$B=2\pi$, write $\mathcal D=\partial_{\bar z}+\pi z/2$. Equation (3.3)
+then takes the form
+\[
+ \boxed{\quad \mathcal D u=0
+ \quad\Longleftrightarrow\quad
+ u(z)=e^{-\pi|z|^2/2}F(z),\quad F\ \text{entire}. \quad}
+\]
+For example, $F=1$ gives the centered Gaussian, and $F=z$ gives a
+state with a simple zero at the origin. The entire factor contains
+the freedom within the lowest eigenspace.
+
+\subsection{The Bargmann--Fock identification}
+
+In the plane Hilbert-space formulation, the condition $u\in L^2(\mathbb C)$
+means
+\[
+ \|u\|_2^2
+   =\int_{\mathbb C}|F(z)|^2e^{-B|z|^2/2}\,d^2z<\infty.
+\]
+The entire functions with this Gaussian-weighted norm form the
+Bargmann--Fock space \cite{bargmann}. Multiplication by $e^{-B|z|^2/4}$
+is an isometry onto the plane $L^2$ LLL in the symmetric gauge.
+
+Girvin and Jach use this identification
+to develop LLL projection in the quantum Hall setting \cite{girvin-jach}.
+Germain, Schwinte, and Thomann give the same first-order factorization
+and Gaussian representation in a two-dimensional LLL paper
+\cite[Secs.~1.1--1.2]{germain-schwinte-thomann}. Their Gaussian is
+$e^{-|w|^2/2}$, which is the expression above in the coordinate
+$w=\sqrt{B/2}\,z$. In magnetic-length units $\zeta=\sqrt{B}\,z$, the
+same factor is $e^{-|\zeta|^2/4}$.
+
+Equation (3.3) describes all entire-plane solutions of the local
+first-order equation. The weighted integrability requirement is the
+extra condition for the plane Hilbert space. Disk competitors and
+magnetically periodic fields are described below.
+
+\subsection{Zeros are vortices}
+
+The Gaussian factor is positive, so $u$ and $F$ have the same zeros.
+Near a zero $p$ of multiplicity $m$, write $F(z)=(z-p)^m G(z)$ with
+$G$ holomorphic and nonvanishing near $p$. The phase of $u$ winds $m$
+times along a small counterclockwise loop about $p$.
+
+\section{Disk states and magnetic torus states}
+
+On the disk $B_R=\{z:|z|<R\}$, every nonzero entire factor is admissible.
+The moments are taken over $B_R$. The plane integral of $|u|^2$ may be
+infinite. For example, $F(z)=e^{\pi z^2/2}$ gives
+$|u(x+iy)|=e^{-\pi y^2}$.
+
+\subsection{Magnetic translation and the boundary condition}
+
+Use the manuscript's normalization $B=2\pi$ and write
+$\mathcal D=\partial_{\bar z}+\pi z/2$. Applying $\mathcal D$ to an
+ordinarily translated field gives
+\[
+ \mathcal D[u(z-h)]=(\mathcal D u)(z-h)+\frac{\pi}{2}h\,u(z-h).
+\]
+The extra term comes from the position-dependent coefficient of $u$.
+To cancel it, set
+$\chi_h(z)=i\pi\operatorname{Im}(z\bar h)=\frac{\pi}{2}(z\bar h-\bar z h)$.
+Then $\partial_{\bar z}\chi_h=-\pi h/2$. By the product rule, the operator
+\begin{equation}\label{eq:notes-magnetic-translation}
+ (T_hu)(z)=e^{\chi_h(z)}u(z-h)
+\end{equation}
+satisfies $\mathcal D T_hu=T_h\mathcal D u$, so it preserves the LLL.
+This is the magnetic translation in the manuscript's equation (3.4).
+
+Let $\Lambda=\mathbb Z d_1+\mathbb Z d_2$ be an oriented lattice and $Q$
+its fundamental parallelogram. A state on $\mathbb C/\Lambda$ is represented
+on the plane by a field satisfying $T_\lambda u=\tau_\lambda u$ for every
+$\lambda\in\Lambda$, where $\tau_\lambda$ is a constant of modulus one.
+Evaluating this identity at $z+\lambda$ gives
+\begin{equation}\label{eq:notes-magnetic-boundary}
+ u(z+\lambda)=s_\lambda(z)u(z),\qquad
+ s_\lambda(z)=\tau_\lambda^{-1}e^{i\pi\operatorname{Im}(z\bar\lambda)}.
+\end{equation}
+In the ordinary Bloch condition $u(z+\lambda)=e^{ik\cdot\lambda}u(z)$,
+the multiplier is constant in $z$. Here $\tau_\lambda^{-1}$ plays the role
+of that constant phase in each direction, alongside the position-dependent
+magnetic factor. Even with $\tau_{d_j}=1$ for both generators, the magnetic
+factor remains. Its modulus is one, so $|u|^2$ and the zero set are periodic.
+Indeed, a nonzero LLL field cannot be ordinarily periodic in any direction
+$\lambda\ne0$. Ordinary periodicity would make $\partial_{\bar z}u$
+periodic as well, and subtracting $\mathcal Du$ at $z$ from its value
+at $z+\lambda$ would give $0=\pi\lambda u(z)/2$.
+
+\subsection{Composition, magnetic flux, and the two boundary phases}
+
+Identify complex numbers with planar vectors. Write
+$a\wedge b=a_1b_2-a_2b_1=-\operatorname{Im}(a\bar b)$ for their signed
+area determinant. Applying the translations in succession gives
+\begin{align*}
+ (T_aT_bu)(z)
+ &=e^{i\pi\operatorname{Im}(z\bar a+(z-a)\bar b)}u(z-a-b)\\
+ &=e^{i\pi(a\wedge b)}(T_{a+b}u)(z).
+\end{align*}
+Reversing the order changes the sign of $a\wedge b$, hence
+$T_aT_b=e^{2\pi i(a\wedge b)}T_bT_a$. If $u$ satisfies both boundary
+conditions $T_{d_j}u=\tau_{d_j}u$, the two orders act identically on $u$.
+For a nonzero $u$, this requires $e^{2\pi i(d_1\wedge d_2)}=1$.
+
+The determinant $d_1\wedge d_2$ is $|Q|$ because the basis is positively
+oriented. The flux through $Q$ is therefore
+\[
+ \Phi_Q=\int_Q B\,d^2z=B|Q|=2\pi(d_1\wedge d_2).
+\]
+Thus $N=|Q|=\Phi_Q/(2\pi)$ counts the flux quanta and is an integer.
+The phase from exchanging the translations is $e^{i\Phi_Q}$. This is
+also the phase from integrating the magnetic vector potential around
+the positively oriented cell boundary, since Stokes' theorem gives
+$\oint_{\partial Q}\mathbf A\cdot dx=\Phi_Q$.
+
+For any $\lambda,\eta\in\Lambda$, linearity lets the constant phase
+$\tau_\eta$ pass through $T_\lambda$. Computing the same product by
+the composition law then gives
+\begin{align*}
+ T_\lambda(T_\eta u)
+ &=T_\lambda(\tau_\eta u)=\tau_\eta\tau_\lambda u,\\
+ T_\lambda(T_\eta u)
+ &=e^{i\pi(\lambda\wedge\eta)}\tau_{\lambda+\eta}u.
+\end{align*}
+Evaluating where $u(z)\ne0$ and dividing by the known phase gives
+\begin{equation}\label{eq:notes-phase-composition}
+ \tau_{\lambda+\eta}=e^{-i\pi(\lambda\wedge\eta)}\tau_\lambda\tau_\eta.
+\end{equation}
+This is the manuscript's equation (3.5). Since collinear vectors have
+zero wedge product, the two generator phases $\tau_{d_j}=e^{i\theta_j}$
+determine the remaining phases by the formula
+\[
+ \tau_{md_1+nd_2}=e^{i(m\theta_1+n\theta_2)-i\pi Nmn},
+ \qquad m,n\in\mathbb Z.
+\]
+For two choices $\tau$ and $\widetilde\tau$, the quotient
+$\widetilde\tau_\lambda/\tau_\lambda$ is a lattice character because
+the magnetic factors in \eqref{eq:notes-phase-composition} cancel.
+Thus the relative boundary phase has the ordinary Bloch form.
+For example, when $N=1$ and both generator phases are $1$, the diagonal
+phase is $\tau_{d_1+d_2}=-1$. The product of the two magnetic translations
+acts by $1$ on the state, and the single diagonal translation acts by
+$-1$ because the composition contributes a further factor of $-1$.
+
+\subsection{Holonomy as parallel transport}
+
+The holonomy of a specified closed loop is the phase acquired by
+parallel transport around that loop. On the torus, the straight path
+from $z$ to $z+\lambda$ projects to a closed loop. In the symmetric gauge
+$\mathbf A(x)=\pi Jx$, where $J(x_1,x_2)=(-x_2,x_1)$, parallel transport
+for the connection $d-i\mathbf A\cdot dx$ multiplies the lifted amplitude
+by $e^{i\int\mathbf A\cdot dx}=e^{i\pi(z\wedge\lambda)}$. To compare the
+endpoint with the original amplitude at $z$, convert it back to the
+coordinates at $z$ using $s_\lambda(z)^{-1}$. The total phase is
+\[
+ s_\lambda(z)^{-1} e^{i\pi(z\wedge\lambda)}
+ =\tau_\lambda e^{2\pi i(z\wedge\lambda)}.
+\]
+At $z=0$, this is exactly $\tau_\lambda$. In particular, the two
+generator phases are the parallel transport phases around the two
+straight fundamental loops based at the origin. The displayed formula
+also shows how the result depends on the base point in a nonzero field.
+
+Fixing the holonomy means fixing the pair $(\tau_{d_1},\tau_{d_2})$ in
+the boundary condition. Multiplying a state by a constant phase keeps
+that pair, while the magnetic translation \eqref{eq:notes-magnetic-translation}
+changes it according to
+\[
+ T_\lambda(T_hu)=e^{2\pi i(\lambda\wedge h)}T_h(T_\lambda u)
+ =e^{2\pi i(\lambda\wedge h)}\tau_\lambda T_hu.
+\]
+The translated state therefore belongs to the same space precisely when
+$\lambda\wedge h\in\mathbb Z$ for all $\lambda\in\Lambda$. Its periodic
+density translates by $h$, so the norm over $Q$ is preserved even when
+the boundary phases change.
+
+\subsection{Dimension of the torus state space}
+
+After a rotation, write the lattice generators as $L$ and $L\omega$,
+with $L>0$ and $L^2\operatorname{Im}\omega=N$. The norm of a state is
+taken over $Q$. A nonzero state with periodic density has infinite
+plane mass. Substituting the Gaussian representation in
+\eqref{eq:notes-magnetic-boundary} gives
+\[
+ F(z+\lambda)=\tau_\lambda^{-1}
+ e^{\pi z\bar\lambda+\pi|\lambda|^2/2}F(z).
+\]
+Let $e^{i\varphi_j}=\tau_{d_j}^{-1}$. With $\zeta=z/L$, define
+$H(\zeta)=e^{-i\varphi_1\zeta-\pi L^2\zeta^2/2}F(L\zeta)$. The boundary
+conditions give
+\[
+ H(\zeta+1)=H(\zeta),\qquad
+ H(\zeta+\omega)=e^{i\varphi_2-i\varphi_1\omega-2\pi iN\zeta-\pi iN\omega}
+ H(\zeta).
+\]
+The entire periodic function $H$ descends to a holomorphic function
+of $e^{2\pi i\zeta}$ on $\mathbb C\setminus\{0\}$. Its Laurent series
+gives $H(\zeta)=\sum_{n\in\mathbb Z}c_n e^{2\pi i n\zeta}$. Comparing
+coefficients in the second boundary identity gives the recurrence
+\[
+ c_{n+N}=e^{-i\varphi_2+i\varphi_1\omega+\pi i\omega(2n+N)}c_n.
+\]
+The coefficients $c_0,\ldots,c_{N-1}$ can be chosen freely. Iterating the
+recurrence in each residue class gives Gaussian decay in both directions
+because $\operatorname{Im}\omega>0$. The series therefore converges
+locally uniformly, so every choice gives a state. This proves that the
+space has complex dimension $N$ for fixed boundary phases.
+
+\subsection{Counting zeros on the torus}
+
+For a nonzero state, let $m_p$ be the multiplicity of the zero $p$.
+The identity $\Delta\log|z-p|=2\pi\delta_p$, where $\delta_p$ is unit
+point mass at $p$, and the Gaussian factor give
+\[
+ \Delta\log|u|=2\pi\sum_p m_p\delta_p-2\pi.
+\]
+The function $\log|u|$ is periodic and locally integrable. Pairing its
+distributional Laplacian with the constant function $1$ on the torus
+gives zero, so $\sum_p m_p=|Q|=N$. In particular, a one-flux state has
+one simple zero per cell, and its plane zero set is a translate of the
+period lattice.
+
+\section{The Abrikosov ratio}
+
+For a bounded region $\Omega$ of positive area, set $\rho=|u|^2$ and
+$\langle g\rangle_\Omega=|\Omega|^{-1}\int_\Omega g$. For nonzero $u$,
+\[
+ \beta_\Omega(u)
+ =\frac{|\Omega|\int_\Omega |u|^4}{(\int_\Omega |u|^2)^2}
+ =1+\frac{\langle(\rho-\langle\rho\rangle_\Omega)^2\rangle_\Omega}
+ {\langle\rho\rangle_\Omega^2}.
+\]
+The ratio is one plus the density variance divided by the square of
+its mean. Multiplying $u$ by a nonzero scalar leaves it unchanged. For
+an area-one triangular lattice $A_\triangle$, define
+$\Theta_\triangle=\sum_{a\in A_\triangle}e^{-\pi|a|^2}\approx 1.159595$.
+Under the manuscript's Gaussian certificate, its sharp torus theorem
+gives $\beta_Q(u)\ge\Theta_\triangle$ for every integer flux. Equality
+holds exactly when the zeros form a translate of an area-one triangular
+lattice containing $\Lambda$.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{abrikosov}
+A.~A.~Abrikosov,
+\emph{On the magnetic properties of superconductors of the second group},
+Soviet Phys. JETP \textbf{5} (1957), 1174--1182.
+\href{https://jetp.ras.ru/cgi-bin/dn/e_005_06_1174.pdf}{Journal PDF}.
+
+\bibitem{aftalion-serfaty}
+A.~Aftalion and S.~Serfaty,
+\emph{Lowest Landau level approach in superconductivity for the
+Abrikosov lattice close to \(H_{c2}\)},
+Selecta Math. (N.S.) \textbf{13} (2007), 183--202.
+\href{https://doi.org/10.1007/s00029-007-0043-7}{DOI}.
+
+\bibitem{bargmann}
+V.~Bargmann,
+\emph{On a Hilbert space of analytic functions and an associated
+integral transform. Part I},
+Comm. Pure Appl. Math. \textbf{14} (1961), 187--214.
+\href{https://doi.org/10.1002/cpa.3160140303}{DOI}.
+
+\bibitem{girvin-jach}
+S.~M.~Girvin and T.~Jach,
+\emph{Formalism for the quantum Hall effect: Hilbert space of analytic
+functions},
+Phys. Rev. B \textbf{29} (1984), 5617--5625.
+\href{https://doi.org/10.1103/PhysRevB.29.5617}{DOI}.
+
+\bibitem{germain-schwinte-thomann}
+P.~Germain, V.~Schwinte, and L.~Thomann,
+\emph{On the stability of the Abrikosov lattice in the lowest Landau level},
+J. \'Ec. polytech. Math. \textbf{12} (2025), 585--640.
+\href{https://arxiv.org/html/2404.06085v2\#S1.SS1}{arXiv v2, Sections 1.1--1.2}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Strain and two-site diffraction",
+    "file": "README.md",
+    "sha256": "7ab2b19967f57af40bb867189045a174f4db52c52d2e9f14e7e441d48bc2d53e",
+    "deliverables": [
+      "summary.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "run.py",
+    "command_or_input": "python run.py",
+    "original_record_date_utc": "2026-11-03T13:10:17.053982-05:00",
+    "software": "CPython 3.13.1",
+    "seed": null,
+    "elapsed_seconds": null
+  },
+  "result": {
+    "result_artifact": "summary.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "documentation",
+      "path": "analysis.md",
+      "sha256": "f617f6063bda58f2d3d05b87469d0d411ddac10359ff8cb802479b7ff06805ab"
+    },
+    {
+      "role": "documentation",
+      "path": "false-shell-example.md",
+      "sha256": "e89e3872781db9c6f48ad60ec594cdb0ce1700ea66882dcf9d787568ec11ab73"
+    },
+    {
+      "role": "result",
+      "path": "false-shell.csv",
+      "sha256": "5b5e19845e7c1e2dc525a58b8501be71474fd36f98d4913648ba74b001e581a4"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "7ab2b19967f57af40bb867189045a174f4db52c52d2e9f14e7e441d48bc2d53e"
+    },
+    {
+      "role": "code",
+      "path": "run.py",
+      "sha256": "dfc22e10ad2022f5ae904ff5909843c61ccdee5f97a396d780ccb429e713ad86"
+    },
+    {
+      "role": "result",
+      "path": "satellites.csv",
+      "sha256": "a014b61abf3d7b433b7a44248d2bc674fc847c2b8822700ead5408d11abf9695"
+    },
+    {
+      "role": "result",
+      "path": "scaling.svg",
+      "sha256": "034d7cdef318d5ce39e5a8a253f59b239f7436fdd26e4a5b501d3cf44e77637d"
+    },
+    {
+      "role": "result",
+      "path": "strain.csv",
+      "sha256": "170b5358b6ab19fffee10033eb6c1cb7ca10645837d64931547f337b4f4e7668"
+    },
+    {
+      "role": "result",
+      "path": "summary.json",
+      "sha256": "8df038ade695ec7f321dff73f485d2a70bb0ecccd374c091dc89bda831f0ad06"
+    }
+  ]
+}

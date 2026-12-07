@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-06T19:56:51.826980+00:00",
+  "task": {
+    "file": "README.md",
+    "sha256": "d067e206ccfd64358637669d2075cab3bec546aaa82fdff49255ee0e6086f6cc",
+    "object": "Disk-window fourth-to-second moment ratio on one fixed triangular crystal",
+    "deliverables": [
+      "Vector PDF and PNG preview",
+      "Independent polar quadrature checks",
+      "Numerical environment and reproducible script"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Uniform field, unit-flux triangular Bravais lattice, one static entire LLL state",
+      "Disk averages normalized by area"
+    ],
+    "domain": "Plane with area-one primitive cell; R from 1.5 to 36",
+    "precision": {
+      "mode": "machine",
+      "working_digits": 15,
+      "target_tolerance": "2e-10 for independent quadrature agreement"
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "BesselJ and NIntegrate"
+      ],
+      "existence_evidence": "Standard function evaluation and quadrature",
+      "local_availability": "unavailable",
+      "availability_evidence": "Inventory found no native executable"
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "Fourier sum and radial quadrature"
+      ],
+      "existence_evidence": "Standard linear algebra and special functions",
+      "local_availability": "unavailable",
+      "availability_evidence": "No native Sage installation in inventory"
+    },
+    "python": {
+      "candidate_implementations": [
+        "scipy.special.j1, scipy.signal.convolve2d, numpy.polynomial.legendre.leggauss, matplotlib"
+      ],
+      "existence_evidence": "Implemented and cross-checked by an independent theta density representation",
+      "local_availability": "available",
+      "availability_evidence": "Local Anaconda interpreter imported all packages and produced vector PDF"
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "backend_version": "CPython 3.12.7; NumPy 1.26.4, SciPy 1.13.1, Matplotlib 3.9.2",
+    "selection_reason": "The installed binary libraries evaluate Bessel functions, polar quadrature and vector plots directly.",
+    "fallback_reason": "not-required"
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "PowerShell; local Anaconda Python",
+    "command_or_input": "python circular_window.py",
+    "code_artifact": "circular_window.py",
+    "random_seeds": [],
+    "wall_time_seconds": 9.261785
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "circular_window.py",
+      "sha256": "ff5602072fe6e0a66a35c8b1d6e6090d673d608dceacfda253ccc811c76a8d73"
+    },
+    {
+      "role": "result",
+      "path": "checks.json",
+      "sha256": "0991f306a5016df8f6650c1956300678f2dbd921dab288dd2a9694265480ad66"
+    },
+    {
+      "role": "result",
+      "path": "triangular-window.pdf",
+      "sha256": "ff4980d44287943be8232544fb8bbc4d5c4860d571c4da83a88da16973596ea8"
+    },
+    {
+      "role": "result",
+      "path": "triangular-window.png",
+      "sha256": "ec0cfe06c921625965204731c3ec9b306e25e742487edc15ea746c88698fe593"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "The ratio changes sign relative to the bulk value as R varies. Rescaled fixed-center and center-averaged curves show the different asymptotic orders.",
+    "result_artifact": "triangular-window.pdf"
+  },
+  "verification": {
+    "methods": [
+      "Jacobi theta density with 116 radial Gauss-Legendre by 704 angular nodes at four test radii and each center.",
+      "Checked both the Fourier cutoff 6 vs 8 and the 24 by 24 vs 32 by 32 center-average grids.",
+      "Reopened the one-page vector PDF (66 paths, no rasterized graphics)."
+    ],
+    "evidence_level": "numerical-evidence",
+    "residual_or_error": "Max absolute ratio difference vs direct polar integration 1.74e-14. Center-grid discrepancy 4.45e-16 and the sampled Fourier-cutoff difference was 0 at displayed precision.",
+    "limitations": [
+      "Illustrates a fixed state in a circular window. No unrestricted optimization is performed.",
+      "Double precision tests at selected radii are not interval certificates."
+    ]
+  },
+  "public_metadata": "SHA-256 artifact digests describe the public files. Recorded calculations and exit statuses retain their original dates."
+}

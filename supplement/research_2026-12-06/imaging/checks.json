@@ -1,0 +1,96 @@
+{
+  "theta": 1.1595952669639278,
+  "max_absolute_direct_error": 1.7319479184152442e-14,
+  "max_center_grid_24_vs_32": 4.440892098500626e-16,
+  "max_fourier_cutoff_6_vs_8": 0.0,
+  "direct_polar_checks": [
+    {
+      "radius": 1.5,
+      "center_uv": [
+        0.0,
+        0.0
+      ],
+      "fourier_ratio": 1.1568256074243277,
+      "direct_theta_ratio": 1.1568256074243268,
+      "fourier_minus_direct": 8.881784197001252e-16,
+      "direct_coarse_minus_fine": 2.220446049250313e-15
+    },
+    {
+      "radius": 1.5,
+      "center_uv": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fourier_ratio": 1.1517283706959958,
+      "direct_theta_ratio": 1.151728370695996,
+      "fourier_minus_direct": -2.220446049250313e-16,
+      "direct_coarse_minus_fine": -2.220446049250313e-16
+    },
+    {
+      "radius": 3.875,
+      "center_uv": [
+        0.0,
+        0.0
+      ],
+      "fourier_ratio": 1.1631609528864837,
+      "direct_theta_ratio": 1.1631609528864855,
+      "fourier_minus_direct": -1.7763568394002505e-15,
+      "direct_coarse_minus_fine": -2.220446049250313e-15
+    },
+    {
+      "radius": 3.875,
+      "center_uv": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fourier_ratio": 1.1591594172967086,
+      "direct_theta_ratio": 1.1591594172967095,
+      "fourier_minus_direct": -8.881784197001252e-16,
+      "direct_coarse_minus_fine": -2.220446049250313e-16
+    },
+    {
+      "radius": 7.3,
+      "center_uv": [
+        0.0,
+        0.0
+      ],
+      "fourier_ratio": 1.1566959320820085,
+      "direct_theta_ratio": 1.1566959320820085,
+      "fourier_minus_direct": 0.0,
+      "direct_coarse_minus_fine": 1.1102230246251565e-15
+    },
+    {
+      "radius": 7.3,
+      "center_uv": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fourier_ratio": 1.1612772708761878,
+      "direct_theta_ratio": 1.161277270876189,
+      "fourier_minus_direct": -1.1102230246251565e-15,
+      "direct_coarse_minus_fine": -2.220446049250313e-16
+    },
+    {
+      "radius": 12.1,
+      "center_uv": [
+        0.0,
+        0.0
+      ],
+      "fourier_ratio": 1.1587288527055988,
+      "direct_theta_ratio": 1.1587288527055815,
+      "fourier_minus_direct": 1.7319479184152442e-14,
+      "direct_coarse_minus_fine": -2.4456037195363933e-08
+    },
+    {
+      "radius": 12.1,
+      "center_uv": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fourier_ratio": 1.1603099844312141,
+      "direct_theta_ratio": 1.1603099844312252,
+      "fourier_minus_direct": -1.1102230246251565e-14,
+      "direct_coarse_minus_fine": 8.38619538257035e-08
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "utc_start": "2026-12-06T19:54:36.608295+00:00",
+  "elapsed_seconds": 62.16,
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "input_sha256": {
+    "FiniteOverlap.lean": "810ba5e8afb2c5e309fbc1126cd678842e84a494343fed050d9c5feb735eb4c0"
+  },
+  "exit_code": 0,
+  "compiler_output": [
+    "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "810ba5e8afb2c5e309fbc1126cd678842e84a494343fed050d9c5feb735eb4c0  FiniteOverlap.lean",
+    "'Abrikosov.FiniteOverlap.inverse_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.FiniteOverlap.forward_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.FiniteOverlap.ambiguity_self_dual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.FiniteOverlap.cyclic_self_dual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.FiniteOverlap.cyclic_fourier_quarter_turn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.FiniteOverlap.cyclic_total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "reproduction": "See the direct commands in README.md."
+}

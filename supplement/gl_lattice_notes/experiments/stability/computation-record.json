@@ -1,0 +1,69 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Finite Weyl tests and phase paths",
+    "file": "README.md",
+    "sha256": "753487ad5ea9d37adc70fbdaa23f1d84b813a48f1aadb454e57f67731b370317",
+    "deliverables": [
+      "results.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "torus_stability.py",
+    "command_or_input": "python torus_stability.py\npython validate_and_extend.py\npython exponential_paths.py",
+    "original_record_date_utc": "2026-11-04T07:12:03.401587+00:00",
+    "software": "Python 3.12.7; numpy 1.26.4; scipy 1.13.1",
+    "seed": 20261104,
+    "output_timings": {
+      "results.json": {
+        "elapsed_seconds": 7.886066499981098
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "results.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "result",
+      "path": "exponential-results.json",
+      "sha256": "730ae4808e773612d755077f9dad9a5b5c93a83b5c0e6dbb719e6925b4ce26c0"
+    },
+    {
+      "role": "code",
+      "path": "exponential_paths.py",
+      "sha256": "a44c99ebf22c102f02869d7625d1170e557759551bb2e0d9534275bfc3471f38"
+    },
+    {
+      "role": "result",
+      "path": "extended-results.json",
+      "sha256": "3aa0ca8d24bc6fd88fc28bbce658f5f30b451f603331f2d7966f7825b96d9ce8"
+    },
+    {
+      "role": "documentation",
+      "path": "phase-counterexample.md",
+      "sha256": "bb198200e9e4f3b03e71b87ddd670ef48ada897de764a0c3a734269dd12395d4"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "753487ad5ea9d37adc70fbdaa23f1d84b813a48f1aadb454e57f67731b370317"
+    },
+    {
+      "role": "result",
+      "path": "results.json",
+      "sha256": "a828cc9377cbf0cdebfe80819616457b0a6e579ce582f88c855f9257c1dc2454"
+    },
+    {
+      "role": "code",
+      "path": "torus_stability.py",
+      "sha256": "164cfafc714bab8318174735f490a056ba070180844b880102d6a4c7a2ab7e7d"
+    },
+    {
+      "role": "code",
+      "path": "validate_and_extend.py",
+      "sha256": "17bb80e327eab6294008299b28fc20b0f54160f35f85134036646422083d22dc"
+    }
+  ]
+}

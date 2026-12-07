@@ -1,0 +1,89 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Fixed-holonomy soft branch and interval certificate",
+    "file": "README.md",
+    "sha256": "9e4f8d1b834361b2c9abedbadadd85a314a3bfbb84973ed271a724a3e00fad3c",
+    "deliverables": [
+      "symbol-certificate.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "certify_symbol.py",
+    "command_or_input": "python certify_symbol.py\npython scan.py\npython plot_spectra.py\npython plot_branches.py",
+    "original_record_date_utc": "2026-11-18T19:29:11.837958+00:00",
+    "software": "CPython 3.12.7, gmpy2 2.2.1 / MPFR 4.2.1, NumPy 1.26.4, scipy 1.13.1, mpmath 1.3.0",
+    "seed": null,
+    "elapsed_seconds": {
+      "certify_symbol.py": 13.359037600000192,
+      "scan.py": 6.214416600000732,
+      "plot_spectra.py": 2.104873399999633,
+      "plot_branches.py": 4.9284987
+    },
+    "plot_matplotlib": "3.9.2",
+    "output_timings": {
+      "spectra.json": {
+        "elapsed_seconds": 6.214416600000732
+      },
+      "symbol-certificate.json": {
+        "elapsed_seconds": 13.359037600000192
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "symbol-certificate.json",
+    "evidence_level": "proof-certificate"
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "certify_symbol.py",
+      "sha256": "3b79f84a7b5e4cfbfe82950b6cea096adaa6392fdbddb79892f71d11a98504d6"
+    },
+    {
+      "role": "result",
+      "path": "fixed-cell.pdf",
+      "sha256": "7946a7de1f29437dc336dcf59b7bf17248448d56da63a09a62499b3e74bb7147"
+    },
+    {
+      "role": "code",
+      "path": "mpfr_intervals.py",
+      "sha256": "401c47fbd7d6e33e994d008fa2dca204883f1216bff43a14cdc76b31360655e9"
+    },
+    {
+      "role": "code",
+      "path": "plot_branches.py",
+      "sha256": "2da2703a4fef2e2b8648d785e4161085571caac969186349622cb2e4804d0ff0"
+    },
+    {
+      "role": "code",
+      "path": "plot_spectra.py",
+      "sha256": "3de5b552f27c5fa382476a4920261b5ed4d07d96af39c295f68c0d583d9788d9"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "9e4f8d1b834361b2c9abedbadadd85a314a3bfbb84973ed271a724a3e00fad3c"
+    },
+    {
+      "role": "code",
+      "path": "scan.py",
+      "sha256": "77abbe91b4250093054e8e000f2b035c9fe5d354c950d6d55b08f43e1020897f"
+    },
+    {
+      "role": "result",
+      "path": "spectra.json",
+      "sha256": "199058995c0824b9e196d138bdaeb7c2bbbbfb778126064ffb7071e467b50796"
+    },
+    {
+      "role": "result",
+      "path": "spectra.png",
+      "sha256": "c78a6704ad253a2da5e2212a1fc7feb0914e7ef7ca58b158a0552f5b61d53170"
+    },
+    {
+      "role": "result",
+      "path": "symbol-certificate.json",
+      "sha256": "73eb1fcc9668acd830fac29d8cea8b9492ce15c1edc70d20bf6bdc7bba5eba82"
+    }
+  ]
+}

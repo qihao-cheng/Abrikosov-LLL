@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=.9in]{geometry}
+\usepackage[colorlinks,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\newcommand{\tht}{\Theta_\triangle}
+\newcommand{\dd}{\,d}
+\title{Which way does a vortex lattice face an optical wall?}
+\author{}
+\date{A microscopic straight-wall test in the lowest Landau level}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two triangular vortex crystals equilibrated against the same
+repulsive optical wall, holding the bulk particle and vortex densities
+fixed. In a variational calculation over magnetic orbitals, a shortest
+lattice vector parallel to the wall has lower excess energy than the
+termination rotated by thirty degrees. Softening the wall strongly
+reduces this contrast. At a sharp step a thirty-degree bulk admits a
+family of lower-energy terminations in which each wall-aligned row has
+seven vortices per four bulk repeat periods. Two such states differ
+by one full row of aligned crystal. Their competition with a termination
+retaining the bulk period changes near an optical rise width of one
+magnetic length. We also derive a force sum rule and an
+identity for measuring changes of line energy from density profiles.
+The orientation comparison is numerical. The exact work identities
+use stationarity with respect to the crystal registry.
+\end{abstract}
+
+\section*{One wall, two equilibrated terminations}
+Let \(A_\Phi=1/n_v=2\pi\ell_B^2\) be the area per vortex, \(n_v\) the
+vortex density, \(\ell_B\) the magnetic length, \(\bar n\) the bulk
+particle density and \(g>0\) the two-dimensional contact coupling.
+Use \(\sqrt{A_\Phi}\), \(\bar n\) and \(g\bar n^2\sqrt{A_\Phi}\) as the
+length, density and line-energy units. Write
+\(\ell=(2/\sqrt3)^{1/2}\), \(A=\ell(\mathbb Z+e^{i\pi/3}\mathbb Z)\),
+\(\tht=\sum_{a\in A}e^{-\pi|a|^2}=1.159595267\).
+The wall runs along \(x\), with bulk at \(y>0\).
+The dimensionless chemical potential, optical potential and grand-potential
+density are
+\[
+ \mu=\tht,\qquad V_w(y)=\frac{2\mu}{1+\exp(y/w)},\qquad
+ f=\tfrac12|\psi|^4+(V_w-\mu)|\psi|^2 .
+\]
+At \(w=0\) take \(V=2\mu\,\mathbf1_{y<0}\). The exterior favors vacuum.
+The dividing line \(y=0\) is the same in physical space for all \(w\).
+The lowest-Landau-level (LLL) approximation requires chemical and
+optical energy scales well below the cyclotron gap \(\hbar\omega_c\),
+where \(\omega_c\) is twice the rotation frequency.
+Optical boundaries in a rapidly rotating gas have been realized in
+\href{https://www.nature.com/articles/s41567-024-02617-7}{the chiral
+transport experiment of Yao et al.} The observable here is static.
+
+Set \(P=\ell\) at \(0^\circ\), \(P=\sqrt3\ell\) at \(30^\circ\).
+The vectors \((P,0),(P/2,1/P)\) generate the far crystal in both cases.
+At circumference \(T=MP\) use the Landau-gauge cylinder basis
+\[
+ \psi(x,y)=\frac{2^{1/4}}{\sqrt T}\sum_{j\in\mathbb Z}c_j
+  e^{-2\pi i k_j x}e^{-\pi(y-k_j)^2},\qquad k_j=(j+M\zeta)/T .
+\]
+Vary every complex coefficient between the vacuum and bulk cutoffs as
+well as the registry \(\zeta\). Deep in the gas fix
+\(c_{Mm}=\sqrt M\,e^{i\pi m^2/2}\), with the other coefficients zero.
+Deep in the exterior all coefficients vanish. The two primitive
+periods differ; energies are compared per unit physical wall length.
+
+\newpage
+\section*{Finite-amplitude edge reconstruction}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=.53\textheight,keepaspectratio]{wall-reconstruction.pdf}
+\end{center}
+\noindent\textbf{Figure 1.} The gas is above the dashed white line.
+Rings mark zeros visible above a density threshold. Crosses extrapolate
+the registered bulk lattice. The images repeat periodically across the
+vertical dotted line. The field in (b) was relaxed at a
+circumference \(T=4\sqrt3\ell\). A termination preserving the primitive
+period would have four vortices per row on this cylinder. The new
+outer row has seven, with mean spacing \(T/7=1.064\), close to the
+wall-aligned period \(\ell=1.075\). Starting the optimization near the
+primitive branch missed the energy gain; seeded reconstructions and
+large random perturbations exposed it. Panel (c) compares both
+reconstructions to the primitive termination of the same \(30^\circ\)
+bulk as the wall is softened.
+Panel (d) measures the moduli of the longitudinal density
+coefficients \(T^{-1}\int_0^T \rho(x,y)e^{-2\pi i m x/T}\dd x\)
+relative to the local mean. On the five-aligned-row branch plotted
+in (b) and (d), at \(y=1\) the seventh harmonic has relative
+amplitude \(0.496\), the fourth \(0.013\). At \(y=6\) the amplitudes
+are \(0.036\) and \(0.280\), respectively.
+The tangential spacing inferred from these peaks and the depth at
+which their relative intensities exchange can be checked on a
+single image. Exact integer counts depend on the along-wall length.
+
+\smallskip
+At normal depth 22 the sharp-wall line energies for four aligned rows,
+five aligned rows, and the primitive edge are \(0.0803612\), \(0.0803180\)
+and \(0.0823730\), respectively. The \(0^\circ\) comparison reaches
+\(0.0519598\). For the four-row branch, increasing the normal depth
+from 14 to 28 lowers the value by \(1.01\times10^{-7}\). Doubling
+the tangential period gives fourteen vortices per row in six trials.
+
+\smallskip
+As an imaging benchmark, the Gaussian point-spread standard deviation
+and magnetic length reported by
+\href{https://arxiv.org/pdf/2304.10468}{Yao et al., Methods}, are
+\(0.67\,\mu\mathrm m\) and \(1.6\,\mu\mathrm m\), respectively.
+For these scales, the reconstructed edge and bulk wavelengths are
+\(4.27\) and \(7.46\,\mu\mathrm m\).
+Convolving the two-dimensional density before taking the line spectra
+gives respective normalized amplitudes of \(0.210\) and \(0.007\)
+at \(4.0\,\mu\mathrm m\) from the step, and \(0.020\) and \(0.133\)
+at \(24.1\,\mu\mathrm m\). This calculation uses the reported optical
+resolution. The experimental bulk in that transport measurement
+occupied several Landau levels.
+
+\newpage
+\section*{Softening the wall}
+\begin{center}
+\includegraphics[width=.95\linewidth,height=.51\textheight,keepaspectratio]{optical-wall-orientation.pdf}
+\end{center}
+\noindent\textbf{Figure 2.} The dashed white line is \(V=\mu\).
+Crosses mark the registered bulk lattice continued to the edge. Rings
+mark actual zeros where the along-wall mean density exceeds \(0.1\bar n\).
+Panels (a), (b) and (d) use \(w=0.2\). In (c) several strip-depth
+curves coincide at the resolution shown. At \(30^\circ\) the first two
+visible rows have separation \(0.405\), compared with \(0.537\) in
+the bulk. At \(0^\circ\) they have separation \(0.936\), compared with
+\(0.931\). A zero in a depleted tail need not make an observable vortex core.
+
+\begin{center}
+\input{wall-table.tex}
+\end{center}
+The table tracks the primitive continuation in a two-period cylinder
+with normal relaxation half-width 14. The four-aligned-row \(30^\circ\)
+edge crosses this orientation's primitive branch at \(w=0.096451\)
+at depth 14 and \(0.096456\) at depth 22. The latter corresponds to a
+physical optical rise width \(d_{10\text{--}90}=2\log(9)\,w\sqrt{A_\Phi}
+\simeq1.06\ell_B\). At \(w=0.09\) the four-period reconstruction is
+lower by \(0.000262\); at \(w=0.10\) the primitive branch is lower
+by \(0.000151\). This sign change compares specified equilibrated
+branches. An unrestricted wall can choose a different tangential
+wavelength or accommodate multiple domains.
+
+\newpage
+\section*{The thickness of the aligned surface layer}
+\begin{center}
+\includegraphics[width=\linewidth]{surface-branches.pdf}
+\end{center}
+\noindent\textbf{Figure 3.} Both reconstructed states have a row of
+seven visible vortices per \(4P\) of the \(30^\circ\) bulk. In (a)
+their energy splitting changes sign as the optical wall is softened.
+In (b) we integrate the fourth and seventh density-mode powers over a
+one-unit normal window and divide the seventh-mode power by their sum.
+Where the two contributions exchange dominance, the two profiles differ
+in depth by approximately one wall-aligned row. The bulk orientation
+and density are identical. The reconstructed rows therefore offer two
+image signals: the edge wavelength and the depth at which it gives
+way to the bulk wavelength.
+
+\medskip
+At \(w=0.09\), normal depth 22, an independent smooth-window
+comparison places the exchange at \(y=4.22\) and \(5.16\).
+The difference \(0.94\) is close to the normal spacing
+\(\sqrt3\ell/2=0.931\) of the aligned crystal.
+The visible vortex counts locate four and five consecutive seven-vortex
+rows, respectively. Thus two images can have nearly the same edge
+wavelength and reveal different depths of rearrangement.
+In both states, periodic Delaunay triangulation resolves four fivefold
+and four sevenfold sites in the interface. A single translation
+with normal component \(0.9401\) maps the two sets, preserving
+coordination, to an RMS distance of \(0.0022\). This identifies the
+shift of the same defect pattern by one row.
+At depth 22, inserting and removing entire aligned rows gives
+sharp-wall line energies \(0.0804924,0.0803612,0.0803180,0.0803522,
+0.0803912\) for three through seven rows. In these trials five rows
+are favored. Solving again after adding a row to the four-row solution
+recovers the independently obtained five-row energy within
+\(3.1\times10^{-11}\).
+
+\medskip
+At depth 22, among the primitive, four-row and five-row branches of the
+logistic wall, the five-row branch is lowest at the sharp step. It
+exchanges order with the four-row branch at \(w=0.0959803\).
+The four-row branch then crosses the primitive at \(w=0.0964557\).
+The width of this intermediate interval is only \(0.000475\). Increasing
+the depth from 22 to 30 moves either crossover by less than
+\(5\times10^{-8}\). The three-, six- and seven-row continuations also
+lie higher at \(w=0.09598,0.09646,0.10\). A small error in the actual wall shape
+matters here. With a Gaussian-blurred step
+\(V_s(y)=\mu\,\mathrm{erfc}(y/(\sqrt2 s))\), the four-row and
+primitive energies cross at a 10--90\% width of \(1.123\ell_B\)
+(depth 22), compared with \(1.062\ell_B\) for the logistic step.
+For the Gaussian step the five-row branch is already lower at that
+crossing. Among these three branches it goes directly to the primitive
+termination at \(1.1230\ell_B\). The height and the physical reference
+plane are the same. The numerical crossing locations describe these
+finite, continued branches.
+
+\newpage
+\section*{What survives on a longer wall?}
+At the same five bulk angles \(0^\circ,13.90^\circ,19.11^\circ,
+23.41^\circ,30^\circ\) tested at a sharp wall and at \(w=0.2,0.5\),
+the parallel shortest vector gave the lowest sampled line energy.
+The intermediate angles also admit distinct surface reconstructions.
+For an aligned layer fitted into \(M\) periods of the tilted bulk,
+coherent strain itself costs bulk energy. Its dimensionless cost per
+area is \(5.20\times10^{-5}\) for seven repeats in four bulk periods,
+but only \(2.62\times10^{-7}\) for 26 repeats in 15. A separate
+\(15P\) sharp-wall trial at normal depth 10 gives 26 visible outer
+vortices and line energy \(0.0807365\), below the \(0.0823733\)
+primitive trial at that same depth and period. This independently
+recovers the preference for the wall-aligned surface spacing. The
+first three normal strips each contain 26 vortices; the next contains
+27. The 26- and 15-mode powers in the two lowest trials exchange
+dominance at \(y\simeq4.15\). Those runs used a 600-step cutoff;
+the best profile has a gradient residual of \(8.7\times10^{-7}\). Whether an
+infinitely long wall selects a finite number of layers or is completely
+wetted by the aligned crystal remains open.
+
+\medskip
+The size change tests a specific source of bias. Write \(T=M\sqrt3\ell\)
+for the length of the periodic wall in model units. A coherent, area-one
+aligned lattice with \(m\) along-wall repeats has been stretched by
+\(s=M\sqrt3/m\) along the wall and by \(1/s\) in the normal direction.
+For \(t=\log s\), define its lattice theta sum
+\[
+ F(t)=\sum_{(x,y)\in A}\exp[-\pi(e^{2t}x^2+e^{-2t}y^2)].
+\]
+The one-flux LLL crystal has Abrikosov ratio \(F(t)\). Indeed the
+normalized squared density Fourier amplitudes at reciprocal vectors
+\(G\) are \(e^{-\pi|G|^2}\) by the Gaussian form factor of the
+Landau level. A reciprocal guiding-center translation acts by a phase
+on the one-flux crystal. Parseval gives the sum on the reciprocal
+lattice, a quarter rotation of the direct lattice at cell area one.
+Minimizing the grand density \(F(t)n^2/2-\tht n\) over the mean
+particle density \(n\) therefore gives the coherent bulk excess
+\[
+ \Delta f=\frac{\tht[F(t)-\tht]}{2F(t)} .
+\]
+Sixfold rotation gives \(F'(0)=0\) and
+\[
+ F''(0)=\sum_{v\in A\setminus\{0\}}
+  (2\pi^2|v|^4-4\pi|v|^2)e^{-\pi|v|^2}>0 .
+\]
+Here the sixfold average of \((x^2-y^2)^2\) is \(|v|^4/2\), and
+\(|v|^2\ge2/\sqrt3\) makes every displayed summand positive.
+For the integer solutions of \(m^2-3M^2=1\),
+\[
+ t=-\tfrac12\log(1+1/(3M^2)),\qquad
+ \Delta f=\frac{F''(0)}{144M^4}+O(M^{-6}).
+\]
+Thus the artificial bulk cost per wall length, \(h\Delta f\) for a
+layer of normal thickness \(h\), vanishes along this sequence if
+\(h=o(M^4)\). The actual surface and grain-boundary energies are additional
+terms. No upstream certificate is needed for this calculation.
+
+\newpage
+\section*{Surface work measured from density}
+To define \(\sigma_\theta\) at bulk orientation \(\theta\), integrate \(f\)
+from vacuum to \(s\), average along \(x\), and add \(\tht s/2\) to
+subtract the bulk grand potential. Average the far cutoff \(s\) over
+one normal bulk row spacing before taking it to infinity. This
+removes the oscillations of the terminating bulk row. For a finite
+orbital list the integrated quartic term per unit wall length is
+\[
+ \frac1{2T^2}\sum_l\left|\sum_j c_jc_{l-j}
+             e^{-\pi(2j-l)^2/(2T^2)}\right|^2 .
+\]
+This identity supplies the pair weights; the infinite crystal
+requires the bulk subtraction above. The optical term is diagonal
+in guiding centers. An independent
+calculation reconstructs the complex section and integrates the density
+and its square directly in physical space.
+
+Return to physical units. Write \(P_b=g\tht\bar n^2/2\) for the bulk
+pressure at \(\mu=g\tht\bar n\) and \(\rho_\theta(y)\) for density
+averaged along the wall. At a freely stationary registry,
+\[
+ \int[-V'_w(y)]\rho_\theta(y)\dd y=P_b,\qquad
+ \frac{d\sigma_\theta}{d\log w}=
+          \int y[-V'_w(y)]\rho_\theta(y)\dd y .
+\]
+For the first formula translate the field by \(a\) toward the bulk.
+The far cutoff moves by \(-a\), contributing \(aP_b\) after period
+averaging. The optical contribution changes by
+\(\int[V_w(y+a)-V_w(y)]\rho_\theta(y)\dd y\).
+Stationarity gives the identity. For the second formula, follow a
+differentiable stationary branch and use
+\(w\partial_w V_w=-yV'_w\). Both arguments apply directly to the
+finite family with freely translated deep coefficients. Their
+infinite-volume versions require existence of the surface limit and
+admissibility of these variations.
+
+For the finite sharp step of height \(2\mu\), the line-averaged
+contact density is exactly \(\bar n/4\) for either orientation. For a
+soft wall set \(Y_\theta=P_b^{-1}\int y[-V'_w(y)]\rho_\theta(y)\dd y\).
+Integrating \(P_b(Y_{30}-Y_0)\dd\log w\) between two widths measures
+the change of orientation contrast. One reference value is needed to
+infer an absolute contrast.
+
+For a broad logistic wall the leading coefficient itself can be
+identified. Fix \(T=MP\), free every complex guiding-center coefficient
+within \(H=w\log(2+w)\) of the wall and clamp the two bulk tails.
+The dimensionless minimum is at most \(\tht w+O_{P,M}(1)\) and, assuming
+the manuscript's disk bound \(b_R^*\ge\tht-C/R\), at least
+\(\tht w-O_{P,M}(\sqrt{w\log(2+w)})\). Thus the leading term is
+orientation independent. The sharp-wall reconstruction depends on the
+microscopic correction, which these asymptotic bounds do not resolve.
+
+\section*{Choosing a trap shape}
+A radial optical trap cannot select an absolute equilibrium orientation
+in the laboratory. In a square with identical walls, a \(90^\circ\)
+rotation interchanges the two sixfold crystal orientations compared here.
+A rectangle gives a test. If a single crystal fills it and its faces
+contribute additively to perimeter order, a rectangle of sides
+\(L_x,L_y\) has
+\[
+ E_{30}-E_0=2(L_x-L_y)(\sigma_{30}-\sigma_0)+o(L_x+L_y).
+\]
+The preference between these orientations then reverses when the long
+axis is exchanged. Corner energies, additional orientations, and grain
+formation enter separately. The polygonal expansion is conditional.
+The free-disk \(R^{-1}\) coefficient uses a different boundary model.
+
+\smallskip\noindent\textit{Related calculations.}
+\href{https://arxiv.org/abs/cond-mat/0410665}{Aftalion, Blanc and Dalibard}
+studied LLL vortex patterns in a nonuniform condensate.
+\href{https://arxiv.org/abs/cond-mat/0505395}{S\'anchez-Lotero and Palacios}
+found distinct vortex-row branches under elongated confinement.
+\href{https://arxiv.org/abs/1903.08672}{Adhikari} studied vortex
+patterns in square and circular box traps.
+\end{document}

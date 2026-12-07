@@ -1,0 +1,40 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Weyl form factor and LP comparisons",
+    "file": "README.md",
+    "sha256": "6bd5555c00f0291872a70281fbccc050dba833d52967c849a7077fa0ecd3f477",
+    "deliverables": [
+      "lll-results.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "lll_lp.py",
+    "command_or_input": "python lll_lp.py",
+    "original_record_date_utc": "2026-11-03T14:30:18.688227-05:00",
+    "software": "CPython 3.12.7, SciPy 1.13.1, NumPy 1.26.4",
+    "seed": 20261103,
+    "elapsed_seconds": null
+  },
+  "result": {
+    "result_artifact": "lll-results.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "result",
+      "path": "lll-results.json",
+      "sha256": "808772043f874e48dbc8cd93a7ad0b0aa1b1c194f714363c946f990536ff3783"
+    },
+    {
+      "role": "code",
+      "path": "lll_lp.py",
+      "sha256": "eabdd2b6e69fd21d7ef0a62627e10b89e433af7344bcee93517d58b7a93f8869"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "6bd5555c00f0291872a70281fbccc050dba833d52967c849a7077fa0ecd3f477"
+    }
+  ]
+}

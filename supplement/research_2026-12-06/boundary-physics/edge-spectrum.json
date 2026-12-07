@@ -1,0 +1,64 @@
+{
+  "normalization": "unit field, g=1, inward distance t in magnetic lengths",
+  "coefficients": {
+    "k0": 0.7681836531391658,
+    "theta0": 0.5901061249502342,
+    "I": 0.584385656550763,
+    "I_prime": -0.3098871179045065,
+    "lambda_second": 1.1710258005738825,
+    "resolvent_B": 0.014638759998853385,
+    "A2": 0.8555993707155048,
+    "A3_profile": 0.07335093380389547,
+    "A3_momentum": 0.05136318561444888,
+    "A3": 0.12471411941834437,
+    "k_slope": 0.22641620956771485
+  },
+  "grid_check_max": 6.195044477408373e-14,
+  "nonlinear_collocation": [
+    {
+      "epsilon": 0.04,
+      "k": 0.7773103365352632,
+      "amplitude_squared": 0.06904948211929697,
+      "surface_energy": -0.0013769698147615586,
+      "energy_integral_minus_virial": 2.6676143932702345e-14,
+      "cubic_coefficient_from_energy": 0.1251690877617294,
+      "residual_over_eps_four": -0.011374208584625388
+    },
+    {
+      "epsilon": 0.02,
+      "k": 0.7727295168334245,
+      "amplitude_squared": 0.034373997072811725,
+      "surface_energy": -0.00034323928993539667,
+      "energy_integral_minus_virial": 6.9590058542068345e-15,
+      "cubic_coefficient_from_energy": 0.1249427061493361,
+      "residual_over_eps_four": -0.011429336549586916
+    },
+    {
+      "epsilon": 0.01,
+      "k": 0.7704522038141552,
+      "amplitude_squared": 0.017149447449295144,
+      "surface_energy": -8.568476575665846e-05,
+      "energy_integral_minus_virial": 1.8807655086106045e-15,
+      "cubic_coefficient_from_energy": 0.12482868510796177,
+      "residual_over_eps_four": -0.011456568961741447
+    },
+    {
+      "epsilon": 0.005,
+      "k": 0.7693168317860758,
+      "amplitude_squared": 0.008565352999433309,
+      "surface_energy": -2.1405580701440556e-05,
+      "energy_integral_minus_virial": 5.411524093418274e-16,
+      "cubic_coefficient_from_energy": 0.12477146842346003,
+      "residual_over_eps_four": -0.011469801023132525
+    },
+    {
+      "epsilon": 0.0025,
+      "k": 0.7687499681191237,
+      "amplitude_squared": 0.0042803359604558205,
+      "surface_energy": -5.349445173271669e-06,
+      "energy_integral_minus_virial": 1.714005050086967e-16,
+      "cubic_coefficient_from_energy": 0.12474280318484735,
+      "residual_over_eps_four": -0.011473506601191423
+    }
+  ]
+}

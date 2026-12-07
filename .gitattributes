@@ -1,0 +1,5 @@
+# Preserve the original Git blob identities on every platform.
+/provenance/2026-11-04/** -text
+# Computational records hash specific input and output bytes.
+/supplement/** -text
+*.pdf binary

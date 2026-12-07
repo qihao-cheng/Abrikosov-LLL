@@ -1,0 +1,103 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Spherical energy and Voronoi counts",
+    "file": "README.md",
+    "sha256": "3cf3d5def9ba4aeb49e0160e055c68e6a0f0c677396efe553fc5cbbf2961c7cf",
+    "deliverables": [
+      "results.csv"
+    ]
+  },
+  "execution": {
+    "code_artifact": "run.py",
+    "command_or_input": "python run.py\npython tetrahedron.py\npython plot.py",
+    "original_record_date_utc": "2026-11-03T19:34:09.0352606Z",
+    "software": "CPython 3.12.14, NumPy 2.3.5; tetrahedron.py uses Windows CPython 3.13.1 Decimal.",
+    "seed": [
+      0,
+      47
+    ],
+    "elapsed_seconds": null
+  },
+  "result": {
+    "result_artifact": "results.csv",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "result",
+      "path": "defects.svg",
+      "sha256": "70407ac550d19ccdbddbff94559ecfd262eeaec3a48a5166bca7352fe634aac8"
+    },
+    {
+      "role": "code",
+      "path": "plot.py",
+      "sha256": "4ba554f3e1852c4e3e5cfbe82452f274c293e56cd3464636957f9f0ac51bb451"
+    },
+    {
+      "role": "result",
+      "path": "points-1024-0.txt",
+      "sha256": "6a05294d6431296c2284f97ce592c833f9a50a7b40f41f0c05af3f83a3ff0004"
+    },
+    {
+      "role": "result",
+      "path": "points-1024-47.txt",
+      "sha256": "a306765423ecb53124d326623634ddac6158653465b2cccdc8fcb2b0870eb1ca"
+    },
+    {
+      "role": "result",
+      "path": "points-128-0.txt",
+      "sha256": "104cb9d885f62ca375f7d3f09b5e8314bb77d430bf651d4881a03c06eec95bd8"
+    },
+    {
+      "role": "result",
+      "path": "points-128-47.txt",
+      "sha256": "63d5a7cd5ba274d4c39b42b667158597e9a6a62a32f39981b01f51a7109781f3"
+    },
+    {
+      "role": "result",
+      "path": "points-1600-0.txt",
+      "sha256": "b49d3f4f95a092e7fbdd54eaf2a048ad9f270b1f518347edf258f700332343f6"
+    },
+    {
+      "role": "result",
+      "path": "points-1600-47.txt",
+      "sha256": "80cc4282a7798e07a4e7ce1dbb4539cfb434dc6093befb2845339aa36649e98e"
+    },
+    {
+      "role": "result",
+      "path": "points-500-0.txt",
+      "sha256": "6be2148cd93283de38d177c72abbc79a93551531e56b388468562edebc286395"
+    },
+    {
+      "role": "result",
+      "path": "points-500-47.txt",
+      "sha256": "c2ba8a9a5fd16a317a4b039da41262312cd8db3ef1bc7b709cacd3b11e99579f"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "3cf3d5def9ba4aeb49e0160e055c68e6a0f0c677396efe553fc5cbbf2961c7cf"
+    },
+    {
+      "role": "result",
+      "path": "results.csv",
+      "sha256": "c1224e261e398e78514241af00063aec49ac73f2c3435741455b91a9250d383d"
+    },
+    {
+      "role": "code",
+      "path": "run.py",
+      "sha256": "f23e089477b17fa2b8ebf1df7cbe74a0d632ce6c7941102a14563c100fd9ac19"
+    },
+    {
+      "role": "result",
+      "path": "tetrahedron.json",
+      "sha256": "eec3d5493ef4a8e02faf24d0fc729e311d40d2dfe7554f56d8ba2ee06d6dd452"
+    },
+    {
+      "role": "code",
+      "path": "tetrahedron.py",
+      "sha256": "7a24036ae2d081ef739140753c7e96686b20e132850ea835f7c6bf9cb5275f61"
+    }
+  ]
+}

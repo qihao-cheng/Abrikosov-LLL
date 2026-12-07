@@ -1,0 +1,149 @@
+{
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "1.26.4",
+  "matplotlib": "3.9.2",
+  "wide": [
+    {
+      "horizontal_sites": 12,
+      "width_over_wavelength": 4.041451884327381,
+      "energy_over_wide_limit": [
+        1.3009063810219967,
+        1.0135530962081538
+      ],
+      "asymptotic_with_periodic_images": [
+        1.000000000457273,
+        0.9999999995052347
+      ],
+      "max_imag_diagonal": 1.07032438467769e-15
+    },
+    {
+      "horizontal_sites": 24,
+      "width_over_wavelength": 3.969283100678677,
+      "energy_over_wide_limit": [
+        1.0823478678910534,
+        1.0010155684509086
+      ],
+      "asymptotic_with_periodic_images": [
+        1.0000000007062484,
+        0.9999999992347495
+      ],
+      "max_imag_diagonal": 1.4119564892278724e-15
+    },
+    {
+      "horizontal_sites": 48,
+      "width_over_wavelength": 4.005367492503028,
+      "energy_over_wide_limit": [
+        1.0223465595853412,
+        0.9990730951151193
+      ],
+      "asymptotic_with_periodic_images": [
+        1.0000000005683107,
+        0.9999999993846564
+      ],
+      "max_imag_diagonal": 7.821000791441435e-15
+    },
+    {
+      "horizontal_sites": 96,
+      "width_over_wavelength": 4.005367492503028,
+      "energy_over_wide_limit": [
+        1.0065252855147537,
+        0.9992054069959314
+      ],
+      "asymptotic_with_periodic_images": [
+        1.0000000005683107,
+        0.9999999993846564
+      ],
+      "max_imag_diagonal": 1.4193073799573241e-14
+    },
+    {
+      "horizontal_sites": 160,
+      "width_over_wavelength": 4.005367492503028,
+      "energy_over_wide_limit": [
+        1.0028265951642992,
+        0.9994476656567298
+      ],
+      "asymptotic_with_periodic_images": [
+        1.0000000005683107,
+        0.9999999993846564
+      ],
+      "max_imag_diagonal": 6.964047394308891e-14
+    }
+  ],
+  "narrow": [
+    {
+      "horizontal_sites": 12,
+      "width_over_wavelength": 0.4330127018922193,
+      "energy_over_wide_limit": [
+        2.0259998418824576,
+        0.6679426004963127
+      ],
+      "asymptotic_with_periodic_images": [
+        1.3689758580465803,
+        0.6445803546578176
+      ],
+      "max_imag_diagonal": 6.938893903907233e-17
+    },
+    {
+      "horizontal_sites": 24,
+      "width_over_wavelength": 0.5051814855409226,
+      "energy_over_wide_limit": [
+        1.3906557251362694,
+        0.7321890627562793
+      ],
+      "asymptotic_with_periodic_images": [
+        1.2530184961085362,
+        0.7264536146619495
+      ],
+      "max_imag_diagonal": 4.3368086899420177e-16
+    },
+    {
+      "horizontal_sites": 48,
+      "width_over_wavelength": 0.5051814855409226,
+      "energy_over_wide_limit": [
+        1.2895511508261557,
+        0.7272648427896484
+      ],
+      "asymptotic_with_periodic_images": [
+        1.2530184961085362,
+        0.7264536146619495
+      ],
+      "max_imag_diagonal": 9.428222091933947e-16
+    },
+    {
+      "horizontal_sites": 96,
+      "width_over_wavelength": 0.5051814855409226,
+      "energy_over_wide_limit": [
+        1.26358279648389,
+        0.7263596542147578
+      ],
+      "asymptotic_with_periodic_images": [
+        1.2530184961085362,
+        0.7264536146619495
+      ],
+      "max_imag_diagonal": 7.99314499137782e-15
+    },
+    {
+      "horizontal_sites": 160,
+      "width_over_wavelength": 0.4979646071760522,
+      "energy_over_wide_limit": [
+        1.2672393301156961,
+        0.7186898535999668
+      ],
+      "asymptotic_with_periodic_images": [
+        1.262621949974219,
+        0.7188597976200288
+      ],
+      "max_imag_diagonal": 1.2815269678778789e-15
+    }
+  ],
+  "direct": {
+    "real_space_hessian": 0.20951494831628414,
+    "bloch_hessian": 0.20951494831628725,
+    "vortex_derivative_error_at_step_1e-5": 6.432559141924551e-07
+  },
+  "lattice_cutoffs_6_vs_8_difference": 1.234283153461746e-08,
+  "random_seed": null,
+  "wall_seconds": 2.5251578000024892,
+  "units": "area one per vortex; finite Bloch Hessian in binary64"
+}

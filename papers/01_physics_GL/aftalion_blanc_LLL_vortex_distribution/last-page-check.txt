@@ -1,7 +1,0 @@
-                                                                                                                5
-
-[15] K.Chandrasekharan Elliptic functions Springer 1985.   [19] J. Sinova, C. B. Hanna, and A. H. MacDonald, Phys.
-[16] O. Törnkvist, arXiv:hep-ph/9204235.                       Rev. Lett. 89, 030403 (2002).
-[17] A. Aftalion, X. Blanc and F.Nier, in preparation.     [20] C.B. Hanna, A.J. Sup, and A.H. MacDonald, private
-[18] E.B. Sonin, cond-mat/0411641.                              communication.
-

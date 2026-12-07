@@ -1,0 +1,207 @@
+{
+  "source_log_sha256": "2f2fb182dde801adc9538a62817b19160d0a773895865be3cb17d428dc833dbb",
+  "probe": "AuditDefinitions.lean",
+  "status": "complete declaration output coverage",
+  "all_outputs_cover_expected": 20,
+  "outputs": {
+    "OAI.AtomicTriangular.Plane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.triangularPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.dualA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Radial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.realFourier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.residues": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Node": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.FiniteNodes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Plane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.radial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.TailNode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OAI.AtomicTriangular.Construction.Z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_locations": {
+    "OAI.AtomicTriangular.Plane": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 11
+    },
+    "OAI.AtomicTriangular.b": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 13
+    },
+    "OAI.AtomicTriangular.triangularPoint": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 15
+    },
+    "OAI.AtomicTriangular.A": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 20
+    },
+    "OAI.AtomicTriangular.dualA": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 22
+    },
+    "OAI.AtomicTriangular.gaussian": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 24
+    },
+    "OAI.AtomicTriangular.Radial": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 26
+    },
+    "OAI.AtomicTriangular.realFourier": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 28
+    },
+    "OAI.AtomicTriangular.Construction.b": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 34
+    },
+    "OAI.AtomicTriangular.Construction.h": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 36
+    },
+    "OAI.AtomicTriangular.Construction.H": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 38
+    },
+    "OAI.AtomicTriangular.Construction.residues": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 44
+    },
+    "OAI.AtomicTriangular.Construction.Node": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 48
+    },
+    "OAI.AtomicTriangular.Construction.FiniteNodes": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 50
+    },
+    "OAI.AtomicTriangular.Construction.Q": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 92
+    },
+    "OAI.AtomicTriangular.Construction.D": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 94
+    },
+    "OAI.AtomicTriangular.Construction.Plane": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 111
+    },
+    "OAI.AtomicTriangular.Construction.radial": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 113
+    },
+    "OAI.AtomicTriangular.Construction.TailNode": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 149
+    },
+    "OAI.AtomicTriangular.Construction.Z": {
+      "path": "lean/OAI/Analysis/Triangular/Basic.lean",
+      "line": 170
+    }
+  },
+  "missing_declarations": [],
+  "counts_by_axiom_set": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 18
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "declarations": 2
+    }
+  ],
+  "sorryAx_declarations": []
+}

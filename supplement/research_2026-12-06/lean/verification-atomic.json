@@ -1,0 +1,22 @@
+{
+  "utc_start": "2026-12-06T19:50:03.241762+00:00",
+  "elapsed_seconds": 446.95,
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "input_sha256": {
+    "AtomicBridge.lean": "c31a297c72ff5cb86c2e9ed8f2331bcf3f7edf150bc048d2787d86405d9d9650"
+  },
+  "exit_code": 0,
+  "compiler_output": [
+    "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "c31a297c72ff5cb86c2e9ed8f2331bcf3f7edf150bc048d2787d86405d9d9650  AtomicBridge.lean",
+    "b94d4d60a9cbb2acd289c18fdb29cbfff9847441ef5cbbf6ec050f2c654e5ff4  AtomicMargins.lean",
+    "'Abrikosov.AtomicBridge.margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.AtomicBridge.normalizer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.AtomicBridge.compact_all_radii' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.AtomicBridge.compact_first_shell' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.AtomicBridge.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.AtomicBridge.calibrated_compact_margin' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "reproduction": "See the direct commands in README.md."
+}

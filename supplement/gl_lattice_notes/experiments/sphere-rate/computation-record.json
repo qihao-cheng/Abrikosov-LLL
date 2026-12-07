@@ -1,0 +1,135 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Spherical log-energy trial configurations",
+    "file": "README.md",
+    "sha256": "d719d3b1485f07e7f6ea720c053aa15925388266f85195ffda48c89b53adda64",
+    "deliverables": [
+      "results.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "relax_sphere.py",
+    "command_or_input": "python relax_sphere.py\npython measure_moments.py\npython check_latitude_rings.py\npython plot_defects.py",
+    "original_record_date_utc": "2026-11-18T19:59:03.950752+00:00",
+    "software": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "seed": [
+      0,
+      47
+    ],
+    "original_runs": [
+      {
+        "seconds": 136.04699999999957,
+        "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+        "numpy": "1.26.4",
+        "scipy": "1.13.1",
+        "numba": "0.60.0",
+        "seeds": [
+          0,
+          47
+        ],
+        "numba_threads": 4
+      },
+      {
+        "seconds": 0.09708599999976286,
+        "python": "3.12.7",
+        "numpy": "1.26.4",
+        "scipy": "1.13.1",
+        "seed": null
+      },
+      {
+        "seconds": 0.01825340000050346,
+        "python": "3.12.7",
+        "numpy": "1.26.4",
+        "seed": null
+      },
+      {
+        "seconds": 1.5693632000002253,
+        "matplotlib": "3.9.2",
+        "seed": null
+      }
+    ],
+    "output_timings": {
+      "latitude-ring-checks.json": {
+        "seconds": 0.01825340000050346
+      },
+      "moments.json": {
+        "seconds": 0.09708599999976286
+      },
+      "results.json": {
+        "seconds": 136.04699999999957
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "results.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "check_latitude_rings.py",
+      "sha256": "b4a7a5190f1e04a26e44edbe764a6eca418142f7d0d16581159ec23c41f56dad"
+    },
+    {
+      "role": "result",
+      "path": "latitude-ring-checks.json",
+      "sha256": "d251610ecf9462ff42250269f4eb58ec480c9745f99ff2151a5b55eecec3ef30"
+    },
+    {
+      "role": "code",
+      "path": "measure_moments.py",
+      "sha256": "426bd1c234cd1f2b3a67e370b11b1b4129474e637d8484410a726079b660084d"
+    },
+    {
+      "role": "result",
+      "path": "moments.json",
+      "sha256": "576691970cd6baa420783a061f333ea158caf3538a6d5c1f544abb56d3455188"
+    },
+    {
+      "role": "code",
+      "path": "plot_defects.py",
+      "sha256": "3961a4b97078831dcb5c4f8cd35e72c6b98741d79305f7a3a86d340cd8da862d"
+    },
+    {
+      "role": "result",
+      "path": "points-2500-0.npz",
+      "sha256": "d88acc09e302b7cae8df14c27b6be73094d2d916cfdd68868111fe0e028498db"
+    },
+    {
+      "role": "result",
+      "path": "points-2500-47.npz",
+      "sha256": "c1c5974b7ae8d617b7fdf40a006b7dd5ed2db03f2dde1500d1dc076dbb353b91"
+    },
+    {
+      "role": "result",
+      "path": "points-4096-0.npz",
+      "sha256": "69c98bb2a7ff38c189de8dad4df7005dfc13f7f83b03bdd600ac5345fe4e2323"
+    },
+    {
+      "role": "result",
+      "path": "points-4096-47.npz",
+      "sha256": "15c2e0d5a569a9fc286fa9a1cb198e472a7a588fddcd7b25469e79081bb2be9d"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "d719d3b1485f07e7f6ea720c053aa15925388266f85195ffda48c89b53adda64"
+    },
+    {
+      "role": "code",
+      "path": "relax_sphere.py",
+      "sha256": "cdd7df8b5b60e49f0b2ab5e7c77067b1c10136372b793535db1cc5a2158612b1"
+    },
+    {
+      "role": "result",
+      "path": "results.json",
+      "sha256": "48c1ff9287fb209f337772fb61a6f12461067e56aa2592424ec60f9f961ad7bd"
+    },
+    {
+      "role": "result",
+      "path": "sphere-defects.pdf",
+      "sha256": "12c73d6288126f5601aab6422d0973f6391e6f81d04f1b7f235d35a1a07c9520"
+    }
+  ]
+}

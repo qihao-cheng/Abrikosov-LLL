@@ -1,0 +1,1098 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,array,longtable,booktabs,calc}
+\usepackage{graphicx}
+\graphicspath{{imaging/}{../imaging/}}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Eis}{\mathcal O}
+\newcommand{\T}{\Theta_\triangle}
+\newcommand{\dd}{\,d^2}
+\DeclareMathOperator{\dist}{dist}
+\title{Finite-size and interaction effects in an Abrikosov vortex lattice}
+\author{}
+\date{Research supplement to \emph{The Abrikosov ratio in the lowest Landau level}\\
+6 December 2026}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+For a confined observation window, a fixed triangular vortex lattice and an
+energy-optimized field have different size dependences. For the latter we
+give a one-sided coefficient bound using the sixfold angular selection of
+the projected boundary source. For equimodular one-row states we identify
+the global phase stiffness in sufficiently large cells and relate the
+positions of their vortices to the static shear modulus. We also give a
+density test based on the Gaussian certificate, classify exact triangular
+rays on a fixed cell, and describe an arithmetic size effect for Bravais
+states on square supercells. Statements involving the planar Gaussian
+certificate specify their hypotheses.
+\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents\clearpage
+
+
+
+\section{A weighted measurement of density contrast}
+
+Use length units in which one flux quantum occupies area one. Set
+$J(x_1,x_2)=(-x_2,x_1)$, $b=\sqrt3/2$, $\ell=b^{-1/2}$,
+$A=\ell(\Z+e^{i\pi/3}\Z)$, $s(k)=b|k|^2$, and
+$g_\alpha(k)=e^{-\pi\alpha|k|^2}$ for $\alpha>0$.
+Write $\Theta_A(\alpha)=\sum_{a\in A}g_\alpha(a)$ and
+$\T=\Theta_A(1)$. For an area-$N$ cell $Q$ of a lattice $\Lambda$ let
+$\Lambda^*=\{k:k\cdot\lambda\in\Z,\ \lambda\in\Lambda\}$.
+Take a nonzero field $u(z)=e^{-\pi|z|^2/2}F(z)$ with $F$ entire and
+fixed magnetic boundary phases, so that its density $\rho=|u|^2$ is periodic.
+For $k\in\Lambda^*$ put
+\[
+ a_k=\frac{\int_Q\rho(x)e^{-2\pi i k\cdot x}\dd x}{\int_Q\rho\dd x},
+ \quad q_k=e^{\pi|k|^2}|a_k|^2,\quad
+ \mu=\sum_{k\in\Lambda^*}q_k\delta_k,\quad
+ \beta=\frac{N\int_Q\rho^2\dd x}{(\int_Q\rho\dd x)^2}.
+\]
+Here $\delta_k$ is a unit point mass. Parseval gives
+$\beta=\sum_k|a_k|^2=\int g_1\,d\mu$. The torus form factor identifies
+$q_k$ with $|\langle v,T_{Jk}v\rangle_Q|^2$, where $v=u/\|u\|_{L^2(Q)}$
+and $T_hu(z)=e^{i\pi\operatorname{Im}(z\bar h)}u(z-h)$. In particular
+$0\le q_k\le1$ and $q_0=1$. The pure-state Fourier identity from the
+manuscript is $\widehat\mu=J_*\mu$, in the convention
+$\widehat h(x)=\int h(k)e^{-2\pi i k\cdot x}\dd k$. Consequently every
+real radial Schwartz test $h$ satisfies $\int h\,d\mu=\int\widehat h\,d\mu$.
+
+For clarity the Gaussian hypothesis used below is this. With
+$\mathcal N=\{n\in\Z_{>0}:n\bmod 36\in
+\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\}\}$, there are a real radial
+Schwartz function $f$ and $a_0>0$ such that $f=g_1$ on $A\setminus\{0\}$,
+$\widehat f=0$ on $A^*\setminus\{0\}$ and, for $h_0=17/50$,
+\[
+ \min(g_1-f,\widehat f)(k)\ge
+ a_0e^{-\pi h_0 s(k)}\dist(s(k),\mathcal N)^2
+ \qquad(k\in\R^2). \tag{G}
+\]
+
+\begin{theorem}[Finite-band lower certificate]\label{t:measure}
+Assume (G), set $\delta=\beta-\T$ and $D_f=g_1-f+\widehat f$. Then
+\[
+ D_f(0)=\T,\qquad
+ \delta=\sum_{0\ne k\in\Lambda^*}D_f(k)q_k.
+\]
+For every finite measured set $E\subset\Lambda^*\setminus\{0\}$ one has
+\[
+ \delta\ge 2a_0\sum_{k\in E}
+       e^{\pi|k|^2-\pi h_0s(k)}\dist(s(k),\mathcal N)^2 |a_k|^2 .
+ \tag{1}
+\]
+If the absolute error of a measured complex amplitude $\tilde a_k$ is
+bounded by $\eta_k$, the same lower bound holds with
+$|a_k|$ replaced by $(|\tilde a_k|-\eta_k)_+$, where $r_+=\max(r,0)$.
+\end{theorem}
+\begin{proof}
+Poisson summation on the unit-area lattice $A$ gives
+$f(0)+\T-1=\widehat f(0)$. The pure-state identity cancels
+$\int(f-\widehat f)d\mu$. Remove the origin atom and add the two
+lower bounds in (G). Each summand is nonnegative, so restriction to $E$
+is legitimate. The amplitude estimate is the reverse triangle inequality.
+\end{proof}
+Formula (1) gives a one-sided, calibrated test using only a specified band.
+It applies to the normalized Fourier coefficients of a periodic density.
+Deblurring by a known optical transfer function must include the resulting
+uncertainty in $\eta_k$. A crop of a nonperiodic cloud has leakage between
+frequencies and requires a separate window error estimate.
+
+\paragraph{Relative angular momentum.}
+Let $L_j(t)=\sum_{r=0}^j\binom jr(-t)^r/r!$ and
+$p_j(k)=e^{-\pi|k|^2}L_j(2\pi|k|^2)$. The generating function
+\[
+ \sum_{j\ge0}z^jp_j(k)=(1-z)^{-1}
+       \exp[-\pi|k|^2(1+z)/(1-z)]
+\]
+and the two-dimensional Fourier transform of a Gaussian show, by
+differentiation at $z=0$, that $\widehat p_j=(-1)^jp_j$. Thus
+$\sum_{k}q_k p_{2r+1}(k)=0$ on \emph{every} such pure-state torus.
+The functions $\sqrt{2}p_j$ form the radial orthonormal basis of
+$L^2(\R^2)$ by the substitution $t=2\pi|k|^2$ and Laguerre completeness.
+Hence $f-\widehat f$ lies in the closed odd-index span. Cancellation
+against $\mu$ follows directly from Schwartz duality and requires no
+exchange of an $L^2$ series with a point-measure integral.
+
+In physical units the angular wave vector $Q_{\rm ph}$ and magnetic
+length $\ell_B$ obey $|Q_{\rm ph}|^2\ell_B^2=2\pi|k|^2$. In the
+plane the guiding-center oscillator displacement in relative state $n$
+has diagonal matrix element $e^{-t/2}L_n(t)$ at $t=|Q_{\rm ph}|^2\ell_B^2$:
+normal-ordering $e^{\alpha a^\dagger-\bar\alpha a}$ and pairing with
+the number state gives precisely the finite sum above with $t=|\alpha|^2$.
+The cyclotron projection contributes another $e^{-t/2}$. Thus a bare
+radial multiplier $L_j(t)$ selects channel $j$ by
+$\int_0^\infty e^{-t}L_n(t)L_j(t)\,dt=\mathbf1_{n=j}$, up to the common
+Fourier scale. Exchange sends the relative coordinate to its negative,
+and an identical product $u\otimes u$ has even parity. The torus odd-index
+identities are an exact finite-cell expression of this cancellation.
+The certificate uses that freedom to choose a representative $D_f$ which
+prices off-shell overlap intensity. It does not identify $f$ with a
+microscopic particle potential. The plane channel interpretation follows
+the LLL pseudopotential convention of
+\href{https://arxiv.org/abs/cond-mat/0701260}{Simon, Rezayi and Cooper}
+and \href{https://arxiv.org/abs/2001.07144}{Seiringer and Yngvason}.
+
+\section{Which nonlocal interactions preserve the minimizers?}
+For a real radial even interaction with Fourier multiplier $w(k)$ define
+the normalized periodic Hartree energy
+\[
+ \mathcal B_w(u)=\sum_{k\in\Lambda^*} w(k)|a_k|^2
+                =\int w\,g_1\,d\mu .
+\]
+For a periodic convolution normalized to have multiplier $w(k)$ this
+equals $\langle\rho(W*\rho)\rangle_Q/\langle\rho\rangle_Q^2$, where
+$\langle h\rangle_Q=N^{-1}\int_Qh$. Contact interaction has $w=1$.
+The triangular reference is
+$\mathcal T_w=\sum_{a\in A}g_1(a)w(a)$.
+
+\begin{theorem}[An open class about contact]\label{t:perturb}
+Assume (G) and the radial test estimate in the manuscript: for each real
+$\varphi\in C_c^\infty([0,\infty))$ there is a cell-independent $C_\varphi$
+with $|\int\varphi(s)\,d\mu-\sum_{a\in A}\varphi(s(a))|\le C_\varphi\delta$.
+Let $w(k)=1+\epsilon e^{\pi|k|^2}\varphi(s(k))$.
+For $|\epsilon|C_\varphi<1$,
+\[
+ (1-|\epsilon|C_\varphi)\delta\le \mathcal B_w(u)-\mathcal T_w
+                                  \le (1+|\epsilon|C_\varphi)\delta .
+\]
+Hence the sharp universal bound is $\mathcal T_w$, and its equality
+rays are exactly the original triangular rays. At a fixed Fourier
+cutoff $s\le S$, the manuscript's stronger interpolation block bounds
+give the sufficient condition $|\epsilon|C_S\|\varphi\|_{C^2}<1$
+with an explicit $C_S$ from its radial test norm estimate.
+\end{theorem}
+\begin{proof}
+Subtract the triangular value, expand in $\epsilon$, and apply the
+displayed test bound. A unit-flux triangular field attains the bound.
+The strict left factor transfers the equality classification.
+\end{proof}
+
+\begin{theorem}[Contact plus repulsive Gaussian mixtures]\label{t:mixture}
+Suppose (G) and suppose that at each scale $\alpha=1+t$ used below
+there is a real radial Schwartz $f_\alpha\le g_\alpha$ with
+$\widehat f_\alpha\ge0$ and
+$1-f_\alpha(0)+\widehat f_\alpha(0)=\Theta_A(\alpha)$.
+Let $\nu$ be a finite positive measure on $(0,\infty)$ and $c>0$.
+For $w(k)=c+\int_0^\infty e^{-\pi t|k|^2}\,d\nu(t)$,
+\[
+ \mathcal B_w(u)-
+ \left[c\T+\int_0^\infty\Theta_A(1+t)\,d\nu(t)\right]\ge c\,\delta .
+\]
+On any compatible cell the global minimizers of $\mathcal B_w$ are
+precisely its triangular rays, for arbitrary positive interaction strengths.
+\end{theorem}
+\begin{proof}
+At each scale, subtract the minorant, use Fourier duality and remove
+the origin as in Theorem~\ref{t:measure}. This yields
+$\int g_\alpha d\mu\ge 1-f_\alpha(0)+\widehat f_\alpha(0)$.
+Tonelli applies directly to the Gaussians, so measurable dependence of
+the minorants on scale is unnecessary. The triangular measure attains
+every scale's lower bound. Strict classification follows from $c>0$.
+\end{proof}
+The real-space kernel for $e^{-\pi t|k|^2}$ is
+$t^{-1}e^{-\pi|x|^2/t}$ in these units. The amplitude-unrestricted
+conclusion uses an additional calibration at the sampled scales. At
+$c=0$ the inequality remains true, but strict classification needs
+strictness for at least one part of the mixture.
+
+\begin{corollary}[Repulsive Gaussians without a contact term]\label{t:pure}
+Take $c=0$ and $0<\nu((0,\infty))<\infty$. Suppose that the calibrated
+witness at every $\alpha=1+t$ satisfies the two-sided atomic remainder
+inequality
+\[
+ \min(g_\alpha-f_\alpha,\widehat f_\alpha)(k)
+ \ge a(\alpha)e^{-\pi h_0 s(k)}\dist(s(k),\mathcal N)^2,\qquad
+ a(\alpha)=\frac{0.00024037}{Q_1 z_\alpha e^{1/z_\alpha}},
+ \quad z_\alpha=[\pi(\alpha/b-h_0)]^{-1}.
+\]
+Here $Q_1=P''(1)/2>0$, where $I$ is the set of fifteen residues
+defining $\mathcal N$ above and
+$P(s)=\prod_{j\in I}[2\sin(\pi(s-j)/36)]^2$.
+Only the factor with $j=1$ vanishes at $s=1$. The fixed atomic construction provides this
+inequality for $\alpha\ge1$ and the all-scale calibration; the
+Lean package accompanying this note identifies the witnesses.
+Then the exact minimizers on each compatible magnetic cell are all
+the triangular rays. Moreover, for each $B>1$ with
+$v_B=\nu((0,B-1])>0$, the following comparison holds uniformly on all
+cells if the weighted curvature bound for the contact witness below
+is used:
+\[
+ \mathcal B_w-\mathcal T_w\ge \frac{2v_B\min_{1\le\alpha\le B}a(\alpha)}
+                                      {C_*}\,\delta,\qquad
+ C_*=\tfrac12\sup_{s\ge0}\left|\frac{d^2}{ds^2}
+          \left(e^{\pi h_0s}D_{f_1}\big(\sqrt{s/b},0\big)\right)\right|.
+\]
+\end{corollary}
+\begin{proof}
+Write $W(k)=e^{-\pi h_0s(k)}\dist(s(k),\mathcal N)^2$ and
+$a_B=\min_{[1,B]} a>0$. At each scale the off-origin terms give
+$\int g_\alpha\,d\mu-\Theta_A(\alpha)\ge 2a(\alpha)\sum_{k\ne0}q_k W(k)$.
+Integrate the Gaussian energies with respect to $\nu$, retaining the
+uniform bound on $(0,B-1]$ and the nonnegative deficits on its
+complement. Such a $B$ exists by continuity of measure from below.
+If the deficit is zero, the off-origin support satisfies
+$s(k)\in\mathcal N\subset\Z_{>0}$. The manuscript's integer-shell
+rigidity theorem for pure states gives the triangular ray.
+Conversely that ray saturates every scale.
+
+For the comparison let $U(s)=e^{\pi h_0s}D_{f_1}(\sqrt{s/b},0)$ for
+the particular scale-one atomic witness. Its explicit profiles give
+$U=(G-J_1+J_2)/(Q_1z_1e^{1/z_1})$, with
+$G(s)=Q_1z_1 e^{(1-s)/z_1}$. At every positive node $n$ the value
+and first derivative of $J_1$ equal those of $G$, and both jets of
+$J_2$ vanish. Thus $U(n)=U'(n)=0$. The profiles are $C^2$;
+beyond $s=29/2$ the atomic curvature bounds on $J_1+.006P$ and
+$J_2-.006P$ and boundedness of $P''$ bound $J_i''$. Compactness
+handles the remaining interval. Consequently $0<C_*<\infty$, with
+positivity following from (G). Taylor expansion from a nearest
+positive node now gives $D_{f_1}(k)\le C_* W(k)$, proving the result
+by Theorem~\ref{t:measure}. In particular no interpolation estimate
+for arbitrary radial tests enters this Gaussian-mixture result.
+\end{proof}
+
+\section{Strain, shear modulus, and matching in every window}
+Here the state has a one-flux primitive Bravais lattice $L$ of covolume
+one and may be viewed on any supercell $\Lambda\subset L$. Its zeros are
+$z_0+L$ and its quotient is
+$\Theta(L)=\sum_{a\in L}e^{-\pi|a|^2}$, since $L^*=JL$.
+For an area-preserving $S$ write $S=Re^H$ with $R$ a rotation and $H$
+real symmetric traceless. Its logarithmic strain is
+$\|H\|_{\mathrm{op}}=\log\|S\|_{\mathrm{op}}$. Define
+\[
+ t(L)=\min_{S\in{\rm SL}(2,\R):SA=L}\log\|S\|_{\rm op},
+ \qquad M_j=\sum_{a\in A}|a|^je^{-\pi|a|^2}\quad (j>0).
+\]
+The minimum is attained: in a bound on $\|S\|$ the images of two
+fixed basis vectors of $A$ belong to finite subsets of $L$.
+
+\begin{theorem}[Sharp small-strain coefficient and all-window control]
+\label{t:strain}
+For Bravais states, independently of flux, holonomy and strain direction,
+\[
+ \Theta(L)-\T=K_\triangle\,t(L)^2+O(t(L)^3),\qquad
+ K_\triangle=\pi^2M_4-2\pi M_2=\kappa_\triangle/\pi^2>0 .
+\]
+This expansion is at $t(L)=0$. Conversely as the excess
+$\delta=\Theta(L)-\T$ tends to zero on the entire Bravais class,
+$t(L)=\sqrt{\delta/K_\triangle}+O(\delta)$. For any window radius
+$r>0$ every center admits a buffered matching to a translated and
+rotated $A$ with maximum displacement at most $r(e^{t(L)}-1)$.
+In particular, for fixed $r,\varepsilon>0$, the fraction of bad
+windows is zero for all sufficiently small $\delta$ in this class.
+\end{theorem}
+\begin{proof}
+For a symmetric traceless matrix $H_0$ of operator norm one in dimension two,
+$H_0^2=I$. Expand $\exp[-\pi|e^{tH_0}a|^2]$ to second order. Writing
+$v=a^TH_0a$, the linear coefficient is $-2\pi v g_1(a)$ and the
+quadratic coefficient is $(2\pi^2 v^2-2\pi|a|^2)g_1(a)$.
+The sixfold orbit averages of $v$ and $v^2$ are zero and $|a|^4/2$,
+respectively, by summing harmonics of orders two and four. Third
+derivatives for $|t|\le1/10$ have a uniform polynomial times Gaussian
+majorant. Poisson summation gives
+$\Theta_A(\alpha)=\alpha^{-1}\Theta_A(1/\alpha)$ and hence
+$2\pi M_2=\T$. This proves the formula with the manuscript's
+$\kappa_\triangle=\pi^4M_4-\pi^2\T$. Positivity also follows termwise
+from $|a|^2\ge\ell^2>2/\pi$ for $a\ne0$.
+
+To obtain the converse without assuming a priori closeness, let $d$
+be the shortest lattice length. The sum over its multiples tends to
+infinity if $d\to0$. A bounded theta value therefore gives $d\ge c>0$.
+Take a shortest primitive vector as a horizontal basis vector. Reduce
+the other by integer multiples so its horizontal coordinate has
+modulus at most $d/2$ and its height is $1/d$. Shortest-vector
+minimality gives $d^2\le d^2/4+d^{-2}$, hence $d\le\ell$. These bases
+form a compact family up to rotation. By \href{https://doi.org/10.1017/S0017089500007047}
+{Montgomery's strict theta minimum}, every zero-excess limit is a
+rotation of $A$. Convergence of bases at such a limit gives maps
+with strain tending to zero, by composing with the limiting change of
+integral basis. Inverting the uniform expansion proves the assertion.
+
+Choose a minimizing $S=Re^H$. About window center $x$, the affine map
+$y\mapsto x+RS^{-1}(y-x)$ carries $z_0+L$ onto a translate of $RA$.
+Its linear part and inverse have distance $e^{t(L)}-1$ from the
+identity in operator norm. Keep every matched pair for which either
+endpoint lies in $B_r(x)$. Its other endpoint lies in the expanded
+window $B_{r+r(e^{t(L)}-1)}(x)$ and the stated displacement follows.
+The construction takes place in the plane even when the window crosses
+a supercell edge.
+\end{proof}
+
+\begin{corollary}[Exact accumulated slip for a uniform shear]\label{t:rms}
+Set $a_1=(\ell,0)$, $a_2=(\ell/2,1/\ell)$ and $m=2^j$ with $j\ge1$.
+On the torus of periods $mA$, take the one-flux Bravais field of
+$L_m=\Z a_1+\Z(a_2+a_1/m)$, translated to the prescribed holonomy.
+Let $d_2$ be the minimum root-mean-square torus distance over
+bijections of its $m^2$ vortices with a compatible triangular
+lattice of sites, allowing all translations and compatible rotations.
+Then
+\[
+ d_2=\frac{\ell}{\sqrt{12}}\sqrt{1-m^{-2}},\qquad
+ \beta-\T=\frac{K_\triangle\ell^4}{4m^2}+O(m^{-3}).
+\]
+In each fixed observation window the matching error nevertheless
+converges to zero uniformly in its center.
+\end{corollary}
+\begin{proof}
+The horizontal shear $S(x,y)=(x+\ell^2y/m,y)$ takes $A$ to $L_m$;
+$mA\subset L_m$ since $ma_2=m(a_2+a_1/m)-a_1$. If $mA\subset RA$,
+the coordinates $(p,q)$ of $R^{-1}ma_1$ in the basis $(a_1,a_2)$
+satisfy $p^2+pq+q^2=4^j$. The form is even only when both entries
+are even. Dividing by four $j$ times shows $R^{-1}a_1$ is a shortest
+vector of $A$. All six such rotations preserve $A$.
+
+Write $h=1/\ell=\sqrt3\,\ell/2$ for the row spacing. Subtracting
+an element of $A$ from the comparison translation reduces its
+vertical offset $y$ to $[-h/2,h/2]$. Every match has vertical
+distance at least $|y|$. Thus $|y|\ge\ell/\sqrt{12}$ cannot
+improve the stated optimum. Otherwise
+$(h-|y|)^2\ge y^2+\ell^2/4$, so each site has a nearest partner
+in the corresponding row. In row $s$ the displacement along the
+row, modulo $\ell$, is $s\ell/m-x$ for a common horizontal
+translation $x$. Choosing a nearest horizontal shift gives a
+bijection of this cyclic row, including in the torus metric.
+The $m$ displacements reduced to a half-open interval of length
+$\ell$ form an arithmetic progression of step $\ell/m$. Their
+variance is $\ell^2(m^2-1)/(12m^2)$; the mean square is at least
+this variance. A horizontal translation centering this progression,
+and $y=0$, attain the bound.
+
+The singular values of $S$ give logarithmic strain
+$\operatorname{arsinh}(\ell^2/(2m))$. The direct Taylor expansion
+in the proof of Theorem~\ref{t:strain} applies to this representative
+and gives the displayed energy. Its all-window matching bound gives
+the last assertion.
+\end{proof}
+
+For a contact condensate of mean number density $\bar n$ and contact
+coupling $g>0$, the interaction energy per area is
+$e_{\rm int}=g\bar n^2\beta/2$. The simple shear
+$S_\gamma(x,y)=(x+\gamma y,y)$ has logarithmic strain
+$\operatorname{arsinh}(|\gamma|/2)$ from its singular values. Near
+zero this polar representative minimizes the strain up to triangular
+point symmetries: the bounded set of competing integral basis changes
+is finite and the others have a positive strain gap at the identity.
+Writing $\Delta e_{\rm int}=C_2\gamma^2+o(\gamma^2)$ gives
+\[
+ \boxed{\displaystyle\frac{C_2}{g\bar n^2}
+      =\frac{K_\triangle}{8}=\frac{\kappa_\triangle}{8\pi^2}
+      \simeq0.11913.}
+\]
+This recovers the modulus in
+\href{https://arxiv.org/pdf/cond-mat/0411641}{Sonin, Eqs.\ (13)--(14)},
+and identifies it with the coefficient of the manuscript's static
+Bloch Hessian. The experimental observable in
+\href{https://arxiv.org/abs/cond-mat/0308582}{Schweikhard et al.}
+is dynamical. A prediction for its mode frequency also requires the
+equations of motion, compressibility and trap profile.
+
+\section{Counting equality rays and reading their orientations}
+Fix a compatible period lattice of area $N$. Rotate the coordinates so
+$\Lambda\subset A=\ell\Eis$, $\Eis=\Z[\omega]$,
+$\omega=(-1+i\sqrt3)/2$. Let $I$ be the ideal of $\Eis$ generated by
+$\ell^{-1}\Lambda$, and write $I=d\Eis$,
+$n=d\bar d$. In particular $n\mid N$ since
+$\Lambda\subset\ell d\Eis\subset A$ has these covolumes.
+Write $v_p(n)$ for the exponent of rational prime $p$ in $n$.
+
+\begin{theorem}[Finite-cell multiplicity]\label{t:count}
+The number of distinct compatible orientations, modulo the sixfold
+rotations that leave $A$ fixed, and the number of distinct triangular
+rays at each fixed holonomy $\tau$ are respectively
+\[
+ H(\Lambda)=\prod_{p\mid n,\ p\equiv1\;({\rm mod}\,3)}(v_p(n)+1),
+ \qquad \#\{\text{triangular rays}\}=N H(\Lambda).
+\]
+Assuming (G), these are all the equality rays. For $\Lambda=mA$ this
+gives $N=m^2$ and
+$H(mA)=\prod_{p\mid m,\ p\equiv1\;({\rm mod}\,3)}(2v_p(m)+1)$.
+\end{theorem}
+\begin{proof}
+For $|\eta|=1$, the containment $\Lambda\subset\eta A$ is equivalent
+to $\bar\eta I\subset\Eis$, or $\bar\eta d\in\Eis$. Thus the allowed
+rotations are indexed by elements of norm $n$ modulo the six units.
+The ring $\Eis$ is Euclidean for its norm: division in $\C$ followed
+by rounding to a nearest Eisenstein lattice point gives remainder
+of smaller norm (the covering radius of $\Eis$ is $1/\sqrt3$).
+In its unique factorization, $3$ is ramified since
+$3$ is a unit times $(1-\omega)^2$. For $p\ne3$, reduction is
+$\Eis/(p)=\mathbb F_p[X]/(X^2+X+1)$; the polynomial has two distinct
+roots precisely when $\mathbb F_p^\times$ has an element of order
+three. Thus a prime $p\equiv1\bmod3$ splits as $\pi\bar\pi$, and
+$p\equiv2\bmod3$ is inert. Inert primes in $n$ have even exponents
+because $n$ is a norm, and both inert and ramified factors of an
+element of norm $n$ have uniquely determined exponents. At each split
+prime there are $v_p(n)+1$ ways to distribute the exponent between
+the two conjugate factors, proving the first formula. This arithmetic
+is related to the similar-sublattice counts of
+\href{https://arxiv.org/abs/0908.2558}{Baake, Scharlau and Zeiner}.
+
+For a fixed orientation $L=\eta A$, one compatible extension of
+$\tau$ to $L$ exists: translate a primitive one-flux field to adjust
+the two independent $\Lambda$ phases. Every other extension is obtained
+by multiplying by a character of $L/\Lambda$, since taking the ratio
+cancels the common magnetic cocycle. This finite abelian group has
+order $N$ and exactly $N$ characters. Each extension gives one ray by
+the one-flux dimension formula. Two extensions have different
+eigenvalues of some translation, so give different rays. Two distinct
+primitive lattices have different period groups of the zero divisor.
+This proves the count. The last assertion about equality uses the
+manuscript's classification under (G).
+\end{proof}
+For example $m=2,7,13,49$ give $H=1,3,3,5$ respectively. At fixed
+flux $49$, the cell $7A$ has $147$ rays, whereas the cell generated by
+$49a_1,a_2$ has $49$ rays, where $a_1=\ell$, $a_2=\ell e^{i\pi/3}$.
+Here $I=\Eis$ for the second cell because $a_2/\ell$ is a unit.
+Thus observing the flux alone does not determine the finite degeneracy.
+For a triangular ray of primitive lattice $L$, one has
+$q_k=\mathbf1_{k\in L^*}$ by the one-flux character formula, or
+equivalently by its density Fourier coefficients on a primitive cell.
+The six shortest nonzero density peaks locate the reciprocal
+orientation, with normalized intensities $|a_k|^2=e^{-\pi\ell^2}$.
+Translations preserve these intensities. With a reference density
+at the same orientation, the complex Fourier phases at two primitive
+reciprocal vectors determine the displacement modulo $L$.
+
+\begin{theorem}[Selection by a weak anisotropic interaction]\label{t:pin}
+Fix a compatible magnetic cell of flux $N\ge2$ and holonomy $\tau$.
+Assume its contact stability estimate under (G),
+$\delta(u)\ge c_\Lambda d(u,\mathcal Z)^2$, where $\mathcal Z$ is
+the finite set of its triangular unit rays and
+$d(u,v)=\min_\theta\|u-e^{i\theta}v\|_{L^2(Q)}$ for unit states.
+Let $a$ be any real even Fourier multiplier such that
+$M=\sum_{k\in\Lambda^*}g_1(k)|a(k)|$ is finite and positive, and use
+the interaction $w=1+\epsilon a$. Define for a compatible orientation $L$
+\[
+ V(L)=\sum_{k\in L^*}g_1(k)a(k).
+\]
+If $4|\epsilon|M<c_\Lambda$, then
+\[
+ \mathcal B_w(u)-\T-\min_{L:\Lambda\subset L,\ L\text{ a rotation of }A}
+                      \epsilon V(L)
+ \ \ge\ (c_\Lambda-4|\epsilon|M)\,d(u,\mathcal Z)^2 .
+\]
+The complete set of minimizing rays consists of the original triangular
+rays in the orientations minimizing $\epsilon V(L)$.
+\end{theorem}
+\begin{proof}
+Choose a nearest $v\in\mathcal Z$ and phases so $\|u-v\|=d(u,v)$.
+For $U=T_{Jk}$ and $q_k(v)=0$, the difference of the two expectation
+values is bounded in absolute value by $2\|u-v\|$, so $q_k(u)\le4d^2$.
+If $q_k(v)=1$, then $Uv=\lambda v$ with $|\lambda|=1$. With $P_u$
+the orthogonal projection onto $\C u$ we have
+$1-q_k(u)=\|(I-P_u)Uu\|^2\le\|(U-\lambda I)u\|^2\le4d^2$.
+Thus the perturbation changes by at most $4Md^2$ between $u$ and $v$.
+Its value at $v$ is exactly $V(L)$ by the reciprocal-lattice
+indicator. Summing and applying the contact stability inequality gives
+the result, including the classification when $d=0$.
+\end{proof}
+For a concrete example fix an orientation to be selected and let $\phi$
+be the direction of one of its shortest reciprocal vectors. Choose a
+smooth radial cutoff $\chi$ with $\chi(\ell)=1$, supported in a small
+annulus meeting the lengths of $A^*$ only at $\ell$. Take
+$a(k)=\chi(|k|)\cos(6(\arg k-\phi))$, extended by zero at the origin.
+For $L$ whose shortest reciprocal direction is $\psi$,
+$V(L)=6e^{-\pi\ell^2}\cos(6(\psi-\phi))$. For negative $\epsilon$
+within the stated threshold, exactly the selected orientation and
+its $N$ fixed-holonomy rays minimize the energy. This gives a static
+response to a prescribed anisotropic interaction. The threshold
+depends on cell shape and flux. Taking a growing-cell limit at a
+fixed anisotropy requires a separate estimate.
+
+\section{Two disk measurements with different size dependence}
+Let $B_R(x)$ be the open disk of radius $R$ centered at $x$. For a
+triangular one-flux state $v$ fix $\langle|v|^2\rangle_A=1$, where
+$\langle\,\cdot\,\rangle_A$ is the primitive-cell average. Put
+$h_2=|v|^2$, $h_4=|v|^4$, $h_j^\circ=h_j-\langle h_j\rangle_A$ and
+$\widehat h_j(k)=\int_{Q_A}h_j(y)e^{-2\pi i k\cdot y}\dd y$.
+The two mean values are $1$ and $\T$.
+
+\begin{theorem}[A circular observation window in a bulk crystal]
+Uniformly in the center, orientation and one-flux boundary phases,
+\begin{align*}
+ \beta_{B_R(x)}(v)-\T
+   &=\frac1{\pi^2 R^{3/2}}\sum_{0\ne k\in A^*}
+       \frac{\widehat h_4(k)-2\T\widehat h_2(k)}{|k|^{3/2}}\,
+       e^{2\pi ik\cdot x}\cos(2\pi R|k|-3\pi/4)
+       +O(R^{-5/2}) .
+\end{align*}
+Here coordinates are rotated with the crystal. In particular, taking
+the most favorable center produces at most an $O(R^{-3/2})$ discrepancy.
+The center-averaged ratio has the stronger estimate
+$\langle\beta_{B_R(\cdot)}(v)\rangle_A=\T+O(R^{-3})$.
+\end{theorem}
+\begin{proof}
+Let $J_0,J_1$ denote the Bessel functions of the first kind of orders
+zero and one, and set $A_R(k)=2J_1(2\pi R|k|)/(2\pi R|k|)$ for $k\ne0$.
+Angular integration followed by $(tJ_1(t))'=tJ_0(t)$ gives this
+multiplier for normalized disk averaging. Smooth periodicity gives
+rapidly decreasing Fourier coefficients. For
+$x_j=\langle h_j^\circ\rangle_{B_R(x)}$ this yields
+$x_j=\sum_{k\ne0}\widehat h_j(k)e^{2\pi ik\cdot x}A_R(k)$.
+The fixed-order asymptotic
+$J_1(t)=\sqrt{2/(\pi t)}\cos(t-3\pi/4)+O(t^{-3/2})$ gives
+$x_j=O(R^{-3/2})$ uniformly, since $|k|\ge\ell$.
+Expansion of $(\T+x_4)/(1+x_2)^2$ gives the assertion. Changing
+primitive boundary phases translates the density, and rotations
+preserve the disk. For the mean over centers the linear terms vanish
+exactly. More precisely its bias equals
+\[
+ \sum_{0\ne k\in A^*}\!
+ \left[3\T|\widehat h_2(k)|^2
+       -2\operatorname{Re}\big(\overline{\widehat h_2(k)}\widehat h_4(k)\big)\right]
+ A_R(k)^2 + O(R^{-9/2}),
+\]
+by Parseval applied to $3\T x_2^2-2x_2x_4$.
+\end{proof}
+
+The optimized disk observable is
+$b_R^*=\inf_{F\ne0\ {\rm entire}}\beta_{B_R(0)}
+(e^{-\pi|\cdot|^2/2}F)$. Here the field itself can relax with $R$.
+The accompanying disk analysis gives a strictly positive explicit
+lower bound for $\liminf R(\T-b_R^*)$ using such a relaxation.
+There is also a fully explicit, albeit coarse, upper bound.
+
+\begin{corollary}[An upper bound for the optimized correction]
+Assume (G). Put
+\[
+ K_0=2\int_0^\infty e^{-\pi r^2/2+3r/4}\,dr,\qquad
+ C_1=8\sum_{j=1}^4 8^{1-j/4}K_0^j,\qquad
+ \sigma=\min\{1,(4C_1)^{-1}\}.
+\]
+For every $R\ge1$ one has
+\[
+ R(\T-b_R^*)\le
+ \T^2\!\left(\frac{36}{\sigma}+
+       \frac{18e^{-\sigma R}}{\sigma^2 R}\right).
+\]
+\end{corollary}
+\begin{proof}
+For $W(u)=(|u|^2-1)^2$ put $d_R^*=1-1/b_R^*$ and
+$d_\triangle=1-1/\T$ by amplitude optimization. The magnetic-torus
+cutoff estimate of the manuscript (equation labelled
+\texttt{eq:disk-master}) holds for each entire competitor $u$ and
+each translate $v_a$ of the amplitude-optimized one-flux field. On
+a surrounding compatible torus, $w$ is $u$ on $B_R$ and $v_a$
+outside. The estimate is
+$|Q|d_\triangle\le\int_Q W(w)+9\int_Q\eta$ with
+$\eta=e^{-\sigma\dist(\cdot,\partial B_R)}$ using periodic copies of
+the circle. The integral of $W(v_a)$ over $Q$ is exactly
+$|Q|d_\triangle$. Average the resulting inequality in $a$ over a
+primitive cell. The average integral of $W(v_a)$ on $B_R$ is precisely
+$\pi R^2 d_\triangle$; any inherited change of holonomy is allowed by
+the uniform torus bound. Moreover the sum of the weights of all
+periodic copies dominates $\eta$, whence
+\[
+ \int_Q\eta\le 2\pi\int_0^\infty r e^{-\sigma|r-R|}\,dr
+  =2\pi(2R/\sigma+e^{-\sigma R}/\sigma^2).
+\]
+Divide by $\pi R^2$, take the infimum in $u$, and use
+$0\le d_R^*\le d_\triangle$ and
+$\T-b_R^*=\T b_R^*(d_\triangle-d_R^*)$.
+\end{proof}
+For a physical disk of radius $R_{\rm ph}$ with vortex density $n_v$,
+the dimensionless radius is $R=R_{\rm ph}\sqrt{n_v}$. To compare density
+images, one can translate a circular analysis window through a
+homogeneous interior and average its normalized fourth-to-second
+moment ratio. The bulk reference above predicts a bias of order
+$(R_{\rm ph}\sqrt{n_v})^{-3}$ for that average. Optimizing a freely
+relaxing field on a disk gives the different perimeter scaling. A
+physical sample boundary introduces its own boundary condition,
+confining potential and density profile. Inferring a surface energy
+for that sample requires specifying those inputs.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{triangular-window.pdf}
+\caption{Circular observations of a fixed triangular vortex lattice,
+in units of one flux quantum per unit area. The first panel compares
+windows centered on a vortex and at the centroid of an elementary
+triangle. The second rescales the two signed differences by $R^{3/2}$.
+The third averages the ratio over centers in a primitive cell, then
+subtracts $\T$ and rescales by $R^3$. The curves come from the disk
+Bessel multiplier. Direct polar quadrature of the Jacobi theta density
+at four radii and both centers agreed to within $1.8\times10^{-14}$
+in the unscaled ratio.}
+\label{fig:crop}
+\end{figure}
+
+\section{An arithmetic size effect for square supercells}
+For $N\in\Z_{>0}$ hold the square period lattice
+$\Lambda_N=\sqrt N\,\Z^2$ fixed. Set
+\[
+ b_\square^{\rm Br}(N)=\min_{L\supset\Lambda_N,\ \mathrm{area}(\R^2/L)=1}
+                         \Theta(L).
+\]
+These are precisely the competitors obtained by extending primitive
+one-flux Bravais states, with magnetic translation available to impose
+any prescribed supercell holonomy. The list of lattices is finite:
+$N L\subset\Lambda_N$ by the order of $L/\Lambda_N$, so each $L$
+is the inverse image of a subgroup of the finite group
+$(N^{-1}\Lambda_N)/\Lambda_N$.
+
+\begin{theorem}[Sharp subsequential coefficient]\label{t:square}
+With $K_\triangle$ from Theorem~\ref{t:strain},
+\[
+ \liminf_{N\to\infty}N^2\big(b_\square^{\rm Br}(N)-\T\big)
+ =\frac{K_\triangle\ell^4}{16}=\frac{\kappa_\triangle}{12\pi^2},
+ \qquad
+ \limsup_{N\to\infty}N^2\big(b_\square^{\rm Br}(N)-\T\big)=+\infty .
+\]
+The first limit inferior is realized on $N=2pq$ with $p,q>0$,
+$p^2-3q^2=1$ and $q\to\infty$. For all sufficiently large $N$ with
+$\{\sqrt3\,N\}\in[1/4,1/2]$, the deficit is at least $c/N$ for
+an absolute $c>0$. Braces denote the fractional part.
+\end{theorem}
+\begin{proof}
+Take $L=SA$, $\det S=1$, with strain $t=t(L)$. Write the preimages of
+the two square periods as $\ell z=S^{-1}\sqrt N e_1$ and
+$\ell w=S^{-1}\sqrt N e_2$, where $e_1,e_2$ are the standard unit vectors.
+Then $z,w\in\Eis$. Their Gram entries in units $\ell^2$ give
+\[
+ U=z\bar z,\quad V=w\bar w,\quad E=2\operatorname{Re}(\bar z w),\quad
+ T=U+V,\quad D=(U-V)^2+E^2=T^2-3N^2 .
+\]
+All these numbers are integers. Indeed
+$\operatorname{Im}(\bar z w)=N/\ell^2=\sqrt3\,N/2$, and the identity
+follows by expanding the squared complex modulus. Thus $D\ge1$, since
+$D=0$ would imply $T/N=\sqrt3$. The Gram matrix of the two preimages
+has eigenvalues $Ne^{2t},Ne^{-2t}$. Their difference is also
+$\ell^2\sqrt{D}$. Hence exactly
+\[
+ t=\tfrac12\operatorname{arsinh}\left(\frac{\ell^2\sqrt D}{2N}\right).
+ \tag{2}
+\]
+Along any sequence on which $N^2(b_\square^{\rm Br}(N)-\T)$ is bounded,
+the minimizing strains tend to zero by Theorem~\ref{t:strain}. Equation
+(2) with $D\ge1$ gives $\liminf Nt\ge\ell^2/4$. The uniform quadratic
+expansion gives the claimed lower bound on the scaled deficit.
+
+For a Pell pair choose $z=p,w=i\sqrt3\,q=q(1+2\omega)$. The real
+map taking $\ell z,\ell w$ to the two square periods has determinant
+one at $N=2pq$. The lattice obtained from $A$ by that map is admissible.
+Here $U-V=1,E=0$, so this particular map has the smallest possible
+strain in (2). Positive powers of $2+\sqrt3$ provide infinitely many
+such pairs. Substitution into the expansion gives the upper bound
+with the same coefficient, proving the limit along this subsequence.
+
+In general $T\ge\lceil\sqrt3 N\rceil$. When the indicated fractional
+part lies in $[1/4,1/2]$,
+$D=(T-\sqrt3N)(T+\sqrt3N)\ge\sqrt3N$. Equation (2) gives
+$t\ge c_1N^{-1/2}$. In the small-strain neighborhood the quadratic
+lower bound therefore gives an excess at least $c_2/N$. Outside
+that neighborhood the compactness argument in Theorem~\ref{t:strain}
+gives a fixed positive gap. These $N$ have natural density $1/4$:
+for every nonzero integer $j$, the mean of $e^{2\pi i j\sqrt3N}$
+over $1\le N\le M$ tends to zero by the elementary geometric
+sum, and trigonometric approximation of interval indicators gives
+equidistribution. This proves the second assertion.
+\end{proof}
+In terms of square side length $L_{\rm box}=\sqrt N$, the two scales
+are $L_{\rm box}^{-4}$ and $L_{\rm box}^{-2}$. Thus even this homogeneous
+restricted model has no single $L_{\rm box}^{-4}$ correction valid
+along all fluxes. For general LLL fields outside the Bravais class,
+these trial states give upper bounds and the arithmetic obstruction
+alone supplies no lower bound.
+\section{Local windows across a prescribed grain boundary}
+Consider the manuscript's two-grain construction. Cut a torus of
+area $N$ along two parallel closed geodesics $W$ of total length
+$\ell_{\rm wall}$, producing strips. In each strip the input is a
+triangular field $v_j$ with primitive-cell mean square one and with
+the two fields assigned the same supercell holonomy. Write $u$ for
+the LLL projection of this piecewise input. For every center $x$,
+allow a separate triangular orientation and translation in a disk of
+radius $r$. A buffered match at tolerance $\varepsilon$ must include
+every point of either zero set in $B_r(x)$ and may use partners in
+$B_{r+\varepsilon}(x)$, each at distance at most $\varepsilon$.
+
+\begin{corollary}[A bound on the area of bad windows]
+There are primitive-cell constants $c,M>0$ and $\varepsilon_0>0$ such
+that for $0<\varepsilon<\varepsilon_0$, with
+$d_\varepsilon=\sqrt{(2/\pi)\log(8M/(c\varepsilon))}$,
+\[
+ \frac{|\{x\in Q:B_r(x)\text{ has no buffered match}\}|}{N}
+ \le \min\!\left(1,\frac{2\ell_{\rm wall}}{N}
+                         (r+2\varepsilon+d_\varepsilon)\right).
+\]
+The constants are uniform in angles, phases, wall positions and cell
+sizes for this construction.
+\end{corollary}
+\begin{proof}
+Both $\|v_j\|_\infty$ are at most the same $M$. On the portion of
+strip $j$ at distance $d$ from $W$, reproduction of $v_j$ and the
+Gaussian projection kernel give
+$|u-v_j|\le 2M\int_{|h|\ge d}e^{-\pi|h|^2/2}\dd h
+=4Me^{-\pi d^2/2}$. The primitive field has simple zeros at the sites of
+one translated lattice. Compactness away from its zeros and its
+nonvanishing first derivative at each zero give a uniform lower bound
+$c\varepsilon$ wherever the distance to a site is at least
+$\varepsilon$, for $\varepsilon<\varepsilon_0<\ell/4$. Changes of
+holonomy and orientation preserve this modulus estimate.
+If $\dist(x,W)>r+2\varepsilon+d_\varepsilon$, the uniform field error
+on $B_{r+2\varepsilon}(x)$ is at most $c\varepsilon/2$.
+Any zero of $u$ in $B_r(x)$ must lie within $\varepsilon$ of a
+reference site. Each reference site in $B_{r+\varepsilon}(x)$ has
+exactly one zero in its $\varepsilon$-disk by Rouch\'e applied to
+the entire factors on its boundary. The disks are disjoint. Keeping
+pairs with either endpoint in the original window proves the required
+match. The area of the two wall strips of radius $w$ is at most
+$2w\ell_{\rm wall}$, even when their projections overlap.
+\end{proof}
+This gives a geometric estimate for the constructed fields alongside
+their $O(\ell_{\rm wall}/N)$ upper bound on energy excess. To deduce a
+bound on bad windows from the excess alone for general pure states,
+one needs a local inverse estimate or a lower bound on the energy per
+defect. Two upper bounds by the same wall length cannot be combined to
+obtain that implication.
+\section{The planar assumptions in the spherical defect estimate}
+
+For $N\ge2$ distinct points $X=(x_i)_{i=1}^N$ of the unit sphere,
+let $H_N(X)=-\sum_{i\ne j}\log|x_i-x_j|$ use ordered pairs and chord
+distance, and write $\Delta_N=(H_N(X)-\min_Y H_N(Y))/N$. Write $D_N$
+for the number of ordinary spherical Voronoi cells with a number of
+positive-length edges different from six. The spherical defect
+corollary in the manuscript assumes a calibrated Gaussian minorant at
+every positive scale and a uniform quadratic short-pair bound on
+$[1,2]$. The scale interval in the second assumption matters for the
+power of the energy error.
+
+\begin{corollary}[A common planar witness at the required scales]
+For the pinned atomic Gaussian construction, define for $B\ge1$
+\[
+ Z=\frac{391}{1000},\qquad
+ c_B=\frac{0.00024037\, e^{-\pi h_0}}
+              {Q_1 Z\exp(\pi(B/b-h_0))}>0 .
+\]
+Its real radial Schwartz witnesses $f_\alpha$ satisfy
+$f_\alpha\le g_\alpha$, $\widehat f_\alpha\ge0$, and
+\[
+ 1-f_\alpha(0)+\widehat f_\alpha(0)=\Theta_A(\alpha)
+ \qquad(\alpha>0).
+\]
+For these same witnesses, if $1\le\alpha\le B$ and $0\le s(k)\le1$, then
+\[
+ \min\{g_\alpha(k)-f_\alpha(k),\widehat f_\alpha(k)\}
+ \ge c_B(1-s(k))^2.
+\]
+Taking $B=2$ in the spherical defect corollary of the manuscript
+therefore gives $D_N/N\le C(\sqrt{\Delta_N}+N^{-1/6})$ with a constant
+independent of $X,N$. In particular $D_N\le CN^{5/6}$ at a minimizer.
+\end{corollary}
+\begin{proof}
+At every positive scale the atomic Poisson theorem equates the two
+absolutely convergent lattice sums of the witness and its Fourier
+transform. Its direct-lattice contact and nonzero reciprocal-lattice
+zeros leave $f_\alpha(0)+\Theta_A(\alpha)-1=\widehat f_\alpha(0)$.
+For $1\le\alpha\le B$ the all-radius inequality used in
+Corollary~\ref{t:pure} applies to that witness. The positive node nearest
+to $s\in[0,1]$ is $1$. The atomic parameter bound gives
+$0<z_\alpha<Z$, while $1/z_\alpha=\pi(\alpha/b-h_0)\le\pi(B/b-h_0)$.
+Thus the normalizing denominator is at most
+$Q_1 Z\exp(\pi(B/b-h_0))$. Replacing $e^{-\pi h_0s}$ by its smaller
+value at $s=1$ yields the stated constant. The two planar hypotheses
+of the spherical corollary now hold simultaneously.
+\end{proof}
+The rate and its geometric proof are those of the manuscript.
+The extra conclusion here discharges its separate planar hypotheses
+using the pinned construction. The explicit $c_2$ bounds the
+short-pair penalty; the final $C$ also involves the spherical comparison
+and the conversion from short pairs to edge counts.
+
+\section{The edge response of the triangular trial state on a disk}\label{the-edge-response-of-the-triangular-trial-state-on-a-disk}
+
+\textbf{Question and acceptance criterion.} The disk theorem in the current manuscript (\(\texttt{thm:disk}\)) gives the order \(R^{-1}\). The question under \(\texttt{sec:scope}\) asks for the limit of \(R(\Theta_\triangle-b_R^*)\). A value for that limit requires matching bounds over all entire competitors. For the specific projected boundary variation in its proof one can instead seek an exact perimeter coefficient, an explicit one-sided bound for the variational problem, and a finite-radius error estimate. These are the results proved here. Equations (1)--(5) and the disk bound are unconditional. The full limiting coefficient remains open.
+
+\subsection*{1. A finite-radius bound}\label{a-finite-radius-bound}
+
+Use area-one triangular \(A=\ell(\mathbb Z+e^{i\pi/3}\mathbb Z)\), \(\ell^2=2/\sqrt3\), and \(A^*=iA\). Put \(\Theta_t=\sum_{k\in A^*}e^{-\pi t|k|^2}\), \(\Theta=\Theta_1\). For \(B_R=\{z:|z|<R\}\), let \(b_R^*\) be the infimum of \(|B_R|\int_{B_R}|w|^4/(\int_{B_R}|w|^2)^2\) over nonzero fields \(w=e^{-\pi |z|^2/2}F(z)\), \(F\) entire. Define the constants \[
+ \alpha_n=\frac{(i\sqrt\pi)^n}{\Theta^{3/2}\sqrt{n!}}
+               \sum_{k\in A^*}(k_1+ik_2)^n e^{-\pi |k|^2},
+ \quad
+ w_n=\frac{\binom{2n}{n}}{4^n(2n-1)}
+ \quad(n\ge1),
+\] \[
+ S=\sum_{n\ge1}w_n|\alpha_n|^2,\qquad
+ Q_{\rm err}=\frac{1}{\sqrt2\,\pi}\sum_{n\ge1}|\alpha_n|^2,
+\] \[
+ M=\sqrt{\Theta_{1/2}/\Theta},\quad
+ G=\max\{2/(3\sqrt3),M(M^2-1)\},\quad
+ C=2(M^2+1)+(2M+2G)^2.
+\]
+
+\textbf{Theorem (proved).} For every real \(R>0\), with \(x_+=\max(x,0)\), \[
+ b_R^*\le
+ \frac{\Theta}{1+\dfrac{4\Theta}{\pi C}
+       \left(\dfrac{S}{R}-\dfrac{Q_{\rm err}}{R^3}\right)_+}.
+ \tag{1}
+\] In particular \[
+ \liminf_{R\to\infty}R(\Theta-b_R^*)\ge
+ \frac{4\Theta^2S}{\pi C}>0.000066815917.
+ \tag{2}
+\] \textbf{Sharper bound (proved).} The phases of the six shortest Fourier coefficients improve (1) to \[
+ b_R^*\le
+ \frac{\Theta}{1+\dfrac{\Theta F_*}{\pi}
+       \left(\dfrac{S}{R}-\dfrac{Q_{\rm err}}{R^3}\right)_+},\qquad
+ \liminf_{R\to\infty} R(\Theta-b_R^*)\ge \frac{\Theta^2 F_* S}{\pi}
+ \ge 0.000254381473 .
+ \tag{1'}
+\] Here \(F_*\) is the maximum of the explicit quartic lower estimate in Section 2. The coefficient \(S\) has a separate, exact meaning as the response to an infinitesimal change of field in one specified direction, as shown below.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+enclosure by rational endpoints
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(S\) & \([0.001024389074,\;0.001024389075]\) \\
+sixth-level contribution \(w_6|\alpha_6|^2\) & \([0.001021240552,\;0.001021240553]\) \\
+\(Q_{\rm err}\) & \([0.011309778416,\;0.011309778418]\) \\
+\(C\) & \([26.248711305964,\;26.248711305965]\) \\
+\(4\Theta^2 S/(\pi C)\) & \([0.000066815917,\;0.000066815918]\) \\
+\(F_*\) & \([0.580173042549,\;0.580173042550]\) \\
+\(\Theta^2 F_* S/\pi\) & \([0.000254381473,\;0.000254381474]\) \\
+\(\sqrt{Q_{\rm err}/S}\) & \([3.322726377,\;3.322726379]\) \\
+\end{longtable}
+
+The estimate gives a strict gain for every \(R\ge3.322727\). For example, (1') guarantees \(\Theta-b_R^*\ge 0.000028407587,\ 0.000022629204,\ 0.000012367879\) at \(R=5,10,20\), respectively. These lower bounds on the optimal gain provide targets that an LLL variational calculation can try to exceed. The sixth level accounts for more than \(99.6\%\) of \(S\). Section 4 specifies the integer arithmetic and the tails of the two infinite sums behind this table.
+
+\subsection*{2. The projection and the disk covariogram}\label{the-projection-and-the-disk-covariogram}
+
+Choose a one-flux LLL section \(v\) on \(A\) with \(\int_Q|v|^2=1\) on a primitive cell \(Q\) of area one. Write \(\rho=|v|^2\). The one-flux form factor in the manuscript (\(\texttt{prop:form-factor}\) and \(\texttt{eq:one-flux-theta}\)) gives \[
+ \rho_k=\int_Q e^{-2\pi i k\cdot x}\rho(x)\,dx,\qquad
+ |\rho_k|=e^{-\pi|k|^2/2},\qquad
+ \int_Q|v|^4=\Theta .
+\] The first equality of moduli follows because the associated magnetic translation acts on the one-dimensional section space by a phase. Let \(u=v/\sqrt\Theta\), \(W(z)=(|z|^2-1)^2\), \(d_\triangle=1-\Theta^{-1}\), and \(g=(|u|^2-1)u\). Then \(\int_Q W(u)=d_\triangle\) and \(\int_Q\bar v g=0\).
+
+Let \(P\) be the plane LLL projection with kernel \(K(z,w)=\exp[\pi z\bar w-\pi(|z|^2+|w|^2)/2]\). Its integral applies also to bounded inputs. Since \(g\) is a magnetic-periodic section on \(A\), folding the integral to one cell gives the cell LLL projection. This projection has range \(\mathbb C v\). Consequently \(Pg=0\). Let \(T_a u(z)=e^{i\pi\operatorname{Im}(z\bar a)}u(z-a)\), \(u_a=T_a u\), \(g_a=T_a g\), and \(v_{a,R}=P(\mathbf1_{B_R}g_a)\). The energy observable is \[
+ E_R=\int_Q\|v_{a,R}\|^2_{L^2(\mathbb C)}\,da .
+\] The full-plane integral has no infinite-area ambiguity here, since the truncated input is in \(L^2(\mathbb C)\).
+
+For \(h\in\mathbb C\), define \(U(h)f(z)=e^{i\pi\operatorname{Im}(z\bar h)}f(z+h)\). Its sign of displacement differs from that of \(T_h\). It preserves the fixed boundary phases and is unitary in the primitive-cell norm, as follows by substitution in the magnetic boundary equations. Set \[
+ c(h)=e^{-\pi|h|^2/2}\operatorname{Re}\langle g,U(h)g\rangle_Q,
+ \qquad \langle f,g\rangle_Q=\int_Q\bar f g.
+\] Orthogonality gives \(\|v_{a,R}\|^2=\langle\mathbf1_{B_R}g_a,P(\mathbf1_{B_R}g_a)\rangle\). Expand the double integral, write its two arguments as \(z,z+h\), and average in \(a\). The integrand phase times the product of the two translated fields equals \(e^{i\pi\operatorname{Im}((z-a)\bar h)}\overline{g(z-a)}g(z-a+h)\), apart from the real Gaussian. This is periodic in \(z-a\), giving \[
+ E_R=\int_{\mathbb C}c(h)A_R(|h|)\,dh,\qquad
+ A_R(|h|)=|B_R\cap(B_R-h)|,\qquad \int_{\mathbb C}c(h)\,dh=0 .
+ \tag{3}
+\] The last identity is \(\operatorname{Re}\langle g,Pg\rangle_Q=0\) by the same kernel. All integrals are justified by \(|c(h)|\le e^{-\pi |h|^2/2}\|g\|_Q^2\).
+
+For \(0<r<2R\), differentiating the areas of the two circular caps gives \(A_R'(r)=-\sqrt{4R^2-r^2}\); for \(r\ge2R\) the overlap is zero. Hence \[
+ 0\le A_R(r)-\pi R^2+2Rr\le \frac{r^3}{6R}\qquad(r\ge0).
+\] Up to \(2R\), the derivative of the middle expression is \(r^2/(2R+\sqrt{4R^2-r^2})\le r^2/(2R)\). Beyond \(2R\) its derivative is \(2R\le r^2/(2R)\). Integrating from zero proves the claim. Since \(\int_{\mathbb C}|h|^3 e^{-\pi |h|^2/2}dh=3\sqrt2/\pi\), (3) yields \[
+ \left|E_R-RS\right|\le\frac{\|g\|_Q^2}{\sqrt2\,\pi R},
+ \qquad S=-2\int_{\mathbb C}|h|c(h)\,dh .
+ \tag{4}
+\] For example the next term is explicitly \(\tfrac1{12R}\int|h|^3c(h)\,dh\), with error \(O(R^{-3})\) for \(R\ge1\). Indeed on \(r\le R\) expand the displayed derivative with error \(O(r^4/R^3)\) before integration. On \(r>R\) the Gaussian majorant bounds all omitted moments exponentially.
+
+The absolute Fourier convergence of \(\rho\) gives \(\|u\|_\infty\le M\), so \(\|g\|_\infty\le G\) by maximizing \(y|y^2-1|\) for \(0\le y\le M\). Also \(\|v_{a,R}\|_\infty\le2G\). For real \(0\le t\le1\), writing \(V=v_{a,R}\), direct expansion of the squared modulus gives \[
+ W(u_a-tV)\le W(u_a)-4t\,\operatorname{Re}(\bar g_aV)+Ct^2|V|^2.
+\] Use \(\operatorname{Re}\int_{B_R}\bar g_aV=\|V\|_2^2\). The quadratic remainder is integrated only over the disk and is bounded by its full-plane integral. Taking \(t=2/C\) gives an average integrated gain at least \(4E_R/C\). For \(d_R^*=\inf_F\langle W(e^{-\pi|\cdot|^2/2}F)\rangle_{B_R}\), the translated \(u_a\) have average discrepancy \(d_\triangle\), so \(d_R^*\le d_\triangle-4E_R/(\pi R^2 C)\). This argument provides an entire competitor for each radius because \(P\) maps to the LLL. The amplitude minimization identity \(b_R^*=(1-d_R^*)^{-1}\), together with \(E_R\ge0\) and (4), proves (1) once Section 3 identifies the sums. The limit inferior in (2) follows directly from (1).
+
+To prove (1'), take reciprocal generators \(k,l\) of length \(\ell\) at angle \(\pi/3\). Write \(\omega_k=\rho_k/|\rho_k|\). By the one-flux form factor each \(\omega_k\) is a scalar magnetic translation eigenvalue or its conjugate, so the product law and \(k\wedge l=1\) give \(\omega_{k-l}=-\omega_k\bar\omega_l\). Thus the six terms at \(\pm k,\pm l,\pm(k-l)\) sum at each point to \[
+ 2e^{-\pi\ell^2/2}\{\cos x+\cos y-\cos(x-y)\}
+ \le 3 e^{-\pi\ell^2/2}.
+\] Indeed for \(h=|e^{ix}+e^{iy}|\), \(\cos x+\cos y\le h\) and \(\cos(x-y)=(h^2-2)/2\). Bound all remaining Fourier terms by their absolute values. Consequently \[
+ \|u\|_\infty\le m=\sqrt{(\Theta_{1/2}-3e^{-\pi\ell^2/2})/\Theta},
+ \qquad
+ \|g\|_\infty\le g_*=\max\{2/(3\sqrt3),m(m^2-1)\}.
+\] For any real \(t\ge0\), expand \(W(u_a-tV)\) with \(r=\operatorname{Re}(\bar u_a V)\). The part beyond the first variation is \[
+ t^2\{2(|u_a|^2-1)|V|^2+4r^2\}-4t^3 r|V|^2+t^4|V|^4 .
+\] Using \(|r|\le m|V|\) and \(|V|\le2g_*\), this is bounded above by \((A_2t^2+A_3t^3+A_4t^4)|V|^2\), where \(A_2=6m^2-2\), \(A_3=8mg_*\), \(A_4=4g_*^2\). All three are positive (\(m>1\) is also certified). The gain in integrated energy averaged over \(a\) is therefore at least \(F(t)E_R\) with \[
+ F(t)=4t-A_2t^2-A_3t^3-A_4t^4,\qquad F_*=\max_{t\ge0}F(t).
+\] The quartic is strictly concave for \(t\ge0\). Its unique positive critical point lies in \[
+ [0.270959766755,\;0.270959766756].
+\] Using it in the same finite-disk argument proves (1'). The verifier bisects \(F'\) with interval signs and evaluates the whole polynomial on the resulting interval.
+
+\subsection*{3. Sixfold Landau-level expansion}\label{sixfold-landau-level-expansion}
+
+Put \(D=\partial_{\bar z}+\pi z/2\), \(D^*=-\partial_z+\pi\bar z/2\), with the cell inner product. Opposite boundary integrals cancel by magnetic periodicity. The commutator is \([D,D^*]=\pi\) and \(Dv=0\). Induction gives orthonormal vectors \(v_n=(\pi^n n!)^{-1/2}(D^*)^n v\), \(n\ge0\), with \(Dv_n=\sqrt{\pi n}\,v_{n-1}\) for \(n\ge1\). Write \(e_k(z)=e^{2\pi i k\cdot z}\). Integration by parts and \(D(e_kv)=i\pi(k_1+ik_2)e_kv\) give \[
+ \langle v_n,e_kv\rangle
+ =\frac{(i\sqrt\pi(k_1+ik_2))^n}{\sqrt{n!}}\overline{\rho_k}.
+\] The squares sum to \(|\rho_k|^2 e^{\pi|k|^2}=1=\|e_kv\|_Q^2\). Therefore every \(e_kv\) lies in the closed span of the displayed vectors. The absolutely convergent Fourier series of \(\rho\) implies the same for \(g\). We obtain \(g=\sum_{n\ge1}\alpha_n v_n\), \(\|g\|_Q^2=\sum_{n\ge1}|\alpha_n|^2\). Rotation through \(\pi/3\) in the lattice sum forces \(\alpha_n=0\) unless \(6\mid n\).
+
+The angular mean of the displacement is diagonal on these vectors. To check its constants, write \(v=e^{-\pi|z|^2/2}F(z)\). In the formula for \(U(h)v\), expand the entire function \(e^{-\pi h\bar z}F(z+h)\) in \(h\) at zero. The coefficients are the powers of \(-D^*\) acting on \(v\), after the fixed Gaussian is restored. The series converges uniformly in \(z\) on the closed cell for \(h\) in compact sets, giving \[
+ U(h)v=e^{-\pi|h|^2/2}\sum_{n\ge0}\frac{(-\sqrt\pi h)^n}{\sqrt{n!}}v_n .
+\] Since \(U(h)D^*=(D^*+\pi\bar h)U(h)\), this also computes \(U(h)v_n\). In its \(v_m\)-coefficient all monomials have angular factor \(e^{i(m-n)\arg h}\). For \(m=n\), the binomial expansion gives \(e^{-\pi|h|^2/2}L_n(\pi|h|^2)\), with \(L_n(x)=\sum_{j=0}^n\binom nj(-x)^j/j!\). In particular the modulus of this diagonal entry is at most one by unitarity. Applying this calculation to finite truncations of \(g\), then using cell norm convergence, proves \[
+ \frac1{2\pi}\int_0^{2\pi}c(re^{i\theta})\,d\theta
+   = e^{-\pi r^2}\sum_{n\ge1}|\alpha_n|^2 L_n(\pi r^2).
+\] For the integral in (4), these individual absolute contributions are summably dominated by \(|\alpha_n|^2 r e^{-\pi r^2/2}\) against plane area. On substituting \(x=\pi r^2\), the remaining scalar integral is \(\int_0^\infty x^{1/2}e^{-x}L_n(x)\,dx=\Gamma(3/2)(-1/2)_n/n!\), with \((z)_n=z(z+1)\cdots(z+n-1)\). Indeed one may use the formula \(e^{-x}L_n(x)=(d/dx)^n(e^{-x}x^n)/n!\) and integrate by parts \(n\) times: each boundary term at zero is \(O(x^{3/2})\) and each term at infinity decays exponentially. Consequently \(-2\int |h|c(h)\,dh=\sum_{n\ge1}[-(-1/2)_n/n!]|\alpha_n|^2=\sum_{n\ge1}w_n|\alpha_n|^2\), as asserted.
+
+\subsection*{4. Rigorous computation and interpretation}\label{rigorous-computation-and-interpretation}
+
+The \href{disk-computation/verify.py}{verifier} uses integer intervals on the grid \(2^{-1024}\), rounding both endpoints outward. The integral reduction above has removed the need to discretize either the disk or a Landau wavefunction. Rotate \(A^*\) to \(A\) when taking the magnitude of each sum. For \(\eta=e^{i\pi/3}\), use \(\eta^2=\eta-1\) to take exact real parts of \((p+q\eta)^n\). Reflection cancels the imaginary parts. The radial weights are integer powers of \(e^{-2\pi/\sqrt3}\). Evaluate \(\pi=16\arctan(1/5)-4\arctan(1/239)\) by 256 terms and the alternating remainder for each arctangent. Take square roots by integer square root of the scaled endpoints. To enclose \(e^{-c}\) for \(c=2\pi/\sqrt3\), sum the degree-200 Taylor polynomial for \(e^{-c/8}\), add one grid unit at either end for the remainder \(2(1/2)^{201}/201!<2^{-1024}\), and take the eighth power.
+
+For \(x=\pi |k|^2\) and \(n\ge1\), \[
+ \frac{x^{n/2}e^{-x}}{\sqrt{n!}}
+ \le (3/4)^{n/2}e^{-x/3}.
+\] This follows by maximizing \(x^{n/2}e^{-2x/3}\) and using \(n!\ge(n/e)^n\). The ring \(j=\max(|p|,|q|,|p+q|)\) has \(6j\) sites and \(|k|\ge(\sqrt3\,\ell/2)j\). Thus \(e^{-x/3}<2^{-j^2}\) for \(j\ge1\). We have \(\Theta_{1/3}\le1+6\sum_{j\ge1}j\,2^{-j}=13\). Dropping \(j\ge15\) costs less than \(10^{-60}\) in each normalized \(\alpha_n\), in \(\Theta\), and in \(\Theta_{1/2}\), since \(6\sum_{j\ge15}j\,2^{-j^2}<180\,2^{-225}\). Dropping \(n\ge121\) costs at most \(676(3/4)^{121}\) in the sum of squares and in \(S\), since \(\Theta\ge1\), \(|\alpha_n|\le13(3/4)^{n/2}\) and \(0<w_n\le1\). These explicit tails are included in the \href{disk-computation/result.json}{result}.
+
+In physical length units write \(A_\Phi=\Phi_0/B=2\pi\ell_B^2\), where \(B>0\) is the uniform induction, \(\Phi_0=2\pi\hbar/|q|\) is the flux quantum for charge \(q\), and \(\ell_B=\sqrt{\hbar/(|q|B)}\). For a disk of physical radius \(r\), use \(R=r/\sqrt{A_\Phi}\) in (1). A dimensionless bound on the coefficient of \(R^{-1}\) therefore corresponds to that bound times \(\sqrt{A_\Phi}\) for the coefficient of \(r^{-1}\). The susceptibility \(S\) is the squared projected gradient per unit radius after averaging the position of a triangular crystal within a primitive cell. Its \(n=6\) term expresses sixfold selection in the cubic source \(g\); every trial field used to prove (1) still lies in the LLL. This predicts a benchmark for optimizing a disk-window fourth moment with free entire LLL fields. An actual superconducting sample with fixed edge boundary conditions or a specified confining potential requires its own Hamiltonian and a comparison on the perimeter scale.
+
+For context, the planar discrepancy model is discussed by \href{https://arxiv.org/abs/1602.03358}{Hedenmalm} and the dynamics of a triangular LLL lattice on strips by \href{https://jep.centre-mersenne.org/item/10.5802/jep.298/}{Germain, Schwinte and Thomann}. These references concern different observables. The proof here uses the one-flux identities from the current manuscript and its explicit plane projection.
+
+\subsection*{5. The variational constant that is still missing}\label{the-variational-constant-that-is-still-missing}
+
+There is also an exact boundary coefficient for each fixed amplitude of this trial direction. For a unit normal \(\nu=e^{i\theta}\), let \(H_\nu=\{w:w\cdot\nu<0\}\), \(V_{a,\nu}=P(\mathbf1_{H_\nu}g_a)\), and write \(ds\,da\,d\theta\) for Lebesgue measure on \((-\infty,0)\times Q\times[0,2\pi]\). Define the quartic \[
+ D(t)=\int_0^{2\pi}\int_Q\int_{-\infty}^0
+ [W(u_a(s\nu))-W(u_a(s\nu)-t V_{a,\nu}(s\nu))]\,ds\,da\,d\theta .
+ \tag{5}
+\] For every fixed real \(t\), the average total discrepancy gain for \(u_a-t v_{a,R}\), divided by \(R\), tends to \(D(t)\). In polar coordinates \(z=(R+s)\nu\), shift by \(-R\nu\) using magnetic covariance. Translation of \(a\) preserves the cell average of the joint integrand, since its factors acquire the same unimodular phase. The translated disk is \(2R\,w\cdot\nu+|w|^2<0\), which converges pointwise off a line to \(H_\nu\). For \(-R\le s<0\), \(Pg_a=0\) gives \[
+ |v_{a,R}((R+s)\nu)|\le \|g\|_\infty\int_{|h|\ge |s|}e^{-\pi |h|^2/2}\,dh
+ =2\|g\|_\infty e^{-\pi s^2/2}.
+\] For \(s>0\) the same inequality follows directly by integrating on the disk. The identical bounds hold in the half-plane limit. They justify dominated convergence for each coefficient of the quartic inside the disk, with Jacobian factor \(1+s/R\), and for the squared norm inside and outside (bounded by \(1+s\) outside for \(R\ge1\)). Equations (3)--(4) now also yield \[
+ \int_0^{2\pi}\!\int_Q\!\int_\mathbb R |V_{a,\nu}(s\nu)|^2\,ds\,da\,d\theta=S,
+ \qquad D'(0)=4S .
+\] The derivative uses the finite-disk projection identity. Since \(S>0\) and \(D'(0)>0\), the integral of \(|V_{a,\nu}|^4\) over the inside half-lines is positive. Thus \(D\) has negative leading quartic coefficient and a positive maximum. The same translation argument and amplitude minimization give \[
+ \liminf_{R\to\infty}R(\Theta-b_R^*)\ \ge\
+ \frac{\Theta^2}{\pi}\max_{t\in\mathbb R} D(t)
+ \ \ge\ \frac{\Theta^2 F_* S}{\pi}.
+\] This evaluates the first variation and identifies the finite-dimensional optimization available for this family. To obtain the optimum over all entire fields, one needs a lower bound on the discrepancy of every nearly minimizing sequence at order \(R\) in total energy, and a matching recovery sequence for that same boundary energy. An averaged linear response around a prescribed triangular bulk state supplies neither minimizer compactness at the boundary nor exclusion of more efficient boundary reconstructions. The bulk inequality under (G) supplies an order bound, with a separate constant. The existence and value of the full optimum's limit remain undetermined here.
+
+\section{The optimal phase-family stiffness and its long-wave limit}\label{the-optimal-phase-family-stiffness-and-its-long-wave-limit}
+
+\textbf{Question and criterion.} On the triangular magnetic torus with \(m^2\) flux quanta, determine the leading constant, or the finite-\(m\) value, in the global stability inequality on the equal-modulus one-row phase family. Compare it with the energy of finite-amplitude, slowly varying phases. A two-sided comparison with unspecified unequal constants reproduces the manuscript's order estimate and does not resolve the constant. The intended deliverables are a theorem with proof, an explicit spectral formula, and a statement of the scope of its physical interpretation.
+
+\textbf{Manuscript inputs.} We use the exact identity at \(\texttt{eq:phaseenergy}\), the elementary estimate in \(\texttt{prop:phase-comparison}\), and the one-flux classification within a fixed primitive lattice. These results have direct proofs in the current manuscript. Neither Gaussian hypothesis (G) nor interpolation hypothesis (I) enters the phase-family theorems below. A comparison with the full set of minimizers uses the manuscript's equality classification under (G).
+
+\subsection*{1. A finite-cell global constant}\label{a-finite-cell-global-constant}
+
+\textbf{Proved.} Write \(b=\sqrt3/2\), \(\ell=b^{-1/2}\), \(a_1=\ell(1,0)\), \(a_2=\ell(1/2,\sqrt3/2)\), \(A=\mathbb Za_1+\mathbb Za_2\). Take the magnetic torus of periods \(mA\), \(m\ge2\), with any fixed holonomy. In its cell-orthonormal clock-and-shift basis take the unit vector \(u_f\) with \(c_{mt}=m^{-1/2}f_t\), \(t\in\mathbb Z/m\mathbb Z\), all other entries zero, and \(|f_t|=1\). We transport the reference basis by the same magnetic translation as the field when changing holonomy. Write \(\Theta_\triangle=\sum_{a\in A}e^{-\pi|a|^2}\) and \(\delta(f)=\beta(u_f)-\Theta_\triangle\), where \(\beta=\langle |u|^4\rangle/\langle |u|^2\rangle^2\) uses cell averages. Let \(d(f)\) be the minimum of \((2-2|\langle u_f,w\rangle|)^{1/2}\) over cell-unit one-flux triangular states \(w\) on \textbf{all} compatible primitive triangular lattices with the chosen holonomy. Set \(c_{\rm ph}(m)=\inf_{d(f)>0}\delta(f)/d(f)^2\).
+
+Put \(q=e^{-\pi\sqrt3/2}\), \(P=\sqrt b\), \(a_{nr}=P(-1)^{nr+1}q^{n^2+r^2}\) for \(n\ge1,\ r\in\mathbb Z\). Define the real analytic periodic multiplier
+
+\[
+ H(x)=\sum_{n\ge1,r\in\mathbb Z}a_{nr}
+      |e^{2\pi i n x}-1|^2 |e^{2\pi i r x}-1|^2,
+ \qquad D=\sum_{n\ge1,r\in\mathbb Z}a_{nr}n^2r^2 .
+\]
+
+For every integer \(m\ge10^6\),
+
+\[
+ \boxed{c_{\rm ph}(m)=H(1/m)=L_-(a_2/m)},\qquad
+ c_{\rm ph}(m)=\frac{\kappa_\triangle\ell^4}{m^4}+O(m^{-6}),
+ \quad (2\pi)^4D=\kappa_\triangle\ell^4 ,
+ \tag{1}
+\]
+
+where \(\kappa_\triangle=\pi^4\sum_{a\in A}|a|^4e^{-\pi|a|^2}-\pi^2\Theta_\triangle\) and \(L_-\) is given explicitly below. For each such \(m\) every state with \(d(f)>0\) satisfies the strict inequality \(\delta(f)>c_{\rm ph}(m)d(f)^2\). The infimum is approached at a triangular character ray. The stated threshold is a conservative sufficient value. Under (G), the full-space constant in the manuscript satisfies \(c_{\rm all}(m)\le H(1/m)\). A matching full-space lower bound remains open.
+
+\subsubsection*{Exact differences and linearization}\label{exact-differences-and-linearization}
+
+Let \(\|v\|_2^2=m^{-1}\sum_t|v_t|^2\), \(D_n v(t)=v_{t+n}-v_t\), \(F_r(t)=f_t\bar f_{t-r}\). Poisson summation in the manuscript's exact row energy gives \[
+ W_r(x)=Pq^{r^2}\left[1+2\sum_{n\ge1}q^{n^2}(-1)^{nr}\cos(2\pi n x)\right].
+\] Subtract \(W_r(0)\) in each row, using \(\sum_p|\widehat F_r(p)|^2=1\), and apply Parseval with the multiplier \(e^{2\pi i n p/m}-1\). This gives \[
+ \delta(f)=\sum_{n,r}a_{nr}\|D_nF_r\|_2^2 .
+ \tag{2}
+\] Each term is invariant under multiplying \(f\) by a character and a constant phase. For a real list \(\psi\), set \(B_{nr}\psi(t)=\psi_{t+n}-\psi_{t+n-r}-\psi_t+\psi_{t-r}\). If \(f=e^{i\psi}\), then \(|D_nF_r(t)|^2=2(1-\cos B_{nr}\psi(t))\). Consequently the quadratic coefficient at the constant ray is \[
+ Q_m(\psi)=\lim_{y\to0}\delta(e^{iy\psi})/y^2
+  =\sum_{n,r}a_{nr}\|B_{nr}\psi\|_2^2
+  =\sum_{j=0}^{m-1} H(j/m)|\widehat\psi(j)|^2.
+ \tag{3}
+\] Here \(\widehat\psi(j)=m^{-1}\sum_t\psi_t e^{-2\pi ijt/m}\). Gaussian decay justifies every interchange of sums and limits, including all differentiations of \(H\).
+
+Write \(h_t=f_t\bar f_{t-1}\) and \(S(f)=\|D_1h\|_2^2\). The manuscript proves \(\delta(f)\ge Pq^2 S(f)\). Linearizing this inequality on real cosine modes gives \[
+ H(x)\ge Pq^2 |e^{2\pi i x}-1|^4
+ \tag{4}
+\] at every rational \(x=j/m\), hence everywhere by continuity. Thus \(D\ge Pq^2>0\). Taylor expansion gives \(H(x)=(2\pi)^4D x^4+O(x^6)\), with positive derivative for all small positive \(x\). In fact the first wave number minimizes at every cell size. Define \(U_*=\sum_{n\ge2}n^2q^{n^2}< q/50\) as in the manuscript. Linearizing its upper bound \(\delta\le 2P(q+U_*)^2S(f)\) gives \(H(x)\le 2P(q+U_*)^2 |e^{2\pi i x}-1|^4\). For \(2\le j\le m/2\), the ratio \(\sin(\pi j/m)/\sin(\pi/m)\ge 2\cos(\pi/m)\ge\sqrt2\), so (4) beats this upper bound at \(1/m\). For \(m=2,3\) only the first wave number and its reflection occur. Thus \(\lambda_m:=\min_{1\le j<m}H(j/m)=H(1/m)\). In particular \(m^{-4}/5\le\lambda_m\le40m^{-4}\): use \(1/25<q<1/10\), \(1/2<P<1\), and \(2/m\le\sin(\pi/m)\le\pi/m\).
+
+The triangular comparison set is finite at fixed \(m\): a compatible orientation sends a shortest generator of \(mA\), after inverse rotation, to one of finitely many equal-length vectors of \(A\). For each primitive lattice the permitted one-flux rays are the nonzero joint eigenspaces of two fixed commuting unitary magnetic translations. Every such eigenspace is one-dimensional by the primitive one-flux dimension formula, so there are finitely many. At fixed \(m\), for nonzero mean-zero real \(\psi\), the constant ray is therefore nearest to \(u_{\exp(iy\psi)}\) for all sufficiently small \(|y|\). Expansion of \(2-2|m^{-1}\sum_t e^{iy\psi_t}|\) gives \(y^2\|\psi\|_2^2+o(y^2)\). Using a real mode minimizing (3) gives \(c_{\rm ph}(m)\le\lambda_m\).
+
+\subsubsection*{Global lower bound and the role of the projective metric}\label{global-lower-bound-and-the-role-of-the-projective-metric}
+
+Consider any \(d=d(f)>0\) with \(\delta(f)\le\lambda_m d^2\). We shall rule these out for all large \(m\). The phase-family energy comparison gives \(S(f)\le C d^2 m^{-4}\), and \(d\le\sqrt2\). The diameter of the \(h_t\) on the unit circle is at most \(\sum_t|h_{t+1}-h_t|\le m\sqrt{S(f)}\le C d/m\). For large \(m\) all \(h_t\) therefore have real arguments \(\eta_t\) in an interval of length \(C d/m\), chosen on one arc. The product of the \(h_t\) equals one, so \(\bar\eta=2\pi k/m\) for some \(k\in\mathbb Z\). Put \(\theta_t=\eta_t-\bar\eta\). We may solve \(\phi_t-\phi_{t-1}=\theta_t\) by a real periodic list with \(\bar\phi=0\). Up to a constant and a character, \(f=e^{i\phi}\). This removes winding exactly. With \(J_t=\theta_{t+1}-\theta_t\), \[
+ \|\phi\|_\infty\le C d,\qquad
+ \|J\|_2\le C d/m^2,\qquad
+ \|J\|_\infty\le\sqrt m\,\|J\|_2\le C d/m^{3/2}.
+ \tag{5}
+\] Indeed \(\|\phi\|_\infty\le m\|\theta\|_\infty\), and the argument is Lipschitz on that short arc with absolute constant.
+
+Each \(B_{nr}\phi\) is a signed sum of \(n|r|\) translates of \(J\), by two telescoping sums, even when either shift wraps around the cycle. Thus for \(p=2,\infty\), \(\|B_{nr}\phi\|_p\le n|r|\|J\|_p\). The real Taylor bound \(|2(1-\cos x)-x^2|\le |x|^4/12\) gives \[
+ |\delta(f)-Q_m(\phi)|
+ \le \frac{\|J\|_\infty^2\|J\|_2^2}{12}
+                 \sum_{n,r}|a_{nr}|n^4r^4
+ \le C d^4 m^{-7}.
+ \tag{6}
+\] Let \(V=\|\phi\|_2^2\). Since \(|\phi_t|\le C\sqrt2=M\), there is \(c_M>0\) such that \(2(1-\cos x)\le x^2-c_M x^4\) on \([-M,M]\). Indeed the continuous quotient \((x^2-2+2\cos x)/x^4\) has value \(1/12\) at zero and is positive elsewhere. Comparing to the character removed above with its scalar phase and using \(m^{-1}\sum\phi_t^4\ge V^2\) gives \(d^2\le V-c_M V^2\). Meanwhile (3) gives \(Q_m(\phi)\ge\lambda_m V\). Combining these two bounds and (6), \[
+ \delta(f)\ge \lambda_m d^2+(c_M\lambda_m-Cm^{-7})d^4>\lambda_m d^2
+\] for large \(m\), a contradiction. All constants here are uniform in the candidate, \(m\), and the transported holonomy. This proves the global part of (1), including strictness. Using an uncorrected quadratic distance in this last step would lose the conclusion at finite \(m\).
+
+For an explicit threshold, \(Pq^2>1/1250\) and \(\lambda_m\le40m^{-4}\) give \(\sqrt{S}\le224\,d/m^2\). On a circle the shortest angular increment is at most \(\pi/2\) times the chord. For \(m\ge1000\) the total angular variation is at most \(352d/m<1\), so a single arc works and (5) holds with \(\|\phi\|_\infty\le352d<512\), \(\|J\|_2\le448d/m^2\). One can take \(c_M=2^{-19}\): for \(|x|\le3\) the degree-six Taylor bound gives quotient at least \(1/12-9/360\), and for \(3\le|x|\le512\), \(x^2-2+2\cos x\ge x^2-4\ge x^2/2\). Also \(\sum|a_{nr}|n^4r^4\le 2(\sum_{n\ge1}n^4\,10^{-n})^2<1\), using \(\sum n^4 z^n=z(1+11z+11z^2+z^3)/(1-z)^5\). Thus the constant in (6) is at most \(448^4/12<4\cdot10^9\). With \(\lambda_m\ge m^{-4}/5\), the last strict inequality holds for \(m\ge10^6\).
+
+\subsubsection*{Identification with the manuscript's Bloch coefficient}\label{identification-with-the-manuscripts-bloch-coefficient}
+
+Set \(g(a)=e^{-\pi|a|^2}\), \(S(t)=\sum_{a\in A}g(a+t)\), \(C(t)=\sum_{a\in A}g(a+t)e^{2\pi i a\wedge t}\), \(L_-(t)=4S(t)-2\Theta_\triangle-2|C(t)|\), with \((x,y)\wedge(X,Y)=xY-yX\) in Cartesian coordinates. Write \(v=u_1\) for the constant-list state, and \(t=-a_2/m\). The coordinate character \(e^{2\pi i j/m}\) on the list gives \(T_t v\). The tangent to \(e^{iy\cos(2\pi j/m)}\) is consequently \(w=i(T_t v+T_{-t}v)/2\). For \(m>2\) the two vectors are orthonormal. Write \(c_{\pm t}\) for their coefficients in \(w\), so \(c_{-t}=-\bar c_t\) and \(\|w\|^2=|c_t|^2+|c_{-t}|^2\).
+
+In the Bloch expansion in the proof of \(\texttt{thm:cell-dispersion}\), the diagonal terms in this pair give \((4S(t)-2\Theta_\triangle)\|w\|^2\). The off-diagonal term is \(4\operatorname{Re}(\bar C(t)c_tc_{-t})\): at displacement \(a+t\) expand the square of \(e^{-i\pi t\wedge a}\bar c_t+e^{i\pi t\wedge a}c_{-t}\) and reindex \(a\mapsto-a\) in the \(-t\) coset. Reflection in the \(a_2\) axis preserves \(A\) and reverses \(a\wedge t\), so \(C(t)\) is real. It is positive for small \(t\) because \(C(0)=\Theta_\triangle>0\). The quadratic coefficient per \(\|w\|^2\) is thus \(L_-(t)\). The manuscript's expansion has zero first variation at the triangular ray, so the value is the same along the curved exponential path with this tangent. Equation (3) identifies it with \(H(1/m)\). Now \(L_-(t)=\kappa_\triangle |t|^4+O(|t|^6)\) and \(|t|=\ell/m\); comparison with (4) and the Taylor expansion proves the last identity of (1).
+
+To check the positive sign for every \(m\) in (1), factor \(e^{-\pi|t|^2}\) out of \(C(t)\). The origin term is one. The sum of the absolute values of the remaining terms is at most \(\sum_{a\ne0}e^{-(1-2/m)\pi |a|^2}\), since \(|a|\ge\ell\) and \(|t|=\ell/m\). For \(a=i a_1+j a_2\), \(|a|^2\ge\ell^2(i^2+j^2)/2\). For \(m\ge1000\), \(e^{-(1-2/m)\pi\ell^2/2}<1/6\); the last sum is therefore less than \((1+2\sum_{j\ge1}6^{-j})^2-1<1\). This also certifies selection of the soft branch at the stated threshold.
+
+\subsection*{2. Energy and vortex positions for a smooth phase pattern}\label{energy-and-vortex-positions-for-a-smooth-phase-pattern}
+
+\textbf{Proved.} Fix a real \(C^2\) function \(\phi\) of period one, take \(f_t=e^{i\phi(t/m)}\), and fix a zero \(z_0\) of the primitive reference field. Then \[
+ \lim_{m\to\infty} m^4\delta(f)=D\int_0^1|\phi''(x)|^2\,dx .
+ \tag{7}
+\] All \(m^2\) zeros are simple for large \(m\), and can be lifted near \(z_0+r a_1+s a_2\), for \(0\le r,s<m\), with \[
+ z_{r,s}=z_0+r a_1+s a_2+u_r,\qquad
+ u_r=-\frac{a_2}{2\pi m}\phi'(r/m)+O_\phi(m^{-2})
+ \tag{8}
+\] uniformly in both indices. If \(\phi\in C^3\), then also \[
+ u_{r+1}-u_r=-\frac{a_2}{2\pi m^2}\phi''(r/m)+O_\phi(m^{-3})
+ \tag{9}
+\] uniformly with periodic indices. Adding a constant phase and multiplying by any discrete character preserves (7) and translates the reference crystal for (8). The formulas apply at finite, fixed phase amplitude.
+
+For (7), \(B_{nr}(\phi(\cdot/m))\) is an integral of \(\phi''\) over two directed intervals of lengths \(n/m\) and \(r/m\). For fixed \(n,r\), its product with \(m^2\) approaches \(nr\,\phi''(t/m)\) uniformly in \(t\). Its magnitude is bounded by \(n|r|\|\phi''\|_\infty/m^2\) for every \(n,r\). In (2), use \(2(1-\cos y)\le y^2\), the Riemann sums for \(|\phi''|^2\), and summability of \(|a_{nr}|n^2r^2\) to pass to the limit.
+
+For (8), let \(u_0=\sqrt{m^2}\,u_1\) denote the primitive reference field of mean-square one; its global phase can be chosen independent of \(m\). Define \(G(v,z)=(T_{-v a_2}u_0)(z)\), a smooth function of \(v\) of period one, with Fourier coefficients \(g_n(z)\). The local expansion in the proof of \(\texttt{thm:phase-windows}\) gives, after translation by \(-r a_1-s a_2\) and a constant phase, the exact local field \(\sum_n g_n(z)f_{r+n}\). Indeed checking on the character \(e^{2\pi i kt/m}\) gives \(e^{2\pi i kr/m}G(k/m,z)\), and the characters are a basis. On each fixed disk \(B\), integrating four times by parts gives \(\|g_n\|_{L^\infty(B)}\le C_B(1+|n|)^{-4}\). Define for all real \(x\) \[
+ W_m(x,z)=\sum_n g_n(z)e^{i[\phi(x+n/m)-\phi(x)]},\qquad
+ v_m(x)=\frac{\phi'(x)}{2\pi m}.
+\] Taylor's bound \(|\phi(x+n/m)-\phi(x)-(n/m)\phi'(x)|\le\|\phi''\|_\infty n^2/(2m^2)\) gives \[
+ \sup_{x\in\mathbb R,\,z\in B}|W_m(x,z)-G(v_m(x),z)|\le C_{\phi,B}/m^2
+\] uniformly on each such disk. The translated reference has a simple zero at \(p_m(x)=z_0-v_m(x)a_2\). On a fixed small disk about this point its modulus is bounded below by \(c\,|z-p_m(x)|\), uniformly for large \(m\), from the simple zero and periodic modulus of \(u_0\). After removing the common Gaussian factor, Rouché's theorem on radius \(K_\phi/m^2\) about \(p_m(x)\) gives a unique zero \(p_m(x)+e_m(x)\) with \(\sup_x|e_m(x)|=O_\phi(m^{-2})\). Translating back gives (8); different reference sites stay separated, and the total number of zeros including multiplicity equals \(m^2\). The local expression has no \(s\)-dependence after the constant phase is removed.
+
+For \(\phi\in C^3\), the same \(O(m^{-2})\) estimate holds for the \(x\)-derivative of \(W_m-G\). For the \(n\)th term subtract the derivatives of the two exponential factors. The difference between their phase derivatives is at most \(\|\phi'''\|_\infty n^2/(2m^2)\). The derivative of the first phase is bounded by \(2\|\phi'\|_\infty\). These two facts and the preceding Taylor bound suffice to sum the derivative errors. Removing the Gaussian on a larger fixed disk and using Cauchy's estimate gives \(O(m^{-2})\) also for the difference of the first holomorphic derivatives. Implicit differentiation at the two simple roots now gives \(e_m'(x)=O_\phi(m^{-2})\): both denominators are uniformly separated from zero; the reference field, its space derivatives and their \(x\)-derivatives are uniformly bounded on the disk, so moving between its two evaluation points costs \(O(m^{-2})\). The uniqueness of the root makes the resulting branches periodic. Apply the mean value estimate on a step \(1/m\) to \(e_m\) and to \(v_m'\) to get (9).
+
+\subsection*{3. A global matching threshold for the entire phase family}\label{a-global-matching-threshold-for-the-entire-phase-family}
+
+\textbf{Proved.} There are absolute \(c,C>0\) such that whenever \(m\sqrt{\delta(f)}\le c\), all zeros of \(u_f\) can be matched to a single translate of \(A\) on the torus, with every matched point at distance at most \(C m\sqrt{\delta(f)}\). The factor \(m\) is optimal in order even if one is allowed to minimize the root-mean-square distance over every compatible rotation and translation.
+
+For the upper bound use \(S(f)\le (Pq^2)^{-1}\delta(f)\). The unwrapping argument used for (5) applies as soon as \(m\sqrt{S(f)}\) is sufficiently small and gives \(|\eta_t-\bar\eta|\le C m\sqrt{S(f)}\), \(\bar\eta=2\pi k/m\). The exact local expansion above still holds for arbitrary \(f\). Replacing successive unit factors in \(f_{r+n}/f_r\) by \(e^{i\bar\eta}\), telescoping yields \[
+ |f_{r+n}/f_r-e^{in\bar\eta}|\le C |n|m\sqrt{S(f)}
+\] also for negative \(n\). Thus on a fixed disk the local field divided by \(f_r\) approximates the \emph{same} \(G(k/m,z)\) to \(C m\sqrt{S(f)}\) at every site. We may take \(0\le k/m<1\) modulo integers and use a disk covering the compact segment \(z_0-[0,1]a_2\) and a small neighborhood of it. The same simple-zero Rouché estimate, now of radius \(K m\sqrt{S(f)}\), is uniform in \(k/m\). Taking \(c\) small makes these disks disjoint. The zero count again exhausts the divisor. When \(\delta=0\) the sequence is a character and the equality statement is exact.
+
+For sharpness take a nonconstant real periodic \(C^2\) phase in (7)--(8) and \(m=2^j\). Every compatible triangular lattice is \(A\) as a set. In fact \(R^{-1}(ma_1)\in A\) has normalized squared length \(m^2\); the form \(p^2+ps+s^2\) can be even only for even \(p,s\). Dividing by four \(j\) times gives \(R^{-1}(a_1)\in A\) of shortest length, so \(R\) is a symmetry of \(A\). Reduce an arbitrary comparison translation modulo \(A\) to a shortest representative relative to \(z_0\). Since all displacements \(u_r\) are \(O_\phi(m^{-1})\), any minimizing translation must be \(O_\phi(m^{-1})\): the aligned reference achieves this error and every match is bounded below by the distance of that translation to \(A\) minus \(\max|u_r|\). For such a translation each point has its indexed partner as unique nearest site, and those partners already form a bijection. The least squared RMS distance is consequently the variance \(m^{-1}\sum_r|u_r-\bar u|^2\). Equation (8) and \(\int_0^1\phi'=0\) give \[
+ \lim_{j\to\infty}m\inf_{R,t,\mathrm{matching}}\mathrm{RMS}
+      =\frac{\ell}{2\pi}\left(\int_0^1|\phi'|^2\right)^{1/2}>0 .
+\] By (7) the deficit is asymptotic to a positive constant times \(m^{-4}\), proving the asserted sharpness and showing that these particular phase fields have a vanishing absolute vortex displacement.
+
+\subsection*{4. Energy in terms of a measurable transverse strain}\label{energy-in-terms-of-a-measurable-transverse-strain}
+
+\textbf{Proved within the uniform contact-interaction LLL model.} Let \(\bar n\) denote mean particle density and \(g>0\) the two-dimensional coupling in the convention \(E_{\rm int}/|Q|=(g/2)\langle |\Psi|^4\rangle_Q\) with \(\langle|\Psi|^2\rangle_Q=\bar n\). The excess contact energy density is \((g/2)\bar n^2\delta(f)\). The covector that advances the row index by one evaluates to one on \(a_1\) and zero on \(a_2\); its Euclidean length is \(\ell\). The spacing between parallel rows is therefore \(1/\ell\). With \(e_\parallel=a_2/\ell\), the engineering shear of neighboring rows in (9) is \[
+ \gamma_r=\ell\,(u_{r+1}-u_r)\cdot e_\parallel
+          =-\frac{\ell^2}{2\pi m^2}\phi''(r/m)+O_\phi(m^{-3}).
+\] For the \(C^3\) profiles of (9), (1) and (7) give the directly comparable formula \[
+ \frac{E_{\rm int}(u_f)-E_{\rm int}(u_1)}{|Q|}
+ = C_2\,\frac1m\sum_r\gamma_r^2+o_\phi(m^{-4}),\qquad
+ \frac{C_2}{g\bar n^2}=\frac{\kappa_\triangle}{8\pi^2}\simeq0.1191 .
+ \tag{10}
+\] Energy here is evaluated after both fields have been normalized to density \(\bar n\). Changing the magnetic length scales row spacing and vortex displacement by the same factor, leaving this engineering strain unchanged. For \(\phi(x)=y\cos(2\pi x)\) with \(y\) fixed, the predicted transverse displacement is \((a_2 y/m)\sin(2\pi r/m)+O_y(m^{-2})\) and \(m^4\delta\to \kappa_\triangle\ell^4 y^2/2\). A joint static test would use the row-resolved vortex positions to form \(\gamma_r\) and the density image to form \(\langle|\Psi|^4\rangle/\bar n^2\) on the same approximately homogeneous region. Trap gradients, boundaries, or excitation of additional modes require their own model before identifying this ratio with (10).
+
+Sonin obtained \(C_2=0.1191\,g\bar n^2\) for an affine distortion of the triangular LLL condensate. In his convention the elastic density for a simple shear is \(C_2\gamma^2\), since the off-diagonal symmetrized strain is \(\gamma/2\). Equation (10) recovers this coefficient for finite-amplitude phase lists with slowly varying spatial shear, including the positions of the individual vortices and the large-cell restricted global stability coefficient. Mode frequencies require dynamics, as in Baym's treatment of vortex-lattice and inertial modes. The experimental work of Schweikhard and coauthors provides context for observing lattices in the rapidly rotating, near-LLL regime. \href{https://arxiv.org/pdf/cond-mat/0411641\#page=3}{Sonin, Eqs. (13)--(14)} · \href{https://arxiv.org/abs/cond-mat/0308342}{Baym} · \href{https://arxiv.org/abs/cond-mat/0308582}{Schweikhard et al.}
+
+\end{document}

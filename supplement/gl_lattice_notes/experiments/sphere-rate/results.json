@@ -1,0 +1,137 @@
+{
+  "command": "python relax_sphere.py",
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "numba": "0.60.0",
+  "seeds": [
+    0,
+    47
+  ],
+  "numba_threads": 4,
+  "tol": 0.0002,
+  "max_iterations": 1800,
+  "reference_source": "fourier_stability_proposal\\experiments\\sphere\\run.py",
+  "data": [
+    {
+      "n": 2500,
+      "seed": 0,
+      "nonhex": 140,
+      "ordered_energy": -1217083.4833531338,
+      "hist": {
+        "5": 76,
+        "6": 2360,
+        "7": 64
+      },
+      "abs_charge": 140,
+      "net_charge": 12,
+      "min_fourth_vertex_gap": 3.1173550075980216e-05,
+      "iterations": 601,
+      "rms_gradient": 0.0001879618185766267,
+      "max_gradient": 0.0005087368232208801,
+      "initial_ordered": -1217060.7168512743,
+      "direct_energy_residual": 1.1641532182693481e-10,
+      "seconds": 12.811999999999898
+    },
+    {
+      "n": 2500,
+      "seed": 47,
+      "nonhex": 134,
+      "ordered_energy": -1217083.9857914853,
+      "hist": {
+        "5": 73,
+        "6": 2366,
+        "7": 61
+      },
+      "abs_charge": 134,
+      "net_charge": 12,
+      "min_fourth_vertex_gap": 2.7000396189746922e-05,
+      "iterations": 999,
+      "rms_gradient": 0.0001808190120326609,
+      "max_gradient": 0.0005777221720468512,
+      "initial_ordered": -1216259.9494292438,
+      "direct_energy_residual": 1.1641532182693481e-10,
+      "seconds": 23.42200000000048
+    },
+    {
+      "n": 4096,
+      "seed": 0,
+      "nonhex": 176,
+      "ordered_energy": -3257727.2834515255,
+      "hist": {
+        "5": 94,
+        "6": 3920,
+        "7": 82
+      },
+      "abs_charge": 176,
+      "net_charge": 12,
+      "min_fourth_vertex_gap": 2.8997260412721992e-05,
+      "iterations": 922,
+      "rms_gradient": 0.00019520407199058616,
+      "max_gradient": 0.0006123864947065576,
+      "initial_ordered": -3257689.4878304503,
+      "direct_energy_residual": 4.656612873077393e-10,
+      "seconds": 48.45299999999952
+    },
+    {
+      "n": 4096,
+      "seed": 47,
+      "nonhex": 210,
+      "ordered_energy": -3257726.740361043,
+      "hist": {
+        "5": 111,
+        "6": 3886,
+        "7": 99
+      },
+      "abs_charge": 210,
+      "net_charge": 12,
+      "min_fourth_vertex_gap": 1.4828153310442183e-05,
+      "iterations": 895,
+      "rms_gradient": 0.00018965605334997427,
+      "max_gradient": 0.0006690830059220203,
+      "initial_ordered": -3256365.7426123107,
+      "direct_energy_residual": 2.3283064365386963e-10,
+      "seconds": 49.07800000000043
+    }
+  ],
+  "evidence": "numerical-evidence",
+  "seconds": 136.04699999999957,
+  "fit_slopes": {
+    "best": {
+      "128": 0.8088545994084972,
+      "500": 0.8753391776844625,
+      "1024": 0.7487622549331853
+    },
+    "0": {
+      "128": 0.8130834247665665,
+      "500": 0.9715719446329495,
+      "1024": 1.126918165721299
+    },
+    "47": {
+      "128": 0.8181422584236105,
+      "500": 0.7924476689873073,
+      "1024": 0.8291186681658688
+    }
+  },
+  "moment_check": {
+    "command": "python measure_moments.py",
+    "seconds": 0.09708599999976286,
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "python": "3.12.7",
+    "seed": null,
+    "J_A": -0.9202893061051425,
+    "ordered_log_coefficient": -0.05560530494339233,
+    "theta_sum_cutoff": 12
+  },
+  "latitude_ring_check": {
+    "command": "python check_latitude_rings.py",
+    "seconds": 0.01825340000050346,
+    "seed": null,
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "max_absolute_residual": 1.5987211554602254e-14,
+    "data_file": "latitude-ring-checks.json"
+  }
+}

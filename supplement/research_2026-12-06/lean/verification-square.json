@@ -1,0 +1,13 @@
+{
+  "utc_start": "2026-12-06T19:46:45.7887089Z",
+  "elapsed_seconds": 6.5849641,
+  "command": "lean -j 1 -DautoImplicit=false SquareCell.lean",
+  "toolchain": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "source_sha256": "46D9E449845839CBF9E672AD6A14F9D3655FE9FB30DA8B1482850372AC9B6C9A",
+  "exit_code": 0,
+  "compiler_output": [
+    "'Abrikosov.SquareCell.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.SquareCell.discrete_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.SquareCell.pell_attains' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

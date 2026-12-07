@@ -1,0 +1,95 @@
+{
+  "radius": 8.0,
+  "degree": 277,
+  "margin": 5.0,
+  "maxiter": 640,
+  "starts": [
+    {
+      "start": "triangle",
+      "initial": 1.1593476984741948,
+      "beta": 1.1539572132448874,
+      "signed_gap": -0.005638053719041025,
+      "niter": 640,
+      "nfev": 661,
+      "reason": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "gradient_l2": 0.0003346436584048464,
+      "initial_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.23381400924871754,
+        "fourth_fraction": 0.2335551926542595,
+        "edge_discrepancy_density": 0.13855806596076295,
+        "core_gain_per_disk_area": 0.0004016325109446509,
+        "edge_gain_per_disk_area": -0.0002174810243811793
+      },
+      "optimized_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.23434291541445973,
+        "fourth_fraction": 0.232702777780194,
+        "edge_discrepancy_density": 0.12747109270198104,
+        "core_gain_per_disk_area": 0.001832375336870147,
+        "edge_gain_per_disk_area": 0.002381028333145832
+      }
+    },
+    {
+      "start": "translated",
+      "initial": 1.1594318043349243,
+      "beta": 1.1537785428848981,
+      "signed_gap": -0.005816724079030333,
+      "niter": 640,
+      "nfev": 670,
+      "reason": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "gradient_l2": 0.0009276945925509367,
+      "initial_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.23379823928826393,
+        "fourth_fraction": 0.2335880558985669,
+        "edge_discrepancy_density": 0.13885755675641076,
+        "core_gain_per_disk_area": 0.00040925549455423304,
+        "edge_gain_per_disk_area": -0.00028767417961113567
+      },
+      "optimized_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.2342914447561304,
+        "fourth_fraction": 0.23256168882218486,
+        "edge_discrepancy_density": 0.12719490597126504,
+        "core_gain_per_disk_area": 0.001901840312028226,
+        "edge_gain_per_disk_area": 0.0024457595981573974
+      }
+    },
+    {
+      "start": "random",
+      "initial": 2.0037622633348353,
+      "beta": 1.1566201736494819,
+      "signed_gap": -0.002975093314446564,
+      "niter": 493,
+      "nfev": 505,
+      "reason": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+      "gradient_l2": 0.0013904881941285885,
+      "initial_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.19024308161912906,
+        "fourth_fraction": 0.1661066506283726,
+        "edge_discrepancy_density": 0.5435157467500442,
+        "core_gain_per_disk_area": -0.26817921544485157,
+        "edge_gain_per_disk_area": -0.09512943745936898
+      },
+      "optimized_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.23516144271035766,
+        "fourth_fraction": 0.23348002584839156,
+        "edge_discrepancy_density": 0.12630822356597454,
+        "core_gain_per_disk_area": -0.0004353620267368409,
+        "edge_gain_per_disk_area": 0.002653575786897355
+      }
+    }
+  ],
+  "seconds": 1.3203303000000233,
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "numba": "0.60.0"
+  },
+  "seed": 20261118,
+  "platform": "Windows-11-10.0.26300-SP0"
+}

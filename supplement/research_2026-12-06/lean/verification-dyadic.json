@@ -1,0 +1,9 @@
+{
+  "utc_start": "2026-12-06T19:44:12.7117997Z",
+  "elapsed_seconds": 5.9756095,
+  "command": "lean -j 1 -DautoImplicit=false Dyadic.lean",
+  "toolchain": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "source_sha256": "91D49EC2D5EC25CB55C27ACE0C382E4BCFE991DEB63B717D816F0871A69AEA5F",
+  "exit_code": 0,
+  "compiler_output": "'Abrikosov.Dyadic.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

@@ -1,0 +1,39 @@
+{
+  "utc_start": "2026-12-06T19:51:22.605750+00:00",
+  "elapsed_seconds": 142.51,
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "input_sha256": {
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lakefile.toml": "e6b2ff7a96e76527e01d9b00bf3e9d35cb25a9506abae1750a65527cded98a86",
+    "lake-manifest.json": "c099370d79a054d6fc5b4faa9e6ae1ccc5aefa458152fccc34fcc866720e3f38",
+    "Abrikosov.lean": "b95779a5b5d9ce0807e712760eef9502ca622026875d9ff9ee14767516b277b7",
+    "Audit.lean": "b5169eb7b6383892da89f0d253c94f6cd1189490eb3306547f5e2a3d019a97ab",
+    "Dyadic.lean": "91d49ec2d5ec25cb55c27ace0c382e4bcfe991deb63b717d816f0871a69aea5f",
+    "SquareCell.lean": "46d9e449845839cbf9e672ad6a14f9d3655fe9fb30da8b1482850372ac9b6c9a"
+  },
+  "exit_code": 0,
+  "compiler_output": [
+    "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)",
+    "Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "b95779a5b5d9ce0807e712760eef9502ca622026875d9ff9ee14767516b277b7  Abrikosov.lean",
+    "b5169eb7b6383892da89f0d253c94f6cd1189490eb3306547f5e2a3d019a97ab  Audit.lean",
+    "'Abrikosov.split_unit_atom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.two_slacks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.sharp_and_contact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.doubled_margin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.signed_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.positive_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.disk_coefficient_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.disk_slope_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.disk_trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.phase_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.Dyadic.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.SquareCell.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.SquareCell.discrete_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Abrikosov.SquareCell.pell_attains' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "reproduction": "See the direct commands in README.md."
+}

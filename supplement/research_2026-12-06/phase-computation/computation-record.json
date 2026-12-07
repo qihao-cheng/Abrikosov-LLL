@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-06",
+  "task": {
+    "file": "check_phase.py",
+    "sha256": "057640c3c116c9615d3e35ea8cf4bad40ada59d82d5d61329179272983df292f",
+    "object": "Check a sinusoidal phase wave against the exact finite-cell row energy and Bloch symbol.",
+    "deliverables": [
+      "Direct discrete Fourier sums for four cell sizes",
+      "Check static shear normalization"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Area one primitive triangular cell",
+      "One-row state with phase 0.5 cos(2 pi t/m)"
+    ],
+    "domain": "m in {8,16,32,64}, real Gaussian weights with complex unit phases",
+    "precision": {
+      "mode": "machine",
+      "working_digits": 15,
+      "target_tolerance": "Absolute 1e-13 for unscaled finite-cell symbols, 1e-11 for the fourth-order coefficient"
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "Finite Sum and Fourier"
+      ],
+      "existence_evidence": "Basic finite complex arithmetic",
+      "local_availability": "unavailable",
+      "availability_evidence": "No installation reported by local backend inventory"
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "Finite complex sum"
+      ],
+      "existence_evidence": "Basic finite complex arithmetic",
+      "local_availability": "unavailable",
+      "availability_evidence": "No native sage command located"
+    },
+    "python": {
+      "candidate_implementations": [
+        "Direct DFT and summation using cmath and math"
+      ],
+      "existence_evidence": "check_phase.py implements both sums",
+      "local_availability": "available",
+      "availability_evidence": "Python 3.13.1, successfully executed all assertions"
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "backend_version": "CPython 3.13.1",
+    "selection_reason": "All sums are short and require only the standard library.",
+    "fallback_reason": "not-required"
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "Windows PowerShell",
+    "command_or_input": "python check_phase.py",
+    "code_artifact": "check_phase.py",
+    "elapsed_wall_seconds_including_launcher": 2.6730711,
+    "random_seed": null
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "check_phase.py",
+      "sha256": "057640c3c116c9615d3e35ea8cf4bad40ada59d82d5d61329179272983df292f"
+    },
+    {
+      "role": "result",
+      "path": "results.json",
+      "sha256": "6addfbc9fb4dd8dffd53100ef04893e864fdf7c9693ab9d41c82127adbff91cf"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "Bloch and row symbols agree to better than 1e-15; m^4 times the finite-wave deficit moves from 1.406725 at m=8 to 1.565189 at m=64 against a predicted limit 1.567700.",
+    "result_artifact": "results.json"
+  },
+  "verification": {
+    "methods": [
+      "Direct Gaussian row sums with discrete Fourier coefficients",
+      "Bloch sums in planar lattice coordinates",
+      "Independent Poisson-dual series for the small-momentum coefficient"
+    ],
+    "evidence_level": "numerical-evidence",
+    "residual_or_error": "Maximum observed absolute Bloch-symbol difference below 1e-15.",
+    "limitations": [
+      "Finite cutoffs and binary64 for this diagnostic; the proofs use convergent series.",
+      "Does not locate the first cell size attaining global equality."
+    ]
+  },
+  "public_metadata": "SHA-256 artifact digests describe the public files. Recorded calculations and exit statuses retain their original dates."
+}

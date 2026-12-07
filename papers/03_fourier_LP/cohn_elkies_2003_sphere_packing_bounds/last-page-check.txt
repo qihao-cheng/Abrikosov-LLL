@@ -1,10 +1,0 @@
-714                    HENRY COHN AND NOAM ELKIES
-
-
-[SW]   E. M. Stein and G. L. Weiss, Introduction to Fourier Analysis on Euclidean Spaces,
-       Princeton Math. Series 32, Princeton Univ. Press, Princeton, NJ, 1971.
-[Y]    V. A. Yudin, The Laplace operator and packings of balls in a Euclidean space,
-       Differential Equations 31 (1995), 837–840.
-
-                            (Received October 2, 2001)
-

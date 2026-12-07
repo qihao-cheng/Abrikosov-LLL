@@ -1,0 +1,96 @@
+{
+  "command": "python check_observables.py",
+  "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "random_seed": null,
+  "exact_orientation_check": {
+    "max_index": 64,
+    "Hermite_normal_forms_checked": 3403,
+    "homothetic_examples_orientations_and_rays": {
+      "2": [
+        1,
+        4
+      ],
+      "7": [
+        3,
+        147
+      ],
+      "13": [
+        3,
+        507
+      ],
+      "49": [
+        5,
+        12005
+      ]
+    }
+  },
+  "binary64_elasticity_checks": [
+    {
+      "box_halfwidth": 6,
+      "theta": 1.1595952669639285,
+      "kappa": 9.406197194742198,
+      "C2_over_gn2": 0.11913087916806459,
+      "shear_finite_difference": {
+        "0.04": 0.11866452217491885,
+        "0.02": 0.11901415561565987,
+        "0.01": 0.11910168987938619,
+        "0.005": 0.11912358131915823,
+        "0.0025": 0.11912905467426071
+      }
+    },
+    {
+      "box_halfwidth": 10,
+      "theta": 1.1595952669639285,
+      "kappa": 9.406197194742198,
+      "C2_over_gn2": 0.11913087916806459,
+      "shear_finite_difference": {
+        "0.04": 0.11866452217491885,
+        "0.02": 0.11901415561565987,
+        "0.01": 0.11910168987938619,
+        "0.005": 0.11912358131915823,
+        "0.0025": 0.11912905467426071
+      }
+    }
+  ],
+  "square_checks": {
+    "Pell_square_trials": [
+      {
+        "p": 2,
+        "q": 1,
+        "N": 4,
+        "integer_gap": 1,
+        "N_squared_times_trial_excess": 0.06355202146406924
+      },
+      {
+        "p": 7,
+        "q": 4,
+        "N": 56,
+        "integer_gap": 1,
+        "N_squared_times_trial_excess": 0.07834381215518249
+      },
+      {
+        "p": 26,
+        "q": 15,
+        "N": 780,
+        "integer_gap": 1,
+        "N_squared_times_trial_excess": 0.07934368647140033
+      },
+      {
+        "p": 97,
+        "q": 56,
+        "N": 10864,
+        "integer_gap": 1,
+        "N_squared_times_trial_excess": 0.07941504484062989
+      }
+    ],
+    "lower_bound_on_integer_gap_for_any_Bravais_state": {
+      "6": 13,
+      "100": 276,
+      "1000": 3289,
+      "1001": 753
+    }
+  },
+  "scope": "Integer enumeration is exact. Floating-point checks illustrate the analytic shear identity.",
+  "elapsed_seconds": 0.2590712999954121
+}

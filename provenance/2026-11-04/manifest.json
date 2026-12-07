@@ -1,0 +1,29 @@
+{
+  "commit": "29f24fdce994ed1bf5558b639113504e1fb05a12",
+  "files": [
+    {
+      "path": "paper/abrikosov_gaussian_certificate.tex",
+      "git_blob": "eba33097987825769ac3dd0e40fb5b4359ad9711",
+      "sha256": "66f030021f21cd4970d7b3f82ffad28c9c530229c9c318a93074877e36c3c7c4",
+      "bytes": 42455
+    },
+    {
+      "path": "paper/abrikosov_gaussian_certificate.pdf",
+      "git_blob": "59e2a27f1f56aa283cf839fc00f7b8b0184fe766",
+      "sha256": "5bcf25ca78172924515ade23a8f5bf53ae78dee0230ed6ae6f368a2d5bce1fc8",
+      "bytes": 474258
+    },
+    {
+      "path": "paper/merged/torus.tex",
+      "git_blob": "fe48d848db6ace1ebef8b3de1a6ac4f3e1d9a54b",
+      "sha256": "b01a543dbd0f2e1f957539761d9927e6b16a62a7f866485f32073992a2188272",
+      "bytes": 10667
+    },
+    {
+      "path": "paper/merged/projector.tex",
+      "git_blob": "00aa2e5401fdc238bab055fd0a96ff208a1a74e0",
+      "sha256": "f4eb68b3e35410c938873a81094642464d648f48751c304325deafbe0036b88a",
+      "bytes": 3243
+    }
+  ]
+}

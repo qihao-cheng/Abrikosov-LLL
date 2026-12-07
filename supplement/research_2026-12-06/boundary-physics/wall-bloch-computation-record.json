@@ -1,0 +1,102 @@
+{
+  "execution": "NERSC interactive login nodes, no scheduler, one computational thread with niceness 8",
+  "numerical_software": {
+    "python": "3.12.9",
+    "numpy": "2.3.2",
+    "scipy": "1.17.1"
+  },
+  "inputs_and_replay_sources_sha256": {
+    "wall-bloch.py": "e820ab27e530f073784d168ae8c54e6248d9f96e14417aeffc916f1e7d32c8a3",
+    "wall-reconstruction-depth.py": "31b3a0ba0db1c836ba359cbe6e222b0d5db682f0dea88f7d687df7fb4a66df5a",
+    "wall-solver.py": "95a8f03d7e84b67239ad0633d1aacbb6fe4049a21b71302f8448c615fe150a18",
+    "wall-data.json": "85a67d54db3896d092b1d2a0fc2dfa0d9ac48ed7e061ffef43000e713945df01",
+    "wall-challenge.json": "10fa248d796eab13f1ba2b68aa75e3c1093603e731b4ef8124bf3b41af731848",
+    "wall-crossing.json": "07529a27cf6ff2c03f0acfcafe978156eb2431a9790f549a6d4894914d9c4650"
+  },
+  "commands": [
+    {
+      "command": "python wall-bloch.py --intervals 64 --base-width 14 --widths 7 14 22 --continuous-widths 14",
+      "result": "wall-bloch.json",
+      "result_sha256": "8acbbadc408d07b37745c7e932a9b29c8b53ea193e2e63f976234ccd3818b4da",
+      "host": "NERSC login node",
+      "runtime_seconds": 10.508451845962554,
+      "timing": "complete local scientific computation",
+      "rng_seeds": [
+        8675309
+      ]
+    },
+    {
+      "command": "python wall-bloch.py --output wall-bloch-deep.json --intervals 16 --base-width 14 --widths 35 50",
+      "result": "wall-bloch-deep.json",
+      "result_sha256": "19085f143948b8e268e2c3abb0da480b6e7d564e667509539f246f150418828e",
+      "host": "NERSC login node",
+      "runtime_seconds": 6.682268192991614,
+      "timing": "complete local scientific computation",
+      "rng_seeds": [
+        8675309
+      ]
+    },
+    {
+      "command": "python wall-bloch.py --output wall-bloch-refinement.json --refine-sharp-30",
+      "result": "wall-bloch-refinement.json",
+      "result_sha256": "001c43aec382badcfb24b78da41d10be7edaccbe0627a8769f2ac4185db5602b",
+      "host": "NERSC login node",
+      "runtime_seconds": 5.002041157102212,
+      "timing": "complete local scientific computation",
+      "rng_seeds": []
+    },
+    {
+      "command": "python wall-reconstruction-depth.py --phase depth --output wall-reconstruction-depth.json",
+      "result": "wall-reconstruction-depth.json",
+      "result_sha256": "bb8d21f35e740241685b1b87f0c19e834612c8d4bc7f8620d857f98558cea3e0",
+      "host": "NERSC login node",
+      "runtime_seconds": 0.4047971579711884,
+      "timing": "sum of optimizer times; diagnostics and SSH excluded",
+      "rng_seeds": []
+    },
+    {
+      "command": "python wall-reconstruction-depth.py --phase move --output wall-reconstruction-depth-move.json",
+      "result": "wall-reconstruction-depth-move.json",
+      "result_sha256": "96bcffee2b95f42bca7122bf9fd83654869befeae5f2172c7c90931ac16517ad",
+      "host": "NERSC login node",
+      "runtime_seconds": 9.968377616023645,
+      "timing": "sum of optimizer times; diagnostics and SSH excluded",
+      "rng_seeds": []
+    },
+    {
+      "command": "python wall-reconstruction-depth.py --phase polish --output wall-reconstruction-depth-polish.json",
+      "result": "wall-reconstruction-depth-polish.json",
+      "result_sha256": "e2c5df57f69093b4bda02d6bbbd81bcd5714023fbc90379d699fbc075aa3a298",
+      "host": "NERSC login node",
+      "runtime_seconds": 18.570574848970864,
+      "timing": "sum of optimizer times; diagnostics and SSH excluded",
+      "rng_seeds": []
+    },
+    {
+      "command": "python wall-reconstruction-depth.py --phase double --output wall-reconstruction-depth-double.json",
+      "result": "wall-reconstruction-depth-double.json",
+      "result_sha256": "4be19f8c8e17d32f6d6b638f3ecc5cac57bca69c72338c574872242de2bae3f9",
+      "host": "NERSC login node",
+      "runtime_seconds": 10.554129841504619,
+      "timing": "sum of optimizer times; diagnostics and SSH excluded",
+      "rng_seeds": [
+        1197,
+        8751,
+        33217
+      ]
+    },
+    {
+      "command": "python wall-reconstruction-depth.py --phase cross --output wall-reconstruction-depth-cross.json",
+      "result": "wall-reconstruction-depth-cross.json",
+      "result_sha256": "debc09bbeb424df45098ef70bb0c67853e06df8048f5db5b679452899a26b5ba",
+      "host": "NERSC login node",
+      "runtime_seconds": 53.81039782334119,
+      "timing": "sum of optimizer times; diagnostics and SSH excluded",
+      "rng_seeds": [
+        6281,
+        25971
+      ]
+    }
+  ],
+  "public_metadata": "Result hashes refer to the distributed files with node identifiers omitted."
+}

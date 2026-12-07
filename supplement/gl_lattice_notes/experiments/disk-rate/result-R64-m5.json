@@ -1,0 +1,69 @@
+{
+  "radius": 64.0,
+  "degree": 13441,
+  "margin": 5.0,
+  "maxiter": 160,
+  "starts": [
+    {
+      "start": "triangle",
+      "initial": 1.1596257850667142,
+      "beta": 1.1589817780622296,
+      "signed_gap": -0.0006134889016988776,
+      "niter": 160,
+      "nfev": 176,
+      "reason": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "gradient_l2": 0.000746990869646678,
+      "initial_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.03098657608510136,
+        "fourth_fraction": 0.030975477665429962,
+        "edge_discrepancy_density": 0.1378804829131165,
+        "core_gain_per_disk_area": -1.4933276715937876e-05,
+        "edge_gain_per_disk_area": -7.7618824935505e-06
+      },
+      "optimized_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.03125424064309368,
+        "fourth_fraction": 0.031131795446829202,
+        "edge_discrepancy_density": 0.12685436250701015,
+        "core_gain_per_disk_area": 0.00012236955581714873,
+        "edge_gain_per_disk_area": 0.00033411245627000086
+      }
+    },
+    {
+      "start": "translated",
+      "initial": 1.1596282745887223,
+      "beta": 1.158984664229098,
+      "signed_gap": -0.0006106027348304899,
+      "niter": 160,
+      "nfev": 165,
+      "reason": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "gradient_l2": 0.0010960456229483293,
+      "initial_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.030985823400415224,
+        "fourth_fraction": 0.030974810269071118,
+        "edge_discrepancy_density": 0.1379056397201577,
+        "core_gain_per_disk_area": -1.6004578990564837e-05,
+        "edge_gain_per_disk_area": -8.541890914993898e-06
+      },
+      "optimized_layer": {
+        "width": 1.0,
+        "mass_fraction": 0.03127447102332781,
+        "fourth_fraction": 0.031167787995036722,
+        "edge_discrepancy_density": 0.12673219644091538,
+        "core_gain_per_disk_area": 0.00011643303471860944,
+        "edge_gain_per_disk_area": 0.0003379003201357321
+      }
+    }
+  ],
+  "seconds": 118.48147269999936,
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "numba": "0.60.0"
+  },
+  "seed": 20261118,
+  "platform": "Windows-11-10.0.26300-SP0"
+}

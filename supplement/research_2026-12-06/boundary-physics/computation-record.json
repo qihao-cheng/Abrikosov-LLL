@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-06T21:51:32.149045+00:00",
+  "task": {
+    "file": "wall-results.md",
+    "sha256": "508fe6402aec17e55ce2a835c23d558460728d16e77ae0c8f1617184b273ce8f",
+    "object": "Lowest-Landau-level boundary orientation and reconstruction with a confining optical wall",
+    "deliverables": [
+      "Independent report and figures",
+      "Saved nonlinear profiles and convergence controls",
+      "Reproducible density-image and surface-work observables"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Contact interaction at mean field with negligible Landau-level mixing",
+      "Common flux and mean density; fixed triangular lattice in the far bulk, vacuum exterior, free registry",
+      "Surface subtraction with a normal-period-averaged distant cutoff"
+    ],
+    "domain": "Infinite normal cylinder with a finite relaxable band, multiple tangential periods and finite height 2 mu",
+    "precision": {
+      "mode": "machine",
+      "working_digits": 15,
+      "target_tolerance": "Independent reported line energies agree within 1e-10; pressure residual and nonlinear convergence are audited separately."
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "NMinimize"
+      ],
+      "existence_evidence": "Generic numerical optimization exists.",
+      "local_availability": "unknown",
+      "availability_evidence": "Not invoked; the existing Gaussian-orbital codes are Python."
+    },
+    "sagemath": {
+      "candidate_implementations": [
+        "SciPy numerical optimization"
+      ],
+      "existence_evidence": "Generic optimization via SciPy.",
+      "local_availability": "unknown",
+      "availability_evidence": "Not invoked; Python package versions are recorded on the actual host."
+    },
+    "python": {
+      "candidate_implementations": [
+        "NumPy complex orbital convolution",
+        "SciPy L-BFGS-B, Brent and quadrature",
+        "Matplotlib and TeX"
+      ],
+      "existence_evidence": "Source scripts and attained complex fields are included.",
+      "local_availability": "available",
+      "availability_evidence": "Verified on the NERSC and local installations used for the runs."
+    }
+  },
+  "decision": {
+    "selected_backend": "python",
+    "backend_version": "NERSC CPython 3.12.9, NumPy 2.3.2, SciPy 1.17.1. Local CPython 3.12.7, NumPy 1.26.4, SciPy 1.13.1, Matplotlib 3.9.2.",
+    "selection_reason": "Analytical orbital derivatives, sparse Fourier structure and independent direct spatial integrations at low cost.",
+    "fallback_reason": "not-required"
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "NERSC login-node processes with single-thread BLAS; independent checks and plot layout also run under local Anaconda. No scheduler jobs.",
+    "command_or_input": "See reproduce.md, wall-results.md, angle-scan-computation-record.json and wall-bloch-computation-record.json for ordered commands, switches and seeds. Additional wall-family scans have dedicated drivers and reports.",
+    "code_artifact": "wall-solver.py",
+    "random_seeds_by_experiment": {
+      "baseline": [
+        1000,
+        1037,
+        1074,
+        1887,
+        1999,
+        20261206,
+        6985
+      ],
+      "finite_amplitude_challenge": [
+        190922,
+        527101,
+        68709
+      ],
+      "angles": [
+        101,
+        132,
+        177,
+        201,
+        223,
+        19413,
+        47811
+      ],
+      "eight_period": [
+        1197,
+        8751,
+        33217,
+        6281,
+        25971
+      ],
+      "Bloch": 8675309,
+      "imaging": "deterministic"
+    },
+    "recorded_elapsed_seconds": {
+      "angle-scan-data.json": 52.400713245151564,
+      "commensuration.json": 0.01600000000325963,
+      "imaging-transfer.json": 0.375,
+      "pinned-row-data.json": 2.5251578000024892,
+      "wall-bloch-deep.json": 6.682268192991614,
+      "wall-bloch-refinement.json": 5.002041157102212,
+      "wall-bloch.json": 10.508451845962554,
+      "wall-challenge.json": 65.16744568099966,
+      "wall-crossing-check.json": 2.7819999999919673,
+      "wall-crossing-depth22.json": 2.0087867170223035,
+      "wall-crossing.json": 3.9365195699501783,
+      "wall-data.json": 39.47400460788049,
+      "wall-erf-registry.json": 11.547705151024275,
+      "wall-erf.json": 4.005482834996656,
+      "wall-incommensurate-branches.json": 8.466791081009433,
+      "wall-incommensurate.json": 95.06783706205897,
+      "wall-pell-test.json": 14.219846406951547,
+      "wall-reconstruction-depth-cross.json": 53.81039782334119,
+      "wall-reconstruction-depth-double.json": 10.554129841504619,
+      "wall-reconstruction-depth-move.json": 9.968377616023645,
+      "wall-reconstruction-depth-polish.json": 18.570574848970864,
+      "wall-reconstruction-depth.json": 0.4047971579711884,
+      "wall-row-continuation.json": 8.508097235986497,
+      "wall-row-insertion.json": 24.55045275692828
+    },
+    "timing": "Elapsed time per data-producing invocation or sum of per-optimization times when saved; parallel experiments and nested records should not be added."
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "angle-scan-audit.py",
+      "sha256": "5c9e164df2f3178077e9d27765616fc44c2fee8128de0d94427aa2ae8db12d4d"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-computation-record.json",
+      "sha256": "520ff93dd336ae58733b10dc38fe20121102b9d18590c122ed3c5bde25fba00c"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-continuation.json",
+      "sha256": "039341379ef3d58c78c6256f36765b84a8f3e90e1a58c9e4e43d1ea271e7535e"
+    },
+    {
+      "role": "code",
+      "path": "angle-scan-continuation.py",
+      "sha256": "ac6d8c9951d0e0dfa877a74d9dbd8d3fea8bfec8cb421f8f046443914b5213ac"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-data.json",
+      "sha256": "b15c5f17770b92f1a9e053312b03b465183ce6f049f888d352a9e0bb5888940c"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-figure.pdf",
+      "sha256": "7fffd12f7fc7c00f780aaec1edc94f163b99cf465e11af865794c7e64ab9e370"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-figure.png",
+      "sha256": "4d38063d1ee50967c96faa1cb48226dd33b962b95230e144c86c7845e9c065ae"
+    },
+    {
+      "role": "code",
+      "path": "angle-scan-figure.py",
+      "sha256": "1adcdea5c9725b39c0bdb22675789edb209aa3c7be937be6b2004346c4a59065"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-observable.json",
+      "sha256": "2f104c1099da1a189a6c1a1d0a72ed30564eab3f9537d8afaa8333dbd73fca2d"
+    },
+    {
+      "role": "code",
+      "path": "angle-scan-observable.py",
+      "sha256": "470a639ed4aa454e5d38e5edd22fb4ef6959aa021768d3092d6cab76a88c283a"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-realspace.json",
+      "sha256": "8b4b653a62b40345420bc6f0cbe8a22fc8306f0ec4c8c6f5b7fb19d7d98ce3e1"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan-reconstruction-check.json",
+      "sha256": "6e0438242e3ebd0840f76a5cf2409b32f290d0d2889ab45327df5c089dcd1848"
+    },
+    {
+      "role": "result",
+      "path": "angle-scan.md",
+      "sha256": "f39e5f42efc056ada68d3986bd251dd40df750f41b3a791a84f40311ea38e408"
+    },
+    {
+      "role": "code",
+      "path": "angle-scan.py",
+      "sha256": "789408f1e50e0f46ae2d6cc378c8aecf43bc788b20a080d3948ee894f4c91e2d"
+    },
+    {
+      "role": "code",
+      "path": "check_pinned_row.py",
+      "sha256": "e6adeb2cea272c7fbd2ce05288a42ba82589704b44e81fe6e17b1d2207056b9e"
+    },
+    {
+      "role": "result",
+      "path": "commensuration.json",
+      "sha256": "2a5f1b2a4367ebb1cc5106069d0b937863e5d8a0073b37abd8ee8d11db22a233"
+    },
+    {
+      "role": "result",
+      "path": "commensuration.md",
+      "sha256": "96bc46c96de1d611890c49a141130a3a19928da5211fb542efcef47b51d16829"
+    },
+    {
+      "role": "code",
+      "path": "commensuration.py",
+      "sha256": "d167e04e6dc27d22a3a58d7bd2e13d2bb002f7a1c7246ed172914e5dd3bd1351"
+    },
+    {
+      "role": "result",
+      "path": "edge-analysis.md",
+      "sha256": "6b5060d9998696b3c67ebbfcc8914b66b2024654827b5cc4210dd5e87d266573"
+    },
+    {
+      "role": "result",
+      "path": "edge-spectrum.json",
+      "sha256": "df75ec2877aeb4dd3c92218f60d06746ea359f40551969f86b3caf337ffd23f8"
+    },
+    {
+      "role": "code",
+      "path": "edge-spectrum.py",
+      "sha256": "487de02ba22f6f7fdd7fc690f276d4e9aeba2e606f94a2bba38d6d936cf7b90f"
+    },
+    {
+      "role": "result",
+      "path": "experimental-readout.md",
+      "sha256": "1f11f40f214774a5d5a797d3331b9f407442c94a588ab666614da90af5177edf"
+    },
+    {
+      "role": "result",
+      "path": "gaussian-fence.md",
+      "sha256": "8cee0c016d6a98dbd93979aaa2c1ef882ab5ecf0f160f1954f36a3b67bae51e9"
+    },
+    {
+      "role": "result",
+      "path": "grain-boundary.md",
+      "sha256": "dae8b36f3f195b8a5d89f512cbf30c9fc2d0db8ae2ea1c13aca4efdf9d5e16cc"
+    },
+    {
+      "role": "result",
+      "path": "imaging-transfer.json",
+      "sha256": "bb198da507a6a4564c8aacc28186204298ba94d73f7fd241484b7956ba5fed2f"
+    },
+    {
+      "role": "code",
+      "path": "imaging-transfer.py",
+      "sha256": "d97c85438b0c7a2d7be38b21ff295b9667eb9290f3fdfc3f29c2ba191756f6f0"
+    },
+    {
+      "role": "result",
+      "path": "local-order-review.md",
+      "sha256": "e3a9384047c8d205f2979fb550c215963a7bb352a0a15f56fa1203d7dd966684"
+    },
+    {
+      "role": "result",
+      "path": "local-order.md",
+      "sha256": "1bd6ade7eb5f39001cc350e73f436fcf6064d0bfe0d59e058c99dd068f57e0e4"
+    },
+    {
+      "role": "code",
+      "path": "optical-wall-check.py",
+      "sha256": "df0d739c98849954841ea62b17ca931a8135f32b7b9427780b74fb7f0df1fc6f"
+    },
+    {
+      "role": "result",
+      "path": "optical-wall-orientation.pdf",
+      "sha256": "8972652c04219bfa0cd6b424cf79e00f849cf19fb8ca3934bc5ff249188e0994"
+    },
+    {
+      "role": "result",
+      "path": "optical-wall-review.md",
+      "sha256": "d050dbdbf9e0fa85cfb2fbf9f8ee8a96fc18b62d88abd0f5b2150d0830318ff2"
+    },
+    {
+      "role": "result",
+      "path": "pinned-row-data.json",
+      "sha256": "dae288667f985c73781bdb2c19a8056c6f374d56ed77d8a378769f49be871f87"
+    },
+    {
+      "role": "result",
+      "path": "pinned-row-figure.pdf",
+      "sha256": "26d51b78440aa71ac8117f2a733b053e9ef52694e6aab6282d73a5917a35a210"
+    },
+    {
+      "role": "result",
+      "path": "pinned-row-longwave-review.md",
+      "sha256": "e3519a83017b91ce288b7f4240f45b59763a558789f0c565b3ef466ac3d0b602"
+    },
+    {
+      "role": "result",
+      "path": "pinned-row.md",
+      "sha256": "58d18937bc7e2496c2d3497bb20a78f45e99e75083055730d6ffe0fc65291fc7"
+    },
+    {
+      "role": "result",
+      "path": "pinning-interface-review.md",
+      "sha256": "ea6a9cd33f91771fd40d717fd7407fff00e924f178007e79bb3a3dc704330b44"
+    },
+    {
+      "role": "result",
+      "path": "pinning-interface.md",
+      "sha256": "762cae55b31d37f9950e503b4ab2beead61eb61625091407c5ad425284242d19"
+    },
+    {
+      "role": "code",
+      "path": "plot_optical_wall.py",
+      "sha256": "18672b36036f284b7ef93bec1c3d41909d55849283d4d09a4ccd1f5814260829"
+    },
+    {
+      "role": "code",
+      "path": "plot_reconstruction.py",
+      "sha256": "7c1fb450061d359bb8aa261575fccef9a01495f1d1b3647e7027535bb02d717b"
+    },
+    {
+      "role": "code",
+      "path": "plot_surface_branches.py",
+      "sha256": "a5e1e89dbe6081eca02ccf5a9aacacdf74bd09cbfb0e8f119649d9d89f18fb9c"
+    },
+    {
+      "role": "result",
+      "path": "README.md",
+      "sha256": "7b5de821cc923c6af3bc81d45d7ac327f23969e40013161366110665914bd687"
+    },
+    {
+      "role": "result",
+      "path": "reconstruction-signal.json",
+      "sha256": "ef5cc6dea0d76861111cb5319d440b488dec76e9b5d789c3733af391d5ac2bf2"
+    },
+    {
+      "role": "result",
+      "path": "reproduce.md",
+      "sha256": "55019020192354c148f4c8d7a3e65801f35affe834a66e9481d430a1755fc55d"
+    },
+    {
+      "role": "result",
+      "path": "straight-wall.pdf",
+      "sha256": "205a48969bd80307996c90dc8357e6fbad8d6335cb5b3e5ad394ac4e3e46e7aa"
+    },
+    {
+      "role": "result",
+      "path": "straight-wall.tex",
+      "sha256": "4c4da6e9b0d89e6ace7b3b2d50665142ab41c2b8bcd5e6933cec745aab67f626"
+    },
+    {
+      "role": "result",
+      "path": "surface-branches.pdf",
+      "sha256": "69f5de5e3bc15996ed71eb9437d7e0f839f12740863c9d963229b718f9444fcb"
+    },
+    {
+      "role": "result",
+      "path": "trap-geometry.md",
+      "sha256": "7989d8d185b2907beefa12bc1f8c0e3ac2218a3ea3c9fe9efe14efb36faeca7f"
+    },
+    {
+      "role": "result",
+      "path": "wall-bloch-computation-record.json",
+      "sha256": "09bf8f8444897f820f298f6f26c3ffe624da41a6d6ee8bb12532906ccbf3b80c"
+    },
+    {
+      "role": "result",
+      "path": "wall-bloch-deep.json",
+      "sha256": "19085f143948b8e268e2c3abb0da480b6e7d564e667509539f246f150418828e"
+    },
+    {
+      "role": "result",
+      "path": "wall-bloch-refinement.json",
+      "sha256": "001c43aec382badcfb24b78da41d10be7edaccbe0627a8769f2ac4185db5602b"
+    },
+    {
+      "role": "result",
+      "path": "wall-bloch.json",
+      "sha256": "8acbbadc408d07b37745c7e932a9b29c8b53ea193e2e63f976234ccd3818b4da"
+    },
+    {
+      "role": "result",
+      "path": "wall-bloch.md",
+      "sha256": "d5be5974b74e3cd53546ba29674c2c5674c872c225c1f1ddb47044288085ec95"
+    },
+    {
+      "role": "code",
+      "path": "wall-bloch.py",
+      "sha256": "e820ab27e530f073784d168ae8c54e6248d9f96e14417aeffc916f1e7d32c8a3"
+    },
+    {
+      "role": "result",
+      "path": "wall-challenge-realspace.json",
+      "sha256": "cb27169eb519922772986ff566548c5cf47dcb98f5865e77570697fb817e7bc3"
+    },
+    {
+      "role": "result",
+      "path": "wall-challenge.json",
+      "sha256": "10fa248d796eab13f1ba2b68aa75e3c1093603e731b4ef8124bf3b41af731848"
+    },
+    {
+      "role": "code",
+      "path": "wall-challenge.py",
+      "sha256": "2aa379fff3aa86394437c86c5563e21e98d178638c65acddd4d97ebb37f78f97"
+    },
+    {
+      "role": "result",
+      "path": "wall-computation-record.json",
+      "sha256": "1019046cdc312a32d733e2682cace853bb42339e68252be2953870ec0c6d9151"
+    },
+    {
+      "role": "result",
+      "path": "wall-crossing-check.json",
+      "sha256": "36d3a66c8cf917f9b3ddc720119b59e64a35cd5ea9e137d3296364b8585b98ee"
+    },
+    {
+      "role": "code",
+      "path": "wall-crossing-check.py",
+      "sha256": "bb6000dc8ff48c3da487cb03a2d35088354b6fc2aab6f6b997fa97082a22af69"
+    },
+    {
+      "role": "result",
+      "path": "wall-crossing-depth22.json",
+      "sha256": "2557e2c6c8fb615862d399e332ef80bcbb0f5fb0fa0764595b4151b8066657eb"
+    },
+    {
+      "role": "result",
+      "path": "wall-crossing.json",
+      "sha256": "07529a27cf6ff2c03f0acfcafe978156eb2431a9790f549a6d4894914d9c4650"
+    },
+    {
+      "role": "code",
+      "path": "wall-crossing.py",
+      "sha256": "794a34acc5493054ea7546bec6e7d3f6c622ca87307bdff27fb8cec2187fc017"
+    },
+    {
+      "role": "result",
+      "path": "wall-data.json",
+      "sha256": "85a67d54db3896d092b1d2a0fc2dfa0d9ac48ed7e061ffef43000e713945df01"
+    },
+    {
+      "role": "result",
+      "path": "wall-erf-registry.json",
+      "sha256": "bcff7a82a15dc96d383fd4423c5c19788c24058bb83475973e3927fa635ff6ef"
+    },
+    {
+      "role": "code",
+      "path": "wall-erf-registry.py",
+      "sha256": "25b08047a2a958728ba5b4efc72f42053de55da485f72aa4975b797f5f85cb79"
+    },
+    {
+      "role": "result",
+      "path": "wall-erf-review.md",
+      "sha256": "dd12907d6dc1f7a4496df3208e40426567c8c6467b5ee688766359b230bc56c5"
+    },
+    {
+      "role": "result",
+      "path": "wall-erf.json",
+      "sha256": "6de7ad9f661dac2d7ba66eea6128150b055a7a4248b79644d2efc6a42cbaddb5"
+    },
+    {
+      "role": "result",
+      "path": "wall-erf.md",
+      "sha256": "6bd6f47268ab9b60289aa93d56502650fb9d68b26f523eb47672e7dd7c0465e4"
+    },
+    {
+      "role": "code",
+      "path": "wall-erf.py",
+      "sha256": "45b6ff2da5fa9bae107c3d83b963070e462fff6a8dec5800266e3a32ef1ae66e"
+    },
+    {
+      "role": "result",
+      "path": "wall-figure-settings.json",
+      "sha256": "bd8f3b7c4d16b33f801038d460467a3012b1f7f12a13a98aa1079f7711c877ee"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate-branches.json",
+      "sha256": "818d22081a97c403186c2573114c88797f9a4ff8e0c3e6df127202103013bdbe"
+    },
+    {
+      "role": "code",
+      "path": "wall-incommensurate-branches.py",
+      "sha256": "c06312062481ad30cb944a15f818663ceeb2650d53d8c9d6de4858ececf1b27d"
+    },
+    {
+      "role": "code",
+      "path": "wall-incommensurate-check.py",
+      "sha256": "59e5dbddfe68d0d96821cdffefd047457320fa573f4cb8e06c47026e74127063"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate-depth.json",
+      "sha256": "cd4805420520bf272e67519a97b85e41319749d79d4c30e2bbb7fb942345b535"
+    },
+    {
+      "role": "code",
+      "path": "wall-incommensurate-depth.py",
+      "sha256": "c232f1b0899552b4030258ef742a371baa01f29335c49a1560ee920ab57a1ea9"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate-realspace.json",
+      "sha256": "4ec132941455ccde07f2e1d064d3749c3be7e2619259c209e96e158a8ef1b8af"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate-review.md",
+      "sha256": "5e6e9ccfd31ebe1992695a235e420d2f966dbadf1fe87761bc07c332f309e36e"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate-series.json",
+      "sha256": "9a812d1698d64139b8bbe85f7cdada4d6cc81eef96ec5201cc8d0533f417ff56"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate.json",
+      "sha256": "d8fc6c8ef7feab4046e8e5235783a614a64b174f3beeb1204325c6a922e991c8"
+    },
+    {
+      "role": "result",
+      "path": "wall-incommensurate.md",
+      "sha256": "4ac539a0bd21c0479b0098f381110b992c7bf6229c7bb8a1f49a6c312a8a121a"
+    },
+    {
+      "role": "code",
+      "path": "wall-incommensurate.py",
+      "sha256": "0d5fc6e88d1f0d4b6453f63622835d492d90f88f2167f2b0bcc0db179c413402"
+    },
+    {
+      "role": "result",
+      "path": "wall-pell-test-depth.json",
+      "sha256": "329554e7e410c294c412b955e608b62aaab8a4168f27eadceb7f5216966a7ba4"
+    },
+    {
+      "role": "code",
+      "path": "wall-pell-test-depth.py",
+      "sha256": "0fdf2c969a5b3aa0dff450b19df1c03c36f2cbcd073d877ce132594f5703614a"
+    },
+    {
+      "role": "result",
+      "path": "wall-pell-test.json",
+      "sha256": "70e610782dd3c2bf25b3d9a9add4e059dbf09f96692bbe8e7a255d04b4f2f480"
+    },
+    {
+      "role": "result",
+      "path": "wall-pell-test.md",
+      "sha256": "1ecafbfa7451f3ebed4d6cccc46e09595f948b9379007d99f2d0040fb01b88c0"
+    },
+    {
+      "role": "code",
+      "path": "wall-pell-test.py",
+      "sha256": "96274263cabdef20d4ace60e4e0c1814904508bd02eb65a8d6998cfae2c85735"
+    },
+    {
+      "role": "result",
+      "path": "wall-realspace.json",
+      "sha256": "b46fea6e0fe4da2aff77158bc730a23cb968cda56bbc1e1da22e9349be8658bf"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth-cross.json",
+      "sha256": "debc09bbeb424df45098ef70bb0c67853e06df8048f5db5b679452899a26b5ba"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth-double.json",
+      "sha256": "4be19f8c8e17d32f6d6b638f3ecc5cac57bca69c72338c574872242de2bae3f9"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth-move.json",
+      "sha256": "96bcffee2b95f42bca7122bf9fd83654869befeae5f2172c7c90931ac16517ad"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth-polish.json",
+      "sha256": "e2c5df57f69093b4bda02d6bbbd81bcd5714023fbc90379d699fbc075aa3a298"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth.json",
+      "sha256": "bb8d21f35e740241685b1b87f0c19e834612c8d4bc7f8620d857f98558cea3e0"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction-depth.md",
+      "sha256": "35f1ba6b55b3ee34ba95a103f46e06c0eb97278323c57949fa866111cd58e136"
+    },
+    {
+      "role": "code",
+      "path": "wall-reconstruction-depth.py",
+      "sha256": "31b3a0ba0db1c836ba359cbe6e222b0d5db682f0dea88f7d687df7fb4a66df5a"
+    },
+    {
+      "role": "result",
+      "path": "wall-reconstruction.pdf",
+      "sha256": "17b8d8dcc2ada33abbd4b586dde383200a31a29ec4f82d327053e24bdecf5797"
+    },
+    {
+      "role": "result",
+      "path": "wall-results.md",
+      "sha256": "508fe6402aec17e55ce2a835c23d558460728d16e77ae0c8f1617184b273ce8f"
+    },
+    {
+      "role": "result",
+      "path": "wall-review.md",
+      "sha256": "cf19b5a1724e5ee90875f62e71151fbf27326514709e4abf2cac0efc21bf76e6"
+    },
+    {
+      "role": "result",
+      "path": "wall-row-continuation.json",
+      "sha256": "0b592c96cca1b5a3ebb05a5011e960c1191bce44337586b2d4299a6772bcb2d4"
+    },
+    {
+      "role": "result",
+      "path": "wall-row-insertion-computation-record.json",
+      "sha256": "a3f39019a4a77ace251f2c49423ce72f4ba28e2f595b0acc89574d15b9ad1bbb"
+    },
+    {
+      "role": "result",
+      "path": "wall-row-insertion.json",
+      "sha256": "fb12efacdd762bfff07ce7a124da9f6a56393958b60b3c8bc7b014b5702fcdb3"
+    },
+    {
+      "role": "result",
+      "path": "wall-row-insertion.md",
+      "sha256": "6ab9b51c39f98288963e830790de8968c11aa4089d6ece1480b1c1f591e30413"
+    },
+    {
+      "role": "code",
+      "path": "wall-row-insertion.py",
+      "sha256": "8f01b7e12a9822edcb52e229f142dc4bd001541069a04c6d0719cb393582a250"
+    },
+    {
+      "role": "result",
+      "path": "wall-slow-limit.md",
+      "sha256": "e985d17114f2c877c55850fde4434cb582e215b1c7c58a72570b316b88da6e9c"
+    },
+    {
+      "role": "code",
+      "path": "wall-solver.py",
+      "sha256": "95a8f03d7e84b67239ad0633d1aacbb6fe4049a21b71302f8448c615fe150a18"
+    },
+    {
+      "role": "result",
+      "path": "wall-table.tex",
+      "sha256": "c4a3ad65f38c078c6f371c44d6955dbda5d81fb78d3eed9bdfad1aa5ef4ae89a"
+    },
+    {
+      "role": "result",
+      "path": "wall-work.md",
+      "sha256": "cd3fda4ad77a555e4dd1ff3b6badcb7d7c867f0a6aa5907574c18d3a079d5566"
+    },
+    {
+      "role": "code",
+      "path": "density-readout.py",
+      "sha256": "52893a7de5ab848fb9c7980981585135bdc4b0bed12f91e941615a7646d16817"
+    },
+    {
+      "role": "result",
+      "path": "density-readout.json",
+      "sha256": "8ab08f027dfc1fe09f68408af8746b89357e6002a6f1d9b35348d4a9b25c2a6b"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "The sharp confining wall admits reconstructed vortex rows and branch energies that interchange on softening. The calibrated imaging transfer preserves distinct near-edge and bulk wavelengths. Unrestricted minimization remains open.",
+    "result_artifact": "straight-wall.pdf"
+  },
+  "verification": {
+    "methods": [
+      "Real-space fourth-moment integral with geometrically averaged distant cutoff independent of orbital contraction",
+      "Force-balance and density-work checks across logistic width and normal cutoff",
+      "Winding versus root counts and tangential doubling controls",
+      "Comparison with competing finite-amplitude seeds and intermediate angles",
+      "Analytic two-dimensional Gaussian imaging transfer versus direct quadrature and numerical Fourier transform"
+    ],
+    "evidence_level": "numerical-evidence",
+    "residual_or_error": "At 16 configurations spanning both original branches and both normal depths, maximum line energy mismatch 3.38e-12 and maximum force-balance error 8.93e-8. Imaging coefficient agreement 1.12e-14.",
+    "limitations": [
+      "Finite sampled angles, finite tangential period and nonconvex numerical search. No certified unrestricted minimizer or surface phase boundary.",
+      "Profiles at a prescribed optical potential and imposed remote crystal at zero temperature; measured spatial resolution alone does not determine shot noise, heating or Landau-level mixing."
+    ]
+  },
+  "public_metadata": "SHA-256 artifact digests describe the public files. Recorded calculations and exit statuses retain their original dates."
+}

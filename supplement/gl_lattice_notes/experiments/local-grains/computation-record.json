@@ -1,0 +1,70 @@
+{
+  "schema_version": "public-replay-1",
+  "task": {
+    "object": "Phase windows and row projections",
+    "file": "README.md",
+    "sha256": "bb769ffdcf3440c0952091b4adae3610e10884a87308e206e0f7cc586205441d",
+    "deliverables": [
+      "results.json"
+    ]
+  },
+  "execution": {
+    "code_artifact": "phase_windows.py",
+    "command_or_input": "python phase_windows.py\npython check_overlap_rows.py",
+    "original_record_date_utc": "2026-11-18T20:11:17.028745+00:00",
+    "software": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "seed": 20261118,
+    "original_runs": [
+      {
+        "seconds": 0.8044175999993968,
+        "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+        "numpy": "1.26.4",
+        "seed": 20261118
+      },
+      {
+        "seconds": 0.06124832294881344,
+        "python": "3.12.9",
+        "seed": 20261118
+      }
+    ],
+    "output_timings": {
+      "overlap-rows.json": {
+        "seconds": 0.06124832294881344
+      },
+      "results.json": {
+        "seconds": 0.8044175999993968
+      }
+    }
+  },
+  "result": {
+    "result_artifact": "results.json",
+    "evidence_level": "numerical-evidence"
+  },
+  "artifacts": [
+    {
+      "role": "code",
+      "path": "check_overlap_rows.py",
+      "sha256": "e4645f63460a83d54f98fcf1e77a9adf76a41de4e057e74df59674e3db8632c4"
+    },
+    {
+      "role": "result",
+      "path": "overlap-rows.json",
+      "sha256": "1414b3a54f569c23a9607531de2a7d5bc3401b1138115dc894f60d2b66ecfd92"
+    },
+    {
+      "role": "code",
+      "path": "phase_windows.py",
+      "sha256": "5759b88824a8d7a0ebd70ac639bf5723442d481f5b75d705ca0023e5931d1ad2"
+    },
+    {
+      "role": "documentation",
+      "path": "README.md",
+      "sha256": "bb769ffdcf3440c0952091b4adae3610e10884a87308e206e0f7cc586205441d"
+    },
+    {
+      "role": "result",
+      "path": "results.json",
+      "sha256": "02bf84c9c0d1db633a43e2305772da96496ce7255b1317a8a8c41d41712f272b"
+    }
+  ]
+}

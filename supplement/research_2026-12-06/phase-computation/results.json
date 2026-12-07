@@ -1,0 +1,33 @@
+{
+  "cutoff": 8,
+  "amplitude": 0.5,
+  "wave_limit": 12.541596259656263,
+  "smooth_limit": 1.5676995324570329,
+  "C2_over_gn2": 0.11913087916806454,
+  "rows": [
+    {
+      "m": 8,
+      "scaled_deficit": 1.4067251156588374,
+      "scaled_stiffness": 11.314035060956092,
+      "bloch_symbol_abs_difference": 3.178880769727499e-16
+    },
+    {
+      "m": 16,
+      "scaled_deficit": 1.5274525440344175,
+      "scaled_stiffness": 12.224018723838636,
+      "bloch_symbol_abs_difference": 7.233254793737043e-16
+    },
+    {
+      "m": 32,
+      "scaled_deficit": 1.5576538846750565,
+      "scaled_stiffness": 12.46151669373882,
+      "bloch_symbol_abs_difference": 9.251005858709402e-16
+    },
+    {
+      "m": 64,
+      "scaled_deficit": 1.5651894060675378,
+      "scaled_stiffness": 12.521533270298963,
+      "bloch_symbol_abs_difference": 1.705583425008891e-16
+    }
+  ]
+}

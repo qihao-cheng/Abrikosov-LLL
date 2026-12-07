@@ -1,0 +1,41 @@
+{
+  "command": "python check_latitude_rings.py",
+  "seconds": 0.01825340000050346,
+  "seed": null,
+  "python": "3.12.7",
+  "numpy": "1.26.4",
+  "fourier_terms": 16,
+  "coefficient": -0.0556053049433925,
+  "coefficient_residual": -1.6653345369377348e-16,
+  "J_A": -0.9202893061051427,
+  "J_A_residual": -2.220446049250313e-16,
+  "m": 11,
+  "ring_pairs": [
+    {
+      "gap": 1,
+      "direct": -7.158733591243389,
+      "product": -7.158733591243405,
+      "residual": 1.5987211554602254e-14
+    },
+    {
+      "gap": 2,
+      "direct": 3.6709430832975265,
+      "product": 3.6709430832975327,
+      "residual": -6.217248937900877e-15
+    },
+    {
+      "gap": 3,
+      "direct": -1.3419905712416877,
+      "product": -1.3419905712416755,
+      "residual": -1.2212453270876722e-14
+    }
+  ],
+  "same_ring_residual": 1.4210854715202004e-14,
+  "radial_identity": {
+    "kernel_energy": 0.059950898872654895,
+    "saw_energy": 0.05995089887265487,
+    "residual": 2.7755575615628914e-17
+  },
+  "max_absolute_residual": 1.5987211554602254e-14,
+  "evidence_level": "numerical-evidence"
+}

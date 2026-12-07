@@ -1,0 +1,11 @@
+{
+  "w": 0.2,
+  "depth": 14.0,
+  "M": 2,
+  "run_indices": [
+    17,
+    23
+  ],
+  "density_visibility_floor": 0.1,
+  "energy_units": "g nbar\u00b2 sqrt(A_flux)"
+}

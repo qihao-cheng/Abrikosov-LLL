@@ -1,0 +1,71 @@
+{
+  "precision_bits": 1024,
+  "hexagon_radius": 14,
+  "largest_level": 120,
+  "theta": [
+    "1.15959526696392",
+    "1.15959526696393"
+  ],
+  "response": [
+    "0.001024389074",
+    "0.001024389075"
+  ],
+  "response_from_level_six": [
+    "0.001021240552",
+    "0.001021240553"
+  ],
+  "trial_lower_bound_for_beta_coefficient": [
+    "0.000066815917",
+    "0.000066815918"
+  ],
+  "sharp_density_trial_supremum_bound_M": [
+    "1.144668157658",
+    "1.144668157659"
+  ],
+  "best_step_in_refined_polynomial_bound": [
+    "0.270959766755",
+    "0.270959766756"
+  ],
+  "refined_trial_gain": [
+    "0.580173042549",
+    "0.580173042550"
+  ],
+  "refined_trial_lower_bound_for_beta_coefficient": [
+    "0.000254381473",
+    "0.000254381474"
+  ],
+  "guaranteed_ratio_defect_bound_at_selected_radii": {
+    "5": [
+      "0.000028407587",
+      "0.000028407588"
+    ],
+    "10": [
+      "0.000022629204",
+      "0.000022629205"
+    ],
+    "20": [
+      "0.000012367879",
+      "0.000012367880"
+    ]
+  },
+  "squared_cell_norm_of_source": [
+    "0.050248021563",
+    "0.050248021564"
+  ],
+  "independent_squared_norm_from_density": [
+    "0.050248021563",
+    "0.050248021564"
+  ],
+  "finite_radius_error_Q": [
+    "0.011309778416",
+    "0.011309778418"
+  ],
+  "positive_gain_radius": [
+    "3.322726377",
+    "3.322726379"
+  ],
+  "quadratic_bound_C": [
+    "26.248711305964",
+    "26.248711305965"
+  ]
+}
